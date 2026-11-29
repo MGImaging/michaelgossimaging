@@ -1290,54 +1290,82 @@ html.motion .logo .sub {
   }
 }
 
-
-/* Concept gallery page */
-body.concepts-page .hero {
-  min-height: 0;
+/* Concept gallery page
+   Editorial work-grid layout. Cards come from src/concepts-data.js. */
+body.concepts-page {
+  --bg: #0c100e;
+  --ink: #f4f7f4;
+  --paper: #f4f7f4;
+  --muted: #9aa89f;
+  --line: #24302a;
+  --surface: #141a17;
+  --shell: 86rem;
+  color-scheme: dark;
 }
 
-body.concepts-page .hero .kicker {
-  color: var(--mint);
+body.concepts-page .logo-mark rect { fill: none; }
+
+body.concepts-page .top {
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  border-bottom-color: var(--line);
 }
 
-body.concepts-page .hero-grid {
-  justify-content: flex-start;
-  gap: 1.25rem;
-  padding: 2rem 0 2.5rem;
+.concepts-intro {
+  padding: clamp(3.25rem, 9vw, 6.25rem) 0 0;
 }
 
-@media (min-width: 800px) and (min-height: 640px) {
-  body.concepts-page .hero-grid {
-    justify-content: flex-start;
-    gap: 1.75rem;
-    padding: clamp(1.75rem, 4vw, 3rem) 0 clamp(2rem, 5vw, 3.5rem);
-  }
+.concepts-intro h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.05rem, 4.4vw, 2.65rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: #e8eee9;
+}
+
+.concepts-intro .lede {
+  margin: 1rem 0 0;
+  max-width: 34rem;
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 .gallery {
-  padding: clamp(2.75rem, 8vw, 7rem) 0;
+  padding: 3.15rem 0 clamp(2.75rem, 7vw, 5.5rem);
 }
 
 .gallery-grid {
   display: grid;
-  gap: 1rem;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+.gallery-grid:has(> :only-child) {
+  grid-template-columns: minmax(0, 42rem);
 }
 
 .concept-card {
-  display: flex;
-  flex-direction: column;
+  position: relative;
+  display: block;
   min-width: 0;
-  height: 100%;
   overflow: clip;
+  border: 0;
+  border-radius: 0.85rem;
+  background: #161c19;
   color: inherit;
   text-decoration: none;
+  isolation: isolate;
 }
 
 .concept-thumb {
   display: block;
   aspect-ratio: 16 / 10;
   overflow: clip;
-  background: #1a2620;
+  background: #161c19;
 }
 
 .concept-thumb img {
@@ -1348,56 +1376,116 @@ body.concepts-page .hero-grid {
   object-position: center top;
 }
 
-.concept-copy {
-  display: grid;
-  gap: 0.3rem;
-  padding: 1.15rem 1.2rem 1.35rem;
+.concept-meta {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.85rem 0.95rem 1rem;
+  background: linear-gradient(180deg, rgb(12 16 14 / 10%) 15%, rgb(12 16 14 / 78%) 100%);
+  opacity: 0;
+  pointer-events: none;
 }
 
-.concept-copy h2 {
+.concept-view {
+  align-self: flex-start;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgb(16 22 20 / 72%);
+  backdrop-filter: blur(10px);
+  font-size: 0.85rem;
+  color: var(--paper);
+}
+
+.concept-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.concept-trade {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.9rem;
+  color: #c5d0c8;
+}
+
+.concepts-cta {
+  padding: clamp(2.5rem, 7vw, 5.5rem) 0 clamp(3rem, 8vw, 6rem);
+  border-top: 1px solid var(--line);
+}
+
+.concepts-cta h2 {
   margin: 0;
-  font-size: clamp(1.35rem, 3vw, 1.7rem);
+  max-width: 16em;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.6vw, 2.35rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
   line-height: 1.15;
-  letter-spacing: -0.04em;
+  color: #e8eee9;
 }
 
-.concept-copy p {
-  margin: 0.2rem 0 0;
+.concepts-cta .note {
   color: var(--muted);
 }
 
-body.concepts-page .close h2 {
-  margin: 0.4rem 0 0;
-  max-width: 14em;
-  font-size: clamp(2.05rem, 8vw, 4.4rem);
-  line-height: 1.02;
-}
-
-body.concepts-page .close .note {
-  color: #c5d9cc;
-}
-
-body.concepts-page .close .hero-actions {
+.concepts-cta .hero-actions {
   margin-top: 1.4rem;
 }
 
-@media (min-width: 700px) {
-  .gallery-grid { grid-template-columns: 1fr 1fr; }
+body.concepts-page .close-mail a {
+  color: var(--muted);
 }
 
-@media (min-width: 1100px) {
-  .gallery-grid { grid-template-columns: 1fr 1fr 1fr; }
+body.concepts-page .foot {
+  border-top-color: var(--line);
+  color: var(--muted);
+}
+
+@media (min-width: 520px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid:has(> :only-child) { grid-template-columns: minmax(0, 42rem); }
+}
+
+@media (min-width: 980px) {
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+  .gallery-grid:has(> :only-child) { grid-template-columns: minmax(0, 42rem); }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .concept-card:hover,
-  .concept-card:focus-visible {
-    border-color: var(--sage);
+  .concept-card:hover .concept-meta,
+  .concept-card:focus-visible .concept-meta { opacity: 1; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .concept-meta {
+    position: static;
+    opacity: 1;
+    background: none;
+    padding: 0.7rem 0.15rem 0.2rem;
   }
+
+  .concept-view { display: none; }
+
+  .concept-name { font-size: 1.05rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .concept-meta { transition: none; }
+  .concept-thumb img { transform: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .concept-card {
-    transition: border-color 0.2s ease;
+  .concept-meta { transition: opacity 0.28s ease; }
+  .concept-thumb img { transition: transform 0.7s ease; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .concept-card:hover .concept-thumb img,
+    .concept-card:focus-visible .concept-thumb img { transform: scale(1.045); }
   }
 }
