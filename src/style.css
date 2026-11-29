@@ -1535,6 +1535,7 @@ body.concepts-page .top {
 .concept-card.is-playing .concept-preview,
 .concept-card.is-scrubbing .concept-preview {
   opacity: 1;
+  will-change: opacity;
 }
 
 .concept-line {
