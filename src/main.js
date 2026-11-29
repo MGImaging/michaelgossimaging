@@ -98,16 +98,6 @@ if (motionOn) {
       })
 
       if (desktopSmooth) {
-        const cursor = document.querySelector('.cursor')
-        if (cursor) {
-          const xTo = gsap.quickTo(cursor, 'x', { duration: 0.45, ease: 'power3.out' })
-          const yTo = gsap.quickTo(cursor, 'y', { duration: 0.45, ease: 'power3.out' })
-          window.addEventListener('pointermove', (event) => {
-            xTo(event.clientX)
-            yTo(event.clientY)
-          }, { passive: true })
-        }
-
         document.querySelectorAll('[data-magnetic]').forEach((el) => {
           const xTo = gsap.quickTo(el, 'x', { duration: 0.35, ease: 'power3.out' })
           const yTo = gsap.quickTo(el, 'y', { duration: 0.35, ease: 'power3.out' })
