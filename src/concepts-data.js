@@ -3,11 +3,16 @@
  *
  * To add a concept:
  *   1. Put the site in public/concepts/<folder>/ (index.html and assets).
- *   2. Save a 1280x800 desktop screenshot as public/concepts/gallery/<folder>.webp.
- *   3. Append one object to CONCEPTS below (name, trade, folder, and alt text).
+ *   2. Save a 1280x800 desktop screenshot as public/concepts/gallery/<folder>.webp
+ *      (the static poster and reduced-motion fallback).
+ *   3. Add a short muted scroll-through preview as public/concepts/gallery/<folder>.mp4.
+ *      A compressed 16:10 clip of the page scrolling is enough; keep it small.
+ *      If you omit the clip, the tile uses the poster only.
+ *   4. Append one object to CONCEPTS below (name, trade, folder, and alt text).
  *
  * The gallery page renders this list. Do not hardcode a total anywhere else.
- * Image path and href are derived from the folder name.
+ * Poster, preview, and href paths are derived from the folder name unless
+ * you set `preview` to a custom URL, or to false to skip a clip.
  */
 export const CONCEPTS = [
   {
@@ -56,21 +61,33 @@ export function escapeHtml(value) {
     .replace(/"/g, '&quot;')
 }
 
+export function conceptPreviewUrl(concept) {
+  if (concept.preview === false) return null
+  if (typeof concept.preview === 'string' && concept.preview) return concept.preview
+  return `/concepts/gallery/${concept.folder}.mp4`
+}
+
 export function conceptCardHtml(concept, index) {
   const name = escapeHtml(concept.name)
   const trade = escapeHtml(concept.trade)
   const folder = escapeHtml(concept.folder)
   const alt = escapeHtml(concept.alt || `${concept.name} concept site`)
   const eager = index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'
+  const poster = `/concepts/gallery/${folder}.webp`
+  const preview = conceptPreviewUrl(concept)
+  const video = preview
+    ? `<video class="concept-preview" muted playsinline loop preload="none" poster="${escapeHtml(poster)}" data-src="${escapeHtml(preview)}" aria-hidden="true"></video>`
+    : ''
   return `<a class="concept-card" href="/concepts/${folder}/" data-reveal>
   <span class="concept-thumb">
-    <img src="/concepts/gallery/${folder}.webp" width="1280" height="800" alt="${alt}" ${eager}>
+    <img class="concept-poster" src="${escapeHtml(poster)}" width="1280" height="800" alt="${alt}" ${eager}>
+    ${video}
   </span>
   <span class="concept-meta">
     <span class="concept-view">View</span>
     <span class="concept-ident">
-      <span class="concept-name">${name}</span>
-      <span class="concept-trade">${trade}</span>
+      <span class="concept-line"><span class="concept-name">${name}</span></span>
+      <span class="concept-line"><span class="concept-trade">${trade}</span></span>
     </span>
   </span>
 </a>`

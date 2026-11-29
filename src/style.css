@@ -968,8 +968,6 @@ button:disabled { opacity: 0.65; }
 
 .foot a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
 
-.cursor { display: none; }
-
 @media (min-width: 760px) {
   .case { grid-template-columns: 1fr 1fr; }
   .steps { grid-template-columns: 1fr 1fr; }
@@ -1139,24 +1137,6 @@ html.motion .process.pin-ready .steps strong { margin-top: auto; }
     width: auto;
     height: auto;
     min-height: 0;
-  }
-}
-
-@media (min-width: 1000px) and (hover: hover) and (pointer: fine) {
-  html.motion .cursor {
-    position: fixed;
-    z-index: 80;
-    top: 0;
-    left: 0;
-    display: block;
-    width: 14px;
-    height: 14px;
-    margin: -7px 0 0 -7px;
-    border-radius: 50%;
-    background: #fff;
-    mix-blend-mode: difference;
-    pointer-events: none;
-    transform: translate(-120px, -120px);
   }
 }
 
@@ -1423,12 +1403,32 @@ body.concepts-page .top {
   background: #161c19;
 }
 
-.concept-thumb img {
+.concept-thumb img,
+.concept-preview {
   width: 100%;
   height: 100%;
   max-width: none;
   object-fit: cover;
   object-position: center top;
+}
+
+.concept-preview {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.concept-thumb { position: relative; }
+
+.concept-card.is-playing .concept-preview,
+.concept-card.is-scrubbing .concept-preview {
+  opacity: 1;
+}
+
+.concept-line {
+  display: block;
+  overflow: hidden;
 }
 
 .concept-meta {
@@ -1515,6 +1515,11 @@ body.concepts-page .foot {
 @media (hover: hover) and (pointer: fine) {
   .concept-card:hover .concept-meta,
   .concept-card:focus-visible .concept-meta { opacity: 1; }
+
+  html.has-tile-previews.motion .concept-card:hover .concept-meta,
+  html.has-tile-previews.motion .concept-card:focus-visible .concept-meta {
+    opacity: 0;
+  }
 }
 
 @media (hover: none), (pointer: coarse) {
@@ -1532,15 +1537,9 @@ body.concepts-page .foot {
 
 @media (prefers-reduced-motion: reduce) {
   .concept-meta { transition: none; }
-  .concept-thumb img { transform: none; }
+  .concept-preview { display: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .concept-meta { transition: opacity 0.28s ease; }
-  .concept-thumb img { transition: transform 0.7s ease; }
-
-  @media (hover: hover) and (pointer: fine) {
-    .concept-card:hover .concept-thumb img,
-    .concept-card:focus-visible .concept-thumb img { transform: scale(1.045); }
-  }
+  .concept-preview { transition: opacity 0.35s ease; }
 }
