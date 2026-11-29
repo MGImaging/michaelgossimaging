@@ -5,8 +5,20 @@ const motionOn = document.documentElement.classList.contains('motion')
 if (motionOn) {
   const desktopSmooth = window.matchMedia('(min-width: 1000px) and (hover: hover) and (pointer: fine)').matches
 
-  Promise.all([import('gsap'), import('gsap/ScrollTrigger')])
-    .then(async ([{ default: gsap }, { ScrollTrigger }]) => {
+  Promise.all([
+    import('gsap'),
+    import('gsap/ScrollTrigger'),
+    import('gsap/SplitText'),
+    import('gsap/DrawSVGPlugin'),
+    import('./page-motion.js'),
+  ])
+    .then(async ([
+      { default: gsap },
+      { ScrollTrigger },
+      { SplitText },
+      { DrawSVGPlugin },
+      { initPageMotion },
+    ]) => {
       gsap.registerPlugin(ScrollTrigger)
 
       let Lenis = null
@@ -35,6 +47,8 @@ if (motionOn) {
       }
 
       gsap.utils.toArray('[data-reveal]').forEach((el) => {
+        if (el.matches('.section-head') && el.querySelector('h2')) return
+        if (el.matches('.price-card-main')) return
         gsap.from(el, {
           y: 48,
           autoAlpha: 0,
@@ -117,6 +131,8 @@ if (motionOn) {
         })
       }
 
+      await initPageMotion(gsap, ScrollTrigger, SplitText, DrawSVGPlugin)
+
       window.addEventListener('load', () => ScrollTrigger.refresh())
     })
     .catch(() => {})
@@ -188,4 +204,33 @@ if (form && status) {
       if (button) button.disabled = false
     }
   })
+}
+
+function initNativeProgress() {
+  const bar = document.querySelector('.scroll-progress')
+  if (!bar) return
+  const supports = (() => {
+    try {
+      return CSS.supports('animation-timeline', 'scroll()') || CSS.supports('animation-timeline: scroll()')
+    } catch {
+      return false
+    }
+  })()
+  if (supports) {
+    document.documentElement.classList.add('has-scroll-timeline')
+    return
+  }
+  if (document.documentElement.classList.contains('js-progress')) return
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0})`
+  }
+  bar.style.transformOrigin = 'left center'
+  update()
+  window.addEventListener('scroll', update, { passive: true })
+  window.addEventListener('resize', update, { passive: true })
+}
+
+if (!document.documentElement.classList.contains('motion')) {
+  initNativeProgress()
 }

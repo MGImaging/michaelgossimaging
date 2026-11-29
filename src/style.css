@@ -146,6 +146,32 @@ h1, h2, h3 { font-weight: 500; letter-spacing: -0.045em; }
   width: min(13.5rem, 58vw);
   height: auto;
   display: block;
+  view-transition-name: mgi-logo;
+}
+
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--mint);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes scroll-progress-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@supports (animation-timeline: scroll()) {
+  html.has-scroll-timeline .scroll-progress {
+    animation: scroll-progress-grow linear;
+    animation-timeline: scroll();
+  }
 }
 
 .logo-lockup {
@@ -180,13 +206,36 @@ nav a[href^="mailto"] {
 }
 
 .hero {
+  position: relative;
+  isolation: isolate;
   display: flex;
   min-height: 0;
   background: var(--ink);
   color: var(--paper);
+  overflow: clip;
+}
+
+.hero-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 60% at 78% 18%, color-mix(in srgb, var(--sage) 32%, transparent), transparent 62%),
+    radial-gradient(ellipse 55% 50% at 12% 82%, color-mix(in srgb, var(--mint) 18%, transparent), transparent 58%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, color-mix(in srgb, var(--sage) 12%, transparent), transparent 70%),
+    var(--ink);
+}
+
+.hero-fx canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .hero-grid {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -1051,17 +1100,51 @@ html.motion .hero h1 .line {
   overflow: hidden;
 }
 
-html.motion .hero h1 .line-inner {
+/* CSS line-up is a delayed fallback if SplitText is slow to start. */
+html.motion .hero h1:not(.is-split) .line-inner {
   display: block;
-  animation: line-up 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: line-up 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
 }
 
-html.motion .hero h1 .line:nth-child(2) .line-inner { animation-delay: 0.08s; }
-html.motion .hero h1 .line:nth-child(3) .line-inner { animation-delay: 0.16s; }
+html.motion .hero h1:not(.is-split) .line:nth-child(2) .line-inner { animation-delay: 0.63s; }
+html.motion .hero h1:not(.is-split) .line:nth-child(3) .line-inner { animation-delay: 0.71s; }
+
+html.motion .hero h1.is-split .line-inner {
+  animation: none;
+  visibility: visible;
+}
 
 @keyframes line-up {
   from { transform: translateY(110%); }
   to { transform: none; }
+}
+
+.section-rule {
+  display: block;
+  width: 4.25rem;
+  height: 2px;
+  margin: 0.7rem 0 0.85rem;
+  overflow: visible;
+}
+
+.section-head > .section-rule:first-child {
+  margin-top: 0;
+}
+
+.section-rule line {
+  fill: none;
+  stroke: var(--mint);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+html.motion .section-rule line {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.price-card-main .amount.is-masked {
+  overflow: hidden;
 }
 
 html.motion .shot-frame img {
@@ -1177,6 +1260,7 @@ html.motion .process.pin-ready .steps strong { margin-top: auto; }
   html.motion .hero h1 .line-inner {
     animation: none;
     transform: none;
+    visibility: visible;
   }
 
   html.motion .shot-frame img {
@@ -1215,7 +1299,11 @@ html.motion .process.pin-ready .steps strong { margin-top: auto; }
 html.motion .logo .line {
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
-  animation: logo-draw 0.95s ease forwards;
+  animation: logo-draw 0.95s ease 0.4s forwards;
+}
+
+html.motion.js-draw .logo .line {
+  animation: none;
 }
 
 html.motion .logo .node {
@@ -1277,10 +1365,33 @@ html.motion .logo .sub {
 }
 
 .home-concept-row {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 0.55rem;
   margin-top: 0.25rem;
+}
+
+.home-concept-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.home-concept-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.home-concept-row.is-warped .home-concept-shot img {
+  opacity: 0;
+}
+
+.home-concept-row.is-warped .home-concept-shot::after {
+  opacity: 0;
 }
 
 .home-concept-shot {
@@ -1542,4 +1653,51 @@ body.concepts-page .foot {
 
 @media (prefers-reduced-motion: no-preference) {
   .concept-preview { transition: opacity 0.35s ease; }
+}
+
+
+/* Cross-document page transitions between / and /concepts/ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: vt-fade-out 0.4s ease both;
+  }
+
+  ::view-transition-new(root) {
+    animation: vt-fade-in 0.48s ease both;
+  }
+}
+
+@keyframes vt-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes vt-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-fx canvas { display: none; }
+
+  .section-rule line {
+    stroke-dashoffset: 0;
+  }
+
+  .price-card-main .amount.is-masked {
+    overflow: visible;
+  }
+
+  .home-concept-row.is-warped .home-concept-shot img {
+    opacity: 1;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
