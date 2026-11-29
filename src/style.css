@@ -1290,6 +1290,61 @@ html.motion .logo .sub {
   }
 }
 
+/* Homepage teaser for the concept gallery */
+.home-concepts {
+  padding: clamp(2.75rem, 8vw, 7rem) 0;
+  border-top: 1px solid var(--line);
+}
+
+.home-concept-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.55rem;
+  margin-top: 0.25rem;
+}
+
+.home-concept-shot {
+  position: relative;
+  display: block;
+  min-width: 0;
+  overflow: clip;
+  border-radius: 0.85rem;
+  background: #1a2620;
+  text-decoration: none;
+}
+
+.home-concept-shot img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.home-concept-shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #101614;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 760px) {
+  .home-concept-row { gap: 0.7rem; }
+
+  .home-concept-shot { border-radius: 1.15rem; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-concept-shot:hover::after,
+  .home-concept-shot:focus-visible::after { opacity: 0.18; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-concept-shot::after { transition: opacity 0.25s ease; }
+}
+
 /* Concept gallery page
    Editorial work-grid layout. Cards come from src/concepts-data.js. */
 body.concepts-page {
