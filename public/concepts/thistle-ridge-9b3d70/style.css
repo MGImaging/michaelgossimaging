@@ -74,31 +74,6 @@ a { color: inherit; }
 }
 html.is-assemble .hero-frame img,
 html.is-assemble .hero img { animation: none; }
-.hero-veil {
-  position: absolute;
-  inset: 0;
-  background: color-mix(in srgb, var(--ink) 42%, transparent);
-  pointer-events: none;
-  z-index: 1;
-}
-.hero-frame.is-panels {
-  display: block;
-}
-.hero-panel {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  overflow: hidden;
-  min-height: 78vh;
-}
-.hero-panel img {
-  position: absolute;
-  top: 0;
-  max-width: none;
-  object-fit: cover;
-  object-position: center;
-  animation: none;
-}
 .hero-card {
   position: absolute;
   left: 6vw;
