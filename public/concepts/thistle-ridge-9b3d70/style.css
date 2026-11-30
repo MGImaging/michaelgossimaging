@@ -24,6 +24,17 @@ a { color: inherit; }
   top: 0;
 }
 .skip:focus { left: 8px; background: var(--paper); padding: 8px; z-index: 10; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 .concept {
   margin: 0;
   padding: 0.55rem 6vw;
@@ -118,12 +129,13 @@ h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
   cursor: pointer;
   font: inherit;
 }
-.rows, .process ol, .quote {
+.rows, .process ol, .consult {
   display: grid;
   gap: 1.5rem;
 }
 @media (min-width: 800px) {
-  .rows, .process ol, .quote { grid-template-columns: 1fr 1fr; }
+  .rows, .process ol { grid-template-columns: 1fr 1fr; }
+  .consult { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.2fr); }
 }
 .rows article, .process li {
   border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
@@ -144,18 +156,224 @@ h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
   border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
   padding: 0.8rem 0;
 }
-.quote { background: color-mix(in srgb, var(--sand) 22%, var(--paper)); padding-block: 3rem; }
-.quote-form { display: grid; gap: 0.7rem; }
-.quote-form label { display: grid; gap: 0.3rem; font-size: 0.9rem; }
-.quote-form input, .quote-form textarea {
-  padding: 0.65rem 0.7rem;
+.consult { background: color-mix(in srgb, var(--sand) 22%, var(--paper)); padding-block: 3rem; }
+.consult-hint {
+  margin: 0 0 1rem;
+  font-size: 0.88rem;
+  color: color-mix(in srgb, var(--ink) 72%, var(--slate));
+}
+.consult-form, .consult-fallback, .consult-details .consult-panel-details {
+  display: grid;
+  gap: 0.75rem;
+}
+.consult-form label, .consult-fallback label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+}
+.consult-form input, .consult-form select, .consult-form textarea {
+  padding: 0.7rem 0.75rem;
+  min-height: 44px;
   border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
   background: var(--paper);
   font: inherit;
+  color: inherit;
+  width: 100%;
+  border-radius: 0;
 }
-.quote-form textarea { min-height: 7rem; }
-.form-note { display: none; font-size: 0.88rem; }
-.form-note.is-on { display: block; }
+.consult-form textarea { min-height: 5.5rem; }
+.consult-form .optional { font-weight: 400; color: color-mix(in srgb, var(--ink) 58%, var(--slate)); }
+.consult-form legend {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+  padding: 0;
+}
+.consult-form fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.consult-enhanced { display: none; }
+.consult-back, .consult-next { display: none; }
+.consult-confirm { display: none; }
+html.is-booking .consult-fallback { display: none; }
+html.is-booking .consult-enhanced { display: block; }
+html.is-booking .consult-back,
+html.is-booking .consult-next { display: inline-flex; }
+html.is-booking[data-consult-step="1"] .consult-details,
+html.is-booking[data-consult-step="2"] .consult-details,
+html.is-booking[data-consult-step="1"] .consult-submit,
+html.is-booking[data-consult-step="2"] .consult-submit,
+html.is-booking[data-consult-step="3"] .consult-next { display: none; }
+html.is-booking[data-consult-step="1"] .consult-back { display: none; }
+html.is-booking.is-consult-done .consult-enhanced,
+html.is-booking.is-consult-done .consult-details,
+html.is-booking.is-consult-done .consult-actions,
+html.is-booking.is-consult-done .consult-form > .consult-hint { display: none; }
+html.is-booking.is-consult-done .consult-confirm { display: block; }
+
+.cal {
+  background: var(--paper);
+  padding: 0.85rem 0.7rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.cal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
+}
+.cal-month {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: center;
+  flex: 1;
+}
+.cal-nav {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+.cal-nav:hover, .cal-nav:focus-visible { background: color-mix(in srgb, var(--sand) 35%, var(--paper)); }
+.cal-nav:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  background: var(--paper);
+}
+.cal-weekdays, .cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+}
+.cal-weekdays {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 55%, var(--slate));
+  margin-bottom: 0.2rem;
+}
+.cal-weekdays span { padding: 0.25rem 0; }
+.cal-pad { display: block; }
+.cal-day {
+  min-height: 44px;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 0;
+}
+.cal-day:hover:not(:disabled),
+.cal-day:focus-visible { background: color-mix(in srgb, var(--sand) 40%, var(--paper)); }
+.cal-day[aria-pressed="true"],
+.cal-day[aria-pressed="true"]:hover,
+.cal-day[aria-pressed="true"]:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+.cal-day.is-today:not([aria-pressed="true"]) {
+  box-shadow: inset 0 0 0 1px var(--sand);
+}
+.cal-day:disabled {
+  color: color-mix(in srgb, var(--ink) 32%, var(--paper));
+  cursor: not-allowed;
+  font-weight: 400;
+  text-decoration: none;
+  background: transparent;
+}
+.cal-day:focus-visible, .cal-nav:focus-visible, .slot:focus-visible,
+.consult-back:focus-visible, .consult-form input:focus-visible,
+.consult-form select:focus-visible, .consult-form textarea:focus-visible,
+.consult-form .button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+.slot {
+  min-height: 48px;
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.6rem 0.5rem;
+}
+.slot:hover, .slot:focus-visible {
+  background: color-mix(in srgb, var(--sand) 35%, var(--paper));
+}
+.slot[aria-pressed="true"],
+.slot[aria-pressed="true"]:hover,
+.slot[aria-pressed="true"]:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.consult-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 0.2rem;
+}
+.consult-back {
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.consult-back:hover, .consult-back:focus-visible {
+  background: color-mix(in srgb, var(--sand) 30%, var(--paper));
+}
+.consult-actions .button { margin-top: 0; }
+.consult-kicker {
+  margin: 0 0 0.4rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: color-mix(in srgb, var(--ink) 60%, var(--sand));
+}
+.consult-summary {
+  font-family: var(--display);
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  line-height: 1.25;
+  margin: 0 0 0.85rem;
+}
+.consult-demo-note {
+  margin: 0 0 1.1rem;
+  font-size: 0.92rem;
+}
+.consult-confirm .button { margin-top: 0; }
 footer {
   background: var(--ink);
   color: var(--paper);
