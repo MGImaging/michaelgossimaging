@@ -55,11 +55,13 @@ a { color: inherit; }
 .hero {
   position: relative;
   min-height: 78vh;
+  background: var(--ink);
 }
 .hero-frame {
   position: relative;
   overflow: hidden;
   min-height: 78vh;
+  background: var(--ink);
 }
 .hero-frame img,
 .hero img {
@@ -67,17 +69,35 @@ a { color: inherit; }
   height: 100%;
   min-height: 78vh;
   object-fit: cover;
+  object-position: center;
   animation: settle 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 html.is-assemble .hero-frame img,
 html.is-assemble .hero img { animation: none; }
-.hero-shingle {
+.hero-veil {
   position: absolute;
-  left: 0;
-  right: 0;
-  background: var(--ink);
+  inset: 0;
+  background: color-mix(in srgb, var(--ink) 42%, transparent);
   pointer-events: none;
   z-index: 1;
+}
+.hero-frame.is-panels {
+  display: block;
+}
+.hero-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+  min-height: 78vh;
+}
+.hero-panel img {
+  position: absolute;
+  top: 0;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  animation: none;
 }
 .hero-card {
   position: absolute;
