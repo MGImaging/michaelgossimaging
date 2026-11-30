@@ -9,15 +9,21 @@
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Syne:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="hero.jpg">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <p class="concept">Concept site by Michael Goss Imaging. Not a real business.</p>
   <header class="top">
     <a class="brand" href="#top">
-      <img src="logo.svg" width="36" height="36" alt="">
+      <svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" focusable="false">
+        <rect width="64" height="64" fill="#12161b"></rect>
+        <path class="brand-roof" d="M8 40 L32 14 L56 40" stroke="#efeae2" stroke-width="3" fill="none"></path>
+        <path class="brand-roof" d="M18 40 L32 26 L46 40" stroke="#c4a484" stroke-width="3" fill="none"></path>
+      </svg>
       Thistle &amp; Ridge
     </a>
     <nav aria-label="Primary">
@@ -25,22 +31,27 @@
       <a href="#process">Process</a>
       <a href="#area">Area</a>
       <a href="#questions">Questions</a>
-      <a href="#quote">Quote</a>
+      <a href="#consult">Schedule</a>
     </nav>
   </header>
   <main id="main">
     <section class="hero" id="top">
-      <img src="hero.jpg" width="1600" height="1066" alt="A stone house with a shingle roof, dormers, and a curved driveway.">
+      <div class="hero-frame">
+        <img src="hero.jpg" width="1600" height="1066" alt="A stone house with a shingle roof, dormers, and a curved driveway.">
+      </div>
       <div class="hero-card">
         <p class="eyebrow">Roofing contractor</p>
         <h1>The roof takes the weather. We keep that simple.</h1>
-        <p>Thistle &amp; Ridge repairs and replaces shingle roofs, flashing, and gutters for houses on the ridge streets and the older blocks nearby.</p>
-        <a class="button" href="#quote">Ask for a quote</a>
+        <p class="lede">Thistle &amp; Ridge repairs and replaces shingle roofs, flashing, and gutters for houses on the ridge streets and the older blocks nearby.</p>
+        <a class="button" href="#consult">Schedule a consultation</a>
       </div>
     </section>
 
     <section class="band" id="services">
       <h2>The work</h2>
+      <svg class="section-rule" viewBox="0 0 80 2" aria-hidden="true" focusable="false">
+        <line x1="0" y1="1" x2="80" y2="1"></line>
+      </svg>
       <div class="rows">
         <article>
           <h3>Shingle roofs</h3>
@@ -63,21 +74,30 @@
 
     <section class="band process" id="process">
       <h2>From the first look to a clean site</h2>
+      <svg class="section-rule" viewBox="0 0 80 2" aria-hidden="true" focusable="false">
+        <line x1="0" y1="1" x2="80" y2="1"></line>
+      </svg>
       <ol>
-        <li><strong>Look.</strong> We walk the roof, or the attic if that is the safer view, and photograph what we want you to see.</li>
-        <li><strong>Write.</strong> The quote lists the area, the material, and what is not included.</li>
-        <li><strong>Schedule.</strong> Crew days are set when the material is on hand, not before.</li>
-        <li><strong>Clear.</strong> Nails are swept with a magnet, and debris leaves with the crew.</li>
+        <li><span class="step-idx" aria-hidden="true">01</span><strong>Look.</strong> We walk the roof, or the attic if that is the safer view, and photograph what we want you to see.</li>
+        <li><span class="step-idx" aria-hidden="true">02</span><strong>Write.</strong> The quote lists the area, the material, and what is not included.</li>
+        <li><span class="step-idx" aria-hidden="true">03</span><strong>Schedule.</strong> Crew days are set when the material is on hand, not before.</li>
+        <li><span class="step-idx" aria-hidden="true">04</span><strong>Clear.</strong> Nails are swept with a magnet, and debris leaves with the crew.</li>
       </ol>
     </section>
 
     <section class="band" id="area">
       <h2>Service area</h2>
+      <svg class="section-rule" viewBox="0 0 80 2" aria-hidden="true" focusable="false">
+        <line x1="0" y1="1" x2="80" y2="1"></line>
+      </svg>
       <p>We work on the ridge streets and the older blocks nearby. The yard is at 875 Sample Road. If a roof is outside a reasonable drive, we decline it on the first call.</p>
     </section>
 
     <section class="band" id="questions">
       <h2>Questions</h2>
+      <svg class="section-rule" viewBox="0 0 80 2" aria-hidden="true" focusable="false">
+        <line x1="0" y1="1" x2="80" y2="1"></line>
+      </svg>
       <div class="faqs">
         <details>
           <summary>Is a stain always a full replacement?</summary>
@@ -98,20 +118,101 @@
       </div>
     </section>
 
-    <section class="band quote" id="quote">
-      <div>
-        <h2>Ask for a quote</h2>
-        <p>Call, email, or send a note with the address and what you are seeing inside or on the roof.</p>
+    <section class="band consult" id="consult">
+      <div class="consult-intro">
+        <h2>Schedule a consultation</h2>
+        <svg class="section-rule" viewBox="0 0 80 2" aria-hidden="true" focusable="false">
+          <line x1="0" y1="1" x2="80" y2="1"></line>
+        </svg>
+        <p>Pick a day and a time for us to come look at the roof. Call or email if you would rather talk first.</p>
         <p><a href="tel:+15550100194">(555) 010-0194</a></p>
         <p><a href="mailto:thistle.ridge@example.com">thistle.ridge@example.com</a></p>
         <p>875 Sample Road</p>
       </div>
-      <form class="quote-form" action="sent.html" method="get">
-        <label>Name <input name="name" type="text" required maxlength="80" autocomplete="name"></label>
-        <label>Phone or email <input name="contact" type="text" required maxlength="120"></label>
-        <label>The roof <textarea name="message" required maxlength="800"></textarea></label>
-        <button class="button" type="submit">Ask for a quote</button>
-        <p class="form-note" id="concept-note">Concept form, a live version would send to your inbox.</p>
+      <form class="consult-form" id="consult-form" action="sent.html" method="get" novalidate>
+        <p class="consult-live visually-hidden" id="consult-live" aria-live="polite" aria-atomic="true"></p>
+        <p class="consult-hint">Example times for this concept site. Nothing is actually booked.</p>
+
+        <div class="consult-fallback">
+          <label>Day <input name="fallback-day" type="date" required></label>
+          <label>Time
+            <select name="fallback-time" required>
+              <option value="">Example times</option>
+              <option value="8:00 a.m.">8:00 a.m.</option>
+              <option value="10:00 a.m.">10:00 a.m.</option>
+              <option value="1:00 p.m.">1:00 p.m.</option>
+              <option value="3:00 p.m.">3:00 p.m.</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="consult-enhanced">
+          <fieldset class="consult-panel" data-step="1">
+            <legend>1. Choose a day</legend>
+            <p class="consult-hint">Past days and Sundays are closed. These are example openings, not a live calendar.</p>
+            <div class="cal">
+              <div class="cal-toolbar">
+                <button type="button" class="cal-nav cal-prev" aria-label="Previous month">
+                  <span aria-hidden="true">‹</span>
+                </button>
+                <h3 class="cal-month" id="cal-month">Month</h3>
+                <button type="button" class="cal-nav cal-next" aria-label="Next month">
+                  <span aria-hidden="true">›</span>
+                </button>
+              </div>
+              <div class="cal-weekdays" aria-hidden="true">
+                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+              </div>
+              <div class="cal-grid" role="grid" aria-labelledby="cal-month"></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="consult-panel" data-step="2" hidden>
+            <legend>2. Choose a time</legend>
+            <p class="consult-hint" data-slot-intro>Example time slots for the day you picked. A live calendar would show real openings.</p>
+            <div class="slots" role="group" aria-label="Example time slots">
+              <button type="button" class="slot" aria-pressed="false" data-time="8:00 a.m.">8:00 a.m.</button>
+              <button type="button" class="slot" aria-pressed="false" data-time="10:00 a.m.">10:00 a.m.</button>
+              <button type="button" class="slot" aria-pressed="false" data-time="1:00 p.m.">1:00 p.m.</button>
+              <button type="button" class="slot" aria-pressed="false" data-time="3:00 p.m.">3:00 p.m.</button>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="consult-details">
+          <fieldset class="consult-panel-details">
+            <legend>3. Your details</legend>
+            <label>Name <input name="name" type="text" required maxlength="80" autocomplete="name"></label>
+            <label>Email <input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+            <label>Property address <input name="address" type="text" required maxlength="160" autocomplete="street-address"></label>
+            <label>What's going on
+              <select name="reason" required>
+                <option value="">Select one</option>
+                <option value="leak">Leak</option>
+                <option value="storm">Storm damage</option>
+                <option value="replacement">Replacement</option>
+                <option value="inspection">Inspection</option>
+                <option value="other">Other</option>
+              </select>
+            </label>
+            <label><span>Note <span class="optional">(optional)</span></span> <textarea name="note" maxlength="800" rows="3"></textarea></label>
+          </fieldset>
+        </div>
+
+        <div class="consult-confirm" hidden>
+          <p class="consult-kicker">Visit requested</p>
+          <p class="consult-summary" id="consult-summary"></p>
+          <p class="consult-demo-note">This is a demo. A live version would hold the time and send you a confirmation. Nothing was booked.</p>
+          <button type="button" class="button consult-reset">Schedule another visit</button>
+        </div>
+
+        <div class="consult-actions">
+          <button type="button" class="consult-back">Back</button>
+          <button type="button" class="button consult-next">Continue</button>
+          <button class="button consult-submit" type="submit">Request this visit</button>
+        </div>
+        <input type="hidden" name="day" value="">
+        <input type="hidden" name="time" value="">
       </form>
     </section>
   </main>
@@ -119,6 +220,11 @@
     <p>Thistle &amp; Ridge · Roofing</p>
     <p>Concept site by Michael Goss Imaging. Not a real business.</p>
   </footer>
-  <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/DrawSVGPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/Flip.min.js"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
