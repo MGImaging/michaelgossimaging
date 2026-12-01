@@ -1,6 +1,7 @@
 import { animate, stagger, splitText, createDrawable, utils } from 'animejs'
 import { initPixelField } from './pixel-field.js'
 import { initRolodex } from './rolodex.js'
+import { initScenes } from './scenes.js'
 
 function canHoverDesktop() {
   return window.matchMedia('(hover: hover) and (pointer: fine)').matches
@@ -71,126 +72,6 @@ function initHeroIntro() {
   }
 }
 
-function filmState(rect, vh, atEnd) {
-  const mid = vh * 0.5
-  const top = rect.top
-  const bottom = rect.bottom
-  const center = top + (bottom - top) / 2
-  if (bottom <= 0 || top >= vh) {
-    const leavingUp = bottom <= 0
-    return { opacity: 0, y: leavingUp ? -40 : 40, dist: Math.abs(center - mid) + vh }
-  }
-  const stageTop = vh * 0.18
-  const stageBottom = vh * 0.82
-  const intersectsStage = bottom > stageTop && top < stageBottom
-  const coversMid = top <= mid && bottom >= mid
-  if (coversMid || (atEnd && bottom > vh * 0.16 && top < vh)) {
-    return { opacity: 1, y: 0, dist: 0, pin: true }
-  }
-  if (intersectsStage) {
-    const visible = Math.min(bottom, stageBottom) - Math.max(top, stageTop)
-    if (visible >= vh * 0.22) return { opacity: 1, y: 0, dist: Math.abs(center - mid), pin: true }
-  }
-
-  const leavingUp = bottom < mid
-  const dist = leavingUp ? mid - bottom : top - mid
-  const range = vh * 0.7
-  const t = Math.min(1, Math.max(0, dist / range))
-  const ease = t * t * (3 - 2 * t)
-  return {
-    opacity: Math.max(0, 1 - ease),
-    y: (leavingUp ? -1 : 1) * 40 * ease,
-    dist: Math.abs(center - mid),
-    pin: false,
-  }
-}
-
-function initFilmScroll(dex) {
-  const blocks = [...document.querySelectorAll('[data-film]')]
-  if (!blocks.length) return
-
-  const sectionIds = (dex?.sections || []).map((s) => s.id)
-
-  const apply = () => {
-    const vh = window.innerHeight
-    const max = document.documentElement.scrollHeight - vh
-    const atEnd = window.scrollY >= max - 4
-    let currentId = sectionIds[0] || 'top'
-    let best = Infinity
-    let pin = null
-    const states = []
-
-    for (const block of blocks) {
-      const rect = block.getBoundingClientRect()
-      const state = filmState(rect, vh, atEnd)
-      states.push({ block, rect, state })
-      const id = block.getAttribute('data-film-section') || block.closest('[id]')?.id
-      if (id && sectionIds.includes(id) && state.dist < best && rect.bottom > 0 && rect.top < vh) {
-        best = state.dist
-        currentId = id
-        pin = block
-      } else if (!pin && rect.bottom > 0 && rect.top < vh && state.dist < best) {
-        best = state.dist
-        pin = block
-      }
-    }
-
-    // Always keep the closest in-view block fully readable so the stage never goes blank.
-    for (const { block, state } of states) {
-      const live = block === pin ? { opacity: 1, y: 0 } : state
-      block.style.opacity = String(live.opacity)
-      block.style.transform = `translate3d(0, ${live.y}px, 0)`
-    }
-    dex?.setCurrent(currentId)
-  }
-
-  let ticking = false
-  const onScroll = () => {
-    if (ticking) return
-    ticking = true
-    requestAnimationFrame(() => {
-      ticking = false
-      apply()
-    })
-  }
-
-  window.addEventListener('scroll', onScroll, { passive: true })
-  window.addEventListener('resize', onScroll, { passive: true })
-  apply()
-
-  document.querySelectorAll('form input, form textarea, form button').forEach((el) => {
-    el.addEventListener('focusin', () => {
-      const block = el.closest('[data-film]')
-      if (!block) return
-      block.style.opacity = '1'
-      block.style.transform = 'translate3d(0, 0, 0)'
-    })
-  })
-}
-
-function initShotParallax() {
-  const shots = [...document.querySelectorAll('.shot-frame img')]
-  if (!shots.length) return
-  const apply = () => {
-    const vh = window.innerHeight
-    for (const img of shots) {
-      const frame = img.closest('.shot')
-      if (!frame) continue
-      const rect = frame.getBoundingClientRect()
-      if (rect.bottom < 0 || rect.top > vh) continue
-      const t = (rect.top + rect.height / 2 - vh / 2) / vh
-      img.style.transform = `translate3d(0, ${(-t * 8).toFixed(2)}%, 0) scale(1.08)`
-    }
-  }
-  let ticking = false
-  window.addEventListener('scroll', () => {
-    if (ticking) return
-    ticking = true
-    requestAnimationFrame(() => { ticking = false; apply() })
-  }, { passive: true })
-  apply()
-}
-
 function initConceptHover() {
   if (!canHoverDesktop()) return
   const row = document.querySelector('.home-concept-row')
@@ -207,20 +88,64 @@ function initConceptHover() {
   lazy.observe(row)
 }
 
+function initStackedTracking(dex) {
+  // Reduced motion / fallback: normal stacked page. Keep the rolodex on the section in view.
+  const sections = [...document.querySelectorAll('.scene[data-scene-dex]')]
+  if (!sections.length || !dex) return
+  let ticking = false
+  const apply = () => {
+    const mid = window.innerHeight * 0.4
+    let best = sections[0]
+    for (const el of sections) {
+      const rect = el.getBoundingClientRect()
+      if (rect.top <= mid) best = el
+    }
+    dex.setCurrent(best.dataset.sceneDex)
+  }
+  window.addEventListener('scroll', () => {
+    if (ticking) return
+    ticking = true
+    requestAnimationFrame(() => { ticking = false; apply() })
+  }, { passive: true })
+  apply()
+}
+
 export function initHomeFilm() {
+  const root = document.documentElement
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   initPixelField(document.querySelector('.pixel-field'), { reduce })
 
+  let film = null
   const dex = initRolodex({
     reduce,
-    scrollToSection: (el) => scrollToSection(el, reduce),
+    scrollToSection: (el) => {
+      if (film) film.goToElement(el)
+      else scrollToSection(el, reduce)
+    },
   })
 
-  if (reduce) return
+  if (reduce || !root.classList.contains('has-scenes')) {
+    root.classList.remove('has-scenes')
+    initStackedTracking(dex)
+    if (!reduce) { initHeroIntro(); initConceptHover() }
+    return
+  }
 
-  document.documentElement.classList.add('is-film')
+  try {
+    film = initScenes({ dex })
+  } catch (error) {
+    film = null
+  }
+  if (!film) {
+    // Never leave a half-built stage: fall back to the plain stacked page.
+    root.classList.remove('has-scenes')
+    initStackedTracking(dex)
+    initHeroIntro()
+    initConceptHover()
+    return
+  }
+
   initHeroIntro()
-  initFilmScroll(dex)
-  initShotParallax()
   initConceptHover()
+  window.__mgiFilm = film
 }
