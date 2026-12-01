@@ -3,7 +3,7 @@ import './style.css'
 if (document.body.dataset.page === 'home') {
   import('./home-film.js')
     .then((mod) => { mod.initHomeFilm() })
-    .catch(() => {})
+    .catch(() => { document.documentElement.classList.remove('has-scenes') })
 }
 
 const yearEl = document.getElementById('year')
