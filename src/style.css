@@ -1768,23 +1768,97 @@ body[data-page="home"] .foot {
   z-index: 1;
 }
 
+/* Text-hugging ink plates: copy never sits on raw mint, even at a block's edge. */
+body[data-page="home"] .hero-grid {
+  position: relative;
+  isolation: isolate;
+}
+body[data-page="home"] .hero-grid::before {
+  content: "";
+  position: absolute;
+  inset: -1rem -8% -1.25rem -6%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 80% 90% at 32% 46%, rgb(16 22 20 / 55%) 0%, rgb(16 22 20 / 22%) 58%, rgb(16 22 20 / 0%) 78%);
+}
+body[data-page="home"] .logo-lockup {
+  background: rgb(16 22 20 / 88%);
+  box-shadow: 0 0 28px 20px rgb(16 22 20 / 88%);
+  border-radius: 0.6rem;
+}
+body[data-page="home"] .hero h1,
+body[data-page="home"] .hero .lede,
+body[data-page="home"] .section-head h2,
+body[data-page="home"] .about h2,
+body[data-page="home"] .contact h2,
+body[data-page="home"] .section-head .kicker,
+body[data-page="home"] .section-head .note,
+body[data-page="home"] .section-head .first-client,
+body[data-page="home"] .section-head .free-sample,
+body[data-page="home"] .about-lead,
+body[data-page="home"] .about .detail,
+body[data-page="home"] .project-copy,
+body[data-page="home"] .close .kicker,
+body[data-page="home"] .build,
+body[data-page="home"] .close-mail,
+body[data-page="home"] .steps li,
+body[data-page="home"] .foot-row,
+body[data-page="home"] .marquee {
+  background: rgb(16 22 20 / 88%);
+  box-shadow: 0 0 26px 18px rgb(16 22 20 / 88%);
+  border-radius: 0.35rem;
+}
+body[data-page="home"] .marquee {
+  box-shadow: none;
+  background: rgb(16 22 20 / 88%);
+}
+body[data-page="home"] .hero {
+  min-height: 100svh;
+}
+@media (min-width: 800px) and (min-height: 640px) {
+  body[data-page="home"] .hero { min-height: 100svh; }
+  body[data-page="home"] .hero-grid {
+    padding: clamp(1.5rem, 3.5vw, 2.75rem) 0 clamp(1.25rem, 3vw, 2.1rem);
+    gap: 1.5rem;
+  }
+}
+
 body[data-page="home"] .hero h1,
 body[data-page="home"] .section-head h2,
 body[data-page="home"] .about h2,
 body[data-page="home"] .contact h2,
 body[data-page="home"] .build {
-  text-shadow: 0 0 28px rgba(16, 22, 20, 0.9), 0 2px 12px rgba(16, 22, 20, 0.75);
+  color: #f4f7f4;
+  text-shadow: 0 1px 2px rgb(16 22 20 / 80%), 0 0 24px rgb(16 22 20 / 70%);
 }
-body[data-page="home"] .hero .lede,
+body[data-page="home"] .hero .lede {
+  max-width: 38rem;
+  color: #f4f7f4;
+  font-size: clamp(1.22rem, 2.15vw, 1.62rem);
+  font-weight: 600;
+  line-height: 1.38;
+  text-shadow: 0 1px 2px rgb(16 22 20 / 90%), 0 0 16px rgb(16 22 20 / 75%);
+}
 body[data-page="home"] .note,
 body[data-page="home"] .kicker,
 body[data-page="home"] .about-lead,
 body[data-page="home"] .close-mail,
+body[data-page="home"] .first-client,
+body[data-page="home"] .detail {
+  text-shadow: 0 1px 2px rgb(16 22 20 / 85%), 0 0 14px rgb(16 22 20 / 70%);
+}
 body[data-page="home"] .text-link {
-  text-shadow: 0 1px 10px rgba(16, 22, 20, 0.95);
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: rgb(16 22 20 / 90%);
+  color: #f4f7f4;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  text-shadow: none;
+  box-shadow: 0 0 0 1px rgb(157 255 194 / 22%);
 }
 body[data-page="home"] .button {
-  box-shadow: 0 0 0 3px color-mix(in srgb, #101614 55%, transparent);
+  box-shadow: 0 0 0 3px #101614, 0 8px 22px rgb(16 22 20 / 40%);
 }
 body[data-page="home"] .hero {
   background: transparent;
@@ -1809,13 +1883,13 @@ body[data-page="home"] .marquee {
 }
 
 body[data-page="home"] .card {
-  background: color-mix(in srgb, #101614 78%, transparent);
+  background: color-mix(in srgb, #101614 90%, transparent);
   border-color: color-mix(in srgb, #9dffc2 22%, #5f8570);
 }
 
 body[data-page="home"] .price-card-main,
 body[data-page="home"] .card.spec-card {
-  background: color-mix(in srgb, #101614 82%, transparent);
+  background: color-mix(in srgb, #101614 92%, transparent);
   border-color: color-mix(in srgb, #9dffc2 35%, transparent);
 }
 
@@ -1838,8 +1912,8 @@ body[data-page="home"] .checks li,
 body[data-page="home"] .steps li span:last-child,
 body[data-page="home"] .project-copy p,
 body[data-page="home"] .case p {
-  color: #d5e6db;
-  text-shadow: 0 1px 8px rgba(16, 22, 20, 0.92);
+  color: #e6f3eb;
+  text-shadow: 0 1px 2px rgb(16 22 20 / 85%), 0 0 12px rgb(16 22 20 / 65%);
 }
 body[data-page="home"] .free-sample {
   color: var(--mint);
@@ -1852,14 +1926,14 @@ body[data-page="home"] .free-sample {
 body[data-page="home"] input,
 body[data-page="home"] select,
 body[data-page="home"] textarea {
-  background: color-mix(in srgb, #101614 65%, transparent);
+  background: color-mix(in srgb, #101614 90%, transparent);
   color: #f4f7f4;
   border-color: color-mix(in srgb, #5f8570 55%, transparent);
   font-size: 1rem;
 }
 
 body[data-page="home"] .segments span {
-  background: color-mix(in srgb, #101614 65%, transparent);
+  background: color-mix(in srgb, #101614 90%, transparent);
   color: #f4f7f4;
   border-color: color-mix(in srgb, #5f8570 55%, transparent);
 }
