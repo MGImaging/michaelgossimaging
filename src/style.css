@@ -1702,3 +1702,374 @@ body.concepts-page .foot {
     animation: none !important;
   }
 }
+
+/* -------------------------------------------------------------------------- */
+/* Homepage film overhaul (body[data-page="home"] only; gallery stays as-is) */
+/* -------------------------------------------------------------------------- */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+html.page-home {
+  scrollbar-width: none;
+  scroll-padding-top: 0;
+  scroll-behavior: auto;
+}
+html.page-home::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+body[data-page="home"] {
+  color-scheme: dark;
+  background: #101614;
+  color: #f4f7f4;
+  --line: color-mix(in srgb, #5f8570 42%, transparent);
+  --muted: #b7c9be;
+  --surface: color-mix(in srgb, #101614 70%, transparent);
+}
+
+body[data-page="home"] .pixel-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #101614;
+  background-image: url("/images/pixel-field.png");
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+body[data-page="home"] .pixel-field canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+body[data-page="home"] .pixel-field.is-live {
+  background-image: none;
+}
+
+body[data-page="home"] main,
+body[data-page="home"] .foot {
+  position: relative;
+  z-index: 1;
+}
+
+body[data-page="home"] .hero h1,
+body[data-page="home"] .section-head h2,
+body[data-page="home"] .about h2,
+body[data-page="home"] .contact h2,
+body[data-page="home"] .build {
+  text-shadow: 0 0 28px rgba(16, 22, 20, 0.9), 0 2px 12px rgba(16, 22, 20, 0.75);
+}
+body[data-page="home"] .hero .lede,
+body[data-page="home"] .note,
+body[data-page="home"] .kicker,
+body[data-page="home"] .about-lead,
+body[data-page="home"] .close-mail,
+body[data-page="home"] .text-link {
+  text-shadow: 0 1px 10px rgba(16, 22, 20, 0.95);
+}
+body[data-page="home"] .button {
+  box-shadow: 0 0 0 3px color-mix(in srgb, #101614 55%, transparent);
+}
+body[data-page="home"] .hero {
+  background: transparent;
+}
+
+body[data-page="home"] .hero-fx {
+  display: none;
+}
+
+body[data-page="home"] .websites,
+body[data-page="home"] .process,
+body[data-page="home"] .home-concepts,
+body[data-page="home"] .work,
+body[data-page="home"] .method-sec,
+body[data-page="home"] .standards,
+body[data-page="home"] .about,
+body[data-page="home"] .contact,
+body[data-page="home"] .close,
+body[data-page="home"] .foot,
+body[data-page="home"] .marquee {
+  background: transparent;
+}
+
+body[data-page="home"] .card {
+  background: color-mix(in srgb, #101614 78%, transparent);
+  border-color: color-mix(in srgb, #9dffc2 22%, #5f8570);
+}
+
+body[data-page="home"] .price-card-main,
+body[data-page="home"] .card.spec-card {
+  background: color-mix(in srgb, #101614 82%, transparent);
+  border-color: color-mix(in srgb, #9dffc2 35%, transparent);
+}
+
+body[data-page="home"] .marquee {
+  border-color: var(--line);
+}
+
+body[data-page="home"] .marquee p {
+  color: #f4f7f4;
+}
+
+body[data-page="home"] .note,
+body[data-page="home"] .detail,
+body[data-page="home"] .about-lead,
+body[data-page="home"] .first-client,
+body[data-page="home"] .own,
+body[data-page="home"] .after-offer,
+body[data-page="home"] .habit p,
+body[data-page="home"] .checks li,
+body[data-page="home"] .steps li span:last-child,
+body[data-page="home"] .project-copy p,
+body[data-page="home"] .case p {
+  color: #d5e6db;
+  text-shadow: 0 1px 8px rgba(16, 22, 20, 0.92);
+}
+body[data-page="home"] .free-sample {
+  color: var(--mint);
+}
+
+body[data-page="home"] .free-sample {
+  color: var(--mint);
+}
+
+body[data-page="home"] input,
+body[data-page="home"] select,
+body[data-page="home"] textarea {
+  background: color-mix(in srgb, #101614 65%, transparent);
+  color: #f4f7f4;
+  border-color: color-mix(in srgb, #5f8570 55%, transparent);
+  font-size: 1rem;
+}
+
+body[data-page="home"] .segments span {
+  background: color-mix(in srgb, #101614 65%, transparent);
+  color: #f4f7f4;
+  border-color: color-mix(in srgb, #5f8570 55%, transparent);
+}
+
+body[data-page="home"] .segments input:checked + span {
+  background: var(--mint);
+  color: #101614;
+  border-color: var(--mint);
+}
+
+body[data-page="home"] #form-status.form-ok {
+  color: var(--mint);
+}
+
+body[data-page="home"] .shell {
+  width: min(100% - 2.5rem - env(safe-area-inset-left) - env(safe-area-inset-right), var(--shell));
+  padding-right: 2.85rem;
+}
+
+/* Direction-aware film: content is visible by default. JS only adds transforms
+   after html.is-film is set, so a failed load never leaves a blank page. */
+html.is-film [data-film] {
+  will-change: opacity, transform;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ---- Rolodex ----------------------------------------------------------- */
+
+body[data-page="home"] .dex {
+  position: fixed;
+  top: 50%;
+  right: max(0.35rem, env(safe-area-inset-right));
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  width: 3.15rem;
+  height: min(22rem, 62svh);
+  padding: 0.7rem 0.25rem;
+  border: 1px solid color-mix(in srgb, #9dffc2 28%, transparent);
+  border-radius: 1.15rem;
+  background: color-mix(in srgb, #101614 88%, transparent);
+  color: #f4f7f4;
+  transform: translateY(-50%);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  overflow: hidden;
+  transition: width 0.28s ease, height 0.28s ease, padding 0.28s ease;
+}
+
+body[data-page="home"] .dex.is-expanded,
+body[data-page="home"] .dex:focus-within {
+  width: min(12.75rem, calc(100vw - 1.25rem));
+  height: auto;
+  max-height: min(36rem, 86svh);
+  padding: 0.85rem 0.65rem 1.15rem;
+  overflow: visible;
+  cursor: ns-resize;
+}
+
+body[data-page="home"] .dex-kicker {
+  display: none;
+  margin: 0 0 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mint);
+  text-align: left;
+  pointer-events: none;
+}
+
+body[data-page="home"] .dex.is-expanded .dex-kicker,
+body[data-page="home"] .dex:focus-within .dex-kicker {
+  display: block;
+}
+
+body[data-page="home"] .dex-now {
+  margin: 0;
+  padding: 0.2rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: var(--mint);
+  position: absolute;
+  inset: 1.1rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+body[data-page="home"] .dex.is-expanded .dex-now,
+body[data-page="home"] .dex:focus-within .dex-now {
+  display: none;
+}
+
+body[data-page="home"] .dex-wheel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  perspective: 700px;
+  transform-style: preserve-3d;
+  opacity: 0;
+  pointer-events: none;
+}
+
+body[data-page="home"] .dex.is-expanded .dex-wheel,
+body[data-page="home"] .dex:focus-within .dex-wheel,
+body[data-page="home"] .dex-wheel:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+body[data-page="home"] .dex-item {
+  --offset: 0;
+  --abs: 0;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  transform: rotateX(calc(var(--offset) * -4deg));
+  opacity: calc(1 - min(0.25, var(--abs) * 0.05));
+  transform-origin: center left;
+  transition: transform 0.2s ease, opacity 0.2s ease, color 0.16s ease;
+}
+
+body[data-page="home"] .dex-item a {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.25rem 0.55rem;
+  color: inherit;
+  font-size: 0.98rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  border-radius: 0.5rem;
+}
+
+body[data-page="home"] .dex-item.is-current {
+  font-weight: 600;
+  color: var(--mint);
+}
+
+body[data-page="home"] .dex-item.is-current a {
+  font-weight: 600;
+}
+
+body[data-page="home"] .dex-item:not(.is-current) a {
+  color: #d7efe0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .dex,
+  body[data-page="home"] .dex-item,
+  body[data-page="home"] .dex-kicker,
+  body[data-page="home"] .dex-now,
+  body[data-page="home"] .dex-wheel {
+    transition: none;
+  }
+  body[data-page="home"] .dex-item {
+    transform: none;
+    opacity: 1;
+  }
+  body[data-page="home"] .marquee-track {
+    animation: none;
+  }
+  html.is-film [data-film] {
+    will-change: auto;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 699px) {
+  body[data-page="home"] .dex {
+    width: 2.7rem;
+    height: 44vh;
+    right: max(0.2rem, env(safe-area-inset-right));
+  }
+}
+
+/* No-JS: the section list stays open and clickable. JS adds .is-dex and collapses it. */
+html:not(.is-dex) body[data-page="home"] .dex {
+  width: min(13.5rem, calc(100vw - 1.5rem));
+  height: auto;
+  max-height: 80svh;
+  padding: 0.9rem 0.7rem 1rem;
+  overflow: auto;
+}
+html:not(.is-dex) body[data-page="home"] .dex-kicker { display: block; }
+html:not(.is-dex) body[data-page="home"] .dex-now { display: none; }
+html:not(.is-dex) body[data-page="home"] .dex-wheel {
+  opacity: 1;
+  pointer-events: auto;
+  height: auto;
+}
+html:not(.is-dex) body[data-page="home"] .dex-item {
+  transform: none;
+  opacity: 1;
+}
