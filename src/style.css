@@ -1737,6 +1737,20 @@ body[data-page="home"] {
   --line: color-mix(in srgb, #5f8570 42%, transparent);
   --muted: #b7c9be;
   --surface: color-mix(in srgb, #101614 70%, transparent);
+  --gutter-base: clamp(20px, 4vw, 2.75rem);
+  --gutter-left: max(var(--gutter-base), env(safe-area-inset-left, 0px));
+  --gutter-right: max(var(--gutter-base), env(safe-area-inset-right, 0px));
+  /* Collapsed rolodex occupancy from the viewport edge, plus a gap. */
+  --dex-reserve: calc(2.7rem + 0.2rem + 0.75rem);
+  /* When the centered shell already clears the viewport gutter, don't add more. */
+  --shell-side: max(0px, calc((100vw - min(100vw, var(--shell))) / 2));
+  --content-pad-left: max(0px, calc(var(--gutter-left) - var(--shell-side)));
+  --content-pad-right: max(0px, calc(var(--gutter-right) + var(--dex-reserve) - var(--shell-side)));
+}
+@media (min-width: 700px) {
+  body[data-page="home"] {
+    --dex-reserve: calc(3.15rem + 0.35rem + 0.75rem);
+  }
 }
 
 body[data-page="home"] .pixel-field {
@@ -1818,7 +1832,7 @@ body[data-page="home"] .hero {
 @media (min-width: 800px) and (min-height: 640px) {
   body[data-page="home"] .hero { min-height: 100svh; }
   body[data-page="home"] .hero-grid {
-    padding: clamp(1.5rem, 3.5vw, 2.75rem) 0 clamp(1.25rem, 3vw, 2.1rem);
+    padding-block: clamp(1.5rem, 3.5vw, 2.75rem) clamp(1.25rem, 3vw, 2.1rem);
     gap: 1.5rem;
   }
 }
@@ -1948,9 +1962,54 @@ body[data-page="home"] #form-status.form-ok {
   color: var(--mint);
 }
 
-body[data-page="home"] .shell {
-  width: min(100% - 2.5rem - env(safe-area-inset-left) - env(safe-area-inset-right), var(--shell));
-  padding-right: 2.85rem;
+body[data-page="home"] .shell,
+body[data-page="home"] .hero-grid,
+body[data-page="home"] .process-window,
+body[data-page="home"] .shot-pair {
+  box-sizing: border-box;
+  width: min(100%, var(--shell));
+  margin-inline: auto;
+  padding-left: var(--content-pad-left);
+  padding-right: var(--content-pad-right);
+}
+
+body[data-page="home"] .marquee {
+  box-sizing: border-box;
+  width: auto;
+  max-width: none;
+  margin-left: calc((100% - min(100%, var(--shell))) / 2 + var(--content-pad-left));
+  margin-right: calc((100% - min(100%, var(--shell))) / 2 + var(--content-pad-right));
+}
+
+body[data-page="home"] .hero h1,
+body[data-page="home"] .hero h1 .line,
+body[data-page="home"] .hero h1 .line-inner,
+body[data-page="home"] h2,
+body[data-page="home"] h3,
+body[data-page="home"] .build,
+body[data-page="home"] .steps strong,
+body[data-page="home"] .shot .num,
+body[data-page="home"] .lede,
+body[data-page="home"] .note {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+body[data-page="home"] .logo-lockup {
+  max-width: 100%;
+}
+
+body[data-page="home"] p,
+body[data-page="home"] a,
+body[data-page="home"] li,
+body[data-page="home"] label,
+body[data-page="home"] legend,
+body[data-page="home"] .form-mail {
+  overflow-wrap: anywhere;
+}
+
+body[data-page="home"] .skip {
+  left: max(0.75rem, env(safe-area-inset-left, 0px), 20px);
 }
 
 /* Direction-aware film: content is visible by default. JS only adds transforms
