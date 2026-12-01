@@ -10,101 +10,323 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <p class="concept">Concept site by Michael Goss Imaging. Not a real business.</p>
-  <header class="top">
-    <a class="brand" href="#top">Linen Chair</a>
-    <nav aria-label="Primary">
-      <a href="#services">Services</a>
-      <a href="#process">Process</a>
-      <a href="#area">Studio</a>
-      <a href="#questions">Questions</a>
-      <a href="#book">Book</a>
-    </nav>
-  </header>
+
   <main id="main">
-    <section class="hero" id="top">
-      <div>
-        <p class="kicker">Hair studio</p>
-        <h1 class="display">A careful cut. Color that grows out kindly.</h1>
-        <p class="lede">Linen Chair is a one-room studio for haircuts and color. The work is shaped around the hair you already have, and around the time you can spend on it between visits.</p>
+    <div class="film-track" id="film">
+      <div class="film-stage" id="stage">
+        <header class="top">
+          <a class="brand" href="#top">Linen Chair</a>
+          <nav aria-label="Primary">
+            <a href="#services">Services</a>
+            <a href="#process">Process</a>
+            <a href="#stylists">Stylists</a>
+            <a href="#area">Studio</a>
+            <a href="#book">Schedule an appointment</a>
+          </nav>
+        </header>
+        <div class="letterbox letterbox-top" aria-hidden="true">
+          <span>Linen Chair</span>
+          <span>Hair studio</span>
+        </div>
+
+        <div class="frame">
+          <svg class="film-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path class="morph-line" fill="none" stroke="#b7a394" stroke-width="0.35" d="M8 97.5 C 32 97.5, 68 97.5, 92 97.5"></path>
+            <path class="morph-line-b" fill="none" stroke="none" d="M8 96 C 32 99.6, 68 99.6, 92 96"></path>
+            <path class="morph-line-c" fill="none" stroke="none" d="M8 97.5 C 32 97.5, 68 97.5, 92 97.5"></path>
+          </svg>
+
+          <section class="shot shot-title" id="top" data-shot="title">
+            <div class="shot-copy title-card">
+              <svg class="chair-logo" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path class="logo-stroke" d="M22 18h20M24 18v22a8 8 0 0 0 16 0V18" stroke="currentColor" stroke-width="1.6"></path>
+                <path class="logo-stroke" d="M18 46h28" stroke="currentColor" stroke-width="1.6"></path>
+              </svg>
+              <p class="kicker title-kicker">Hair studio</p>
+              <h1 class="display film-title">Linen Chair</h1>
+              <p class="title-tag">A careful cut. Color that grows out kindly.</p>
+              <p class="title-actions"><a class="schedule-cta" href="#book">Schedule an appointment</a></p>
+            </div>
+          </section>
+
+          <section class="shot shot-room" id="room" data-shot="room">
+            <div class="media">
+              <img src="hero.jpg" width="1600" height="1200" alt="A bright hair studio with styling chairs, mirrors, and a long window." decoding="async" fetchpriority="high">
+            </div>
+            <div class="veil" aria-hidden="true"></div>
+            <div class="shot-copy room-copy">
+              <p class="kicker">The room</p>
+              <h2 class="display room-title">A careful cut.</h2>
+              <p class="display room-title room-title-b">Color that grows out kindly.</p>
+              <p class="lede">Linen Chair is a one-room studio for haircuts and color. The work is shaped around the hair you already have, and around the time you can spend on it between visits.</p>
+            </div>
+          </section>
+
+          <section class="shot shot-services" id="services" data-shot="services">
+            <div class="media media-alt">
+              <img src="hair.jpg" width="1400" height="935" alt="Long hair seen from behind, with both hands lifted to the crown." loading="lazy" decoding="async">
+            </div>
+            <div class="veil veil-strong" aria-hidden="true"></div>
+            <div class="shot-copy services-copy">
+              <p class="kicker">The menu</p>
+              <h2 class="display">Services</h2>
+              <p class="lede">Priced at the visit, after a short talk about length, color, and how the hair behaves at home. <span class="example-note">Prices shown are examples for this concept, not a real menu.</span></p>
+              <ul class="service-list">
+                <li>
+                  <div class="service-head">
+                    <h3>Cut</h3>
+                    <p class="price">$68 <span>example</span></p>
+                  </div>
+                  <p>A dry consult, then the cut. Fringe, layers, or a blunt shape. We finish so you can see the line in the mirror.</p>
+                </li>
+                <li>
+                  <div class="service-head">
+                    <h3>Color</h3>
+                    <p class="price">$110 <span>example</span></p>
+                  </div>
+                  <p>Root color, a gloss, or a lighter piece through the mid-lengths. We talk about the grow-out before the color is mixed.</p>
+                </li>
+                <li>
+                  <div class="service-head">
+                    <h3>Cut and color</h3>
+                    <p class="price">$155 <span>example</span></p>
+                  </div>
+                  <p>Both in one visit when the schedule allows a long chair. Color first, then the cut once the hair is dry.</p>
+                </li>
+                <li>
+                  <div class="service-head">
+                    <h3>Shape only</h3>
+                    <p class="price">$32 <span>example</span></p>
+                  </div>
+                  <p>A fringe trim or a small clean-up between full cuts. Bring a photo only if it helps the words.</p>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="shot shot-process" id="process" data-shot="process">
+            <div class="shot-copy process-copy">
+              <p class="kicker">The visit</p>
+              <h2 class="display">In the chair</h2>
+              <ol>
+                <li>
+                  <span>01</span>
+                  <h3>Conversation</h3>
+                  <p>We look at the hair dry, ask what you want to keep, and say if the idea needs more than one visit.</p>
+                </li>
+                <li>
+                  <span>02</span>
+                  <h3>The work</h3>
+                  <p>Color is applied in sections you can follow. A cut is checked in the mirror before it is dried.</p>
+                </li>
+                <li>
+                  <span>03</span>
+                  <h3>Home notes</h3>
+                  <p>You leave with how to wash it this week, not with a shopping list you did not ask for.</p>
+                </li>
+              </ol>
+            </div>
+          </section>
+
+          <section class="shot shot-stylists" id="stylists" data-shot="stylists">
+            <div class="shot-copy stylists-copy">
+              <p class="kicker">The chairs</p>
+              <h2 class="display">Stylists</h2>
+              <p class="lede example-note">Placeholder stylists for this concept. These are not real people.</p>
+              <div class="stylist-grid">
+                <article class="stylist-card">
+                  <p class="placeholder-label">Placeholder</p>
+                  <h3>Stylist A</h3>
+                  <p>Cuts, fringe, and the shape of the line. Example role only.</p>
+                </article>
+                <article class="stylist-card">
+                  <p class="placeholder-label">Placeholder</p>
+                  <h3>Stylist B</h3>
+                  <p>Color, gloss, and grow-out planning. Example role only.</p>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="shot shot-studio" id="area" data-shot="studio">
+            <div class="media" aria-hidden="true">
+              <img src="hero.jpg" width="1600" height="1200" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="veil" aria-hidden="true"></div>
+            <div class="shot-copy studio-copy">
+              <p class="kicker">The studio</p>
+              <h2 class="display">16 Example Court</h2>
+              <p class="lede">Linen Chair sees clients from the court and the nearby blocks. The room has three chairs. One stylist works at a time, so the schedule is the schedule.</p>
+              <p class="hours"><span class="example-note">Example hours, for this concept only.</span> Tuesday to Friday, 10 to 6. Saturday, 9 to 3. Sunday and Monday, closed.</p>
+            </div>
+          </section>
+
+          <section class="shot shot-questions" id="questions" data-shot="questions">
+            <div class="shot-copy questions-copy">
+              <p class="kicker">Before you sit</p>
+              <h2 class="display">Questions</h2>
+              <div class="faqs">
+                <details>
+                  <summary>How long is a color visit?</summary>
+                  <p>A gloss is often a short afternoon. A root retouch with a cut is longer. We give a time when we book, based on the hair, not a single number for everyone.</p>
+                </details>
+                <details>
+                  <summary>I have not had a haircut in a long while.</summary>
+                  <p>That is a normal first visit. We decide together how much length to take, and we can stop shorter of a big change.</p>
+                </details>
+                <details>
+                  <summary>Do you use a particular color line?</summary>
+                  <p>We use professional color chosen for the hair in the chair. The bowl is mixed for that visit.</p>
+                </details>
+                <details>
+                  <summary>Can I bring a child to sit with me?</summary>
+                  <p>A quiet seat is fine. The room is small, so a long visit with several children is better on a quieter weekday.</p>
+                </details>
+              </div>
+            </div>
+          </section>
+
+          <div class="wipe" aria-hidden="true"></div>
+        </div>
+
+        <div class="letterbox letterbox-bottom" aria-hidden="true">
+          <span>Concept site by Michael Goss Imaging</span>
+          <span class="lb-progress"><i></i></span>
+        </div>
       </div>
-      <figure>
-        <img src="hero.jpg" width="1600" height="1200" alt="A bright hair studio with styling chairs, mirrors, and a long window.">
-      </figure>
-    </section>
+    </div>
 
-    <section class="split" id="services">
-      <div class="sticky-col">
-        <h2>Services</h2>
-        <p>Priced at the visit, after a short talk about length, color, and how the hair behaves at home.</p>
-        <img src="hair.jpg" width="1400" height="935" alt="Long hair seen from behind, with both hands lifted to the crown.">
+    <section class="schedule" id="book">
+      <div class="schedule-intro">
+        <p class="kicker">Appointments</p>
+        <h2 class="display">Schedule an appointment</h2>
+        <p class="lede">Pick a service, a placeholder stylist, and an example time. Call or email if you would rather talk first.</p>
+        <p class="contact">
+          <a href="tel:+15550100136">(555) 010-0136</a>
+          <span aria-hidden="true"> · </span>
+          <a href="mailto:linen.chair@example.com">linen.chair@example.com</a>
+        </p>
+        <p class="example-note">Example contact, times, and prices for this concept. Nothing is actually booked.</p>
       </div>
-      <ul class="service-list">
-        <li><h3>Cut</h3><p>A dry consult, then the cut. Fringe, layers, or a blunt shape. We finish so you can see the line in the mirror.</p></li>
-        <li><h3>Color</h3><p>Root color, a gloss, or a lighter piece through the mid-lengths. We talk about the grow-out before the color is mixed.</p></li>
-        <li><h3>Cut and color</h3><p>Both in one visit when the schedule allows a long chair. Color first, then the cut once the hair is dry.</p></li>
-        <li><h3>Shape only</h3><p>A fringe trim or a small clean-up between full cuts. Bring a photo only if it helps the words.</p></li>
-      </ul>
-    </section>
 
-    <section class="band" id="process">
-      <h2>In the chair</h2>
-      <ol>
-        <li><span>01</span><h3>Conversation</h3><p>We look at the hair dry, ask what you want to keep, and say if the idea needs more than one visit.</p></li>
-        <li><span>02</span><h3>The work</h3><p>Color is applied in sections you can follow. A cut is checked in the mirror before it is dried.</p></li>
-        <li><span>03</span><h3>Home notes</h3><p>You leave with how to wash it this week, not with a shopping list you did not ask for.</p></li>
-      </ol>
-    </section>
+      <form class="book-form" id="book-form" action="sent.html" method="get" novalidate>
+        <p class="book-live visually-hidden" id="book-live" aria-live="polite" aria-atomic="true"></p>
 
-    <section class="band" id="area">
-      <h2>The studio</h2>
-      <p>16 Example Court. Linen Chair sees clients from the court and the nearby blocks. The room has three chairs. One stylist works at a time, so the schedule is the schedule.</p>
-    </section>
+        <div class="book-fallback">
+          <label>Service
+            <select name="fallback-service" required>
+              <option value="">Example services</option>
+              <option value="cut">Cut · 1 hour · $68 example</option>
+              <option value="color">Color · 2 hours · $110 example</option>
+              <option value="cut-color">Cut and color · 2 hours 30 minutes · $155 example</option>
+              <option value="shape">Shape only · 30 minutes · $32 example</option>
+            </select>
+          </label>
+          <label>Stylist
+            <select name="fallback-stylist" required>
+              <option value="">Placeholder stylists</option>
+              <option value="a">Stylist A (placeholder)</option>
+              <option value="b">Stylist B (placeholder)</option>
+              <option value="any">No preference (placeholder)</option>
+            </select>
+          </label>
+          <label>Day <input name="fallback-day" type="date" required></label>
+          <label>Time
+            <select name="fallback-time" required>
+              <option value="">Example times</option>
+              <option value="10:00 a.m.">10:00 a.m.</option>
+              <option value="11:00 a.m.">11:00 a.m.</option>
+              <option value="1:00 p.m.">1:00 p.m.</option>
+              <option value="2:00 p.m.">2:00 p.m.</option>
+              <option value="3:00 p.m.">3:00 p.m.</option>
+            </select>
+          </label>
+          <label>Name <input name="fallback-name" type="text" required maxlength="80" autocomplete="name"></label>
+          <label>Email <input name="fallback-email" type="email" required maxlength="120" autocomplete="email"></label>
+          <label><span>Phone <span class="optional">(optional)</span></span> <input name="fallback-phone" type="tel" maxlength="40" autocomplete="tel"></label>
+          <label><span>Notes <span class="optional">(optional)</span></span> <textarea name="fallback-notes" maxlength="800" rows="3"></textarea></label>
+          <button type="submit">Schedule an appointment</button>
+        </div>
 
-    <section class="band" id="questions">
-      <h2>Questions</h2>
-      <div class="faqs">
-        <details>
-          <summary>How long is a color visit?</summary>
-          <p>A gloss is often a short afternoon. A root retouch with a cut is longer. We give a time when we book, based on the hair, not a single number for everyone.</p>
-        </details>
-        <details>
-          <summary>I have not had a haircut in a long while.</summary>
-          <p>That is a normal first visit. We decide together how much length to take, and we can stop shorter of a big change.</p>
-        </details>
-        <details>
-          <summary>Do you use a particular color line?</summary>
-          <p>We use professional color chosen for the hair in the chair. The bowl is mixed for that visit.</p>
-        </details>
-        <details>
-          <summary>Can I bring a child to sit with me?</summary>
-          <p>A quiet seat is fine. The room is small, so a long visit with several children is better on a quieter weekday.</p>
-        </details>
-      </div>
-    </section>
+        <div class="book-enhanced">
+          <p class="book-progress" id="book-step-status">Step 1 of 5</p>
 
-    <section class="band book" id="book">
-      <h2>Request a chair</h2>
-      <p>Call, email, or send the form. Say whether you want a cut, color, or both, and a day that suits you.</p>
-      <p><a href="tel:+15550100136">(555) 010-0136</a> · <a href="mailto:linen.chair@example.com">linen.chair@example.com</a></p>
-      <form class="book-form" action="sent.html" method="get">
-        <label>Name <input name="name" required maxlength="80" autocomplete="name"></label>
-        <label>Phone or email <input name="contact" required maxlength="120"></label>
-        <label>What you want <textarea name="message" required maxlength="800"></textarea></label>
-        <button type="submit">Request a chair</button>
-        <p class="form-note" id="concept-note">Concept form, a live version would send to your inbox.</p>
+          <div class="book-panels">
+            <fieldset class="book-panel" data-step="1">
+              <legend>1. Choose a service</legend>
+              <p class="book-hint">Example menu for this concept, with example durations and prices. Not a real price list.</p>
+              <div class="choice-grid" role="group" aria-label="Example services" data-choice="service"></div>
+            </fieldset>
+
+            <fieldset class="book-panel" data-step="2" hidden>
+              <legend>2. Choose a stylist</legend>
+              <p class="book-hint">Placeholder stylists for this concept. These are not real people.</p>
+              <div class="choice-grid" role="group" aria-label="Placeholder stylists" data-choice="stylist"></div>
+            </fieldset>
+
+            <fieldset class="book-panel" data-step="3" hidden>
+              <legend>3. Choose a day</legend>
+              <p class="book-hint">Sundays and Mondays are closed, to match the example hours. Past days are closed. These are example openings, not a live calendar.</p>
+              <div class="cal">
+                <div class="cal-toolbar">
+                  <button type="button" class="cal-nav cal-prev" aria-label="Previous month"><span aria-hidden="true">‹</span></button>
+                  <h3 class="cal-month" id="cal-month">Month</h3>
+                  <button type="button" class="cal-nav cal-next" aria-label="Next month"><span aria-hidden="true">›</span></button>
+                </div>
+                <div class="cal-weekdays" aria-hidden="true">
+                  <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                </div>
+                <div class="cal-grid" role="grid" aria-labelledby="cal-month"></div>
+              </div>
+            </fieldset>
+
+            <fieldset class="book-panel" data-step="4" hidden>
+              <legend>4. Choose a time</legend>
+              <p class="book-hint" data-slot-intro>Example time slots for the day and service you picked. A live calendar would show real openings. Saturday appointments end by 3:00 p.m.</p>
+              <div class="slots" role="group" aria-label="Example time slots"></div>
+            </fieldset>
+
+            <fieldset class="book-panel" data-step="5" hidden>
+              <legend>5. Your details</legend>
+              <p class="book-hint">Example intake only. A live version would send this to the studio.</p>
+              <label>Name <input name="name" type="text" maxlength="80" autocomplete="name"></label>
+              <label>Email <input name="email" type="email" maxlength="120" autocomplete="email"></label>
+              <label><span>Phone <span class="optional">(optional)</span></span> <input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
+              <label><span>Notes <span class="optional">(optional)</span></span> <textarea name="notes" maxlength="800" rows="3"></textarea></label>
+            </fieldset>
+          </div>
+
+          <div class="book-actions">
+            <button type="button" class="book-back">Back</button>
+            <button type="button" class="book-next">Continue</button>
+            <button type="submit" class="book-submit">Confirm appointment</button>
+          </div>
+        </div>
+
+        <div class="book-confirm" hidden>
+          <p class="book-confirm-kicker">Appointment requested</p>
+          <p class="book-summary" id="book-summary"></p>
+          <p class="book-demo-note">This is a demo. A live version would hold the time and send you a confirmation. Nothing was booked.</p>
+          <button type="button" class="book-reset">Schedule another appointment</button>
+        </div>
+
+        <input type="hidden" name="service" value="">
+        <input type="hidden" name="stylist" value="">
+        <input type="hidden" name="day" value="">
+        <input type="hidden" name="time" value="">
       </form>
     </section>
   </main>
+
   <footer>
     <p>Linen Chair · 16 Example Court</p>
     <p>Concept site by Michael Goss Imaging. Not a real business.</p>
   </footer>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-  <script src="app.js"></script>
+  <script type="module" src="app.js?v=2"></script>
 </body>
 </html>
