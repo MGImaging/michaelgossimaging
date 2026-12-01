@@ -1702,3 +1702,610 @@ body.concepts-page .foot {
     animation: none !important;
   }
 }
+
+/* -------------------------------------------------------------------------- */
+/* Homepage film overhaul (body[data-page="home"] only; gallery stays as-is) */
+/* -------------------------------------------------------------------------- */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+html.page-home {
+  scrollbar-width: none;
+  scroll-padding-top: 0;
+  scroll-behavior: auto;
+}
+html.page-home::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+body[data-page="home"] {
+  color-scheme: dark;
+  background: #101614;
+  color: #f4f7f4;
+  --line: color-mix(in srgb, #5f8570 42%, transparent);
+  --muted: #b7c9be;
+  --surface: color-mix(in srgb, #101614 70%, transparent);
+  --gutter-base: clamp(20px, 4vw, 2.75rem);
+  --gutter-left: max(var(--gutter-base), env(safe-area-inset-left, 0px));
+  --gutter-right: max(var(--gutter-base), env(safe-area-inset-right, 0px));
+  /* Collapsed rolodex occupancy from the viewport edge, plus a gap. */
+  --dex-reserve: calc(2.7rem + 0.2rem + 0.75rem);
+  /* When the centered shell already clears the viewport gutter, don't add more. */
+  --shell-side: max(0px, calc((100vw - min(100vw, var(--shell))) / 2));
+  --content-pad-left: max(0px, calc(var(--gutter-left) - var(--shell-side)));
+  --content-pad-right: max(0px, calc(var(--gutter-right) + var(--dex-reserve) - var(--shell-side)));
+}
+@media (min-width: 700px) {
+  body[data-page="home"] {
+    --dex-reserve: calc(3.15rem + 0.35rem + 0.75rem);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 700px) {
+  body[data-page="home"] {
+    --dex-reserve: calc(9rem + 0.35rem + 0.75rem);
+  }
+}
+
+body[data-page="home"] .pixel-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #101614;
+  background-image: url("/images/pixel-field.png");
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+body[data-page="home"] .pixel-field canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+body[data-page="home"] .pixel-field.is-live {
+  background-image: none;
+}
+
+body[data-page="home"] main,
+body[data-page="home"] .foot {
+  position: relative;
+  z-index: 1;
+}
+
+/* Text-hugging ink plates: copy never sits on raw mint, even at a block's edge. */
+body[data-page="home"] .hero-grid {
+  position: relative;
+  isolation: isolate;
+}
+body[data-page="home"] .hero-grid::before {
+  content: "";
+  position: absolute;
+  inset: -1rem -8% -1.25rem -6%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 80% 90% at 32% 46%, rgb(16 22 20 / 55%) 0%, rgb(16 22 20 / 22%) 58%, rgb(16 22 20 / 0%) 78%);
+}
+body[data-page="home"] .logo-lockup {
+  background: rgb(16 22 20 / 88%);
+  box-shadow: 0 0 28px 20px rgb(16 22 20 / 88%);
+  border-radius: 0.6rem;
+}
+body[data-page="home"] .hero h1,
+body[data-page="home"] .hero .lede,
+body[data-page="home"] .section-head h2,
+body[data-page="home"] .about h2,
+body[data-page="home"] .contact h2,
+body[data-page="home"] .section-head .kicker,
+body[data-page="home"] .section-head .note,
+body[data-page="home"] .section-head .first-client,
+body[data-page="home"] .section-head .free-sample,
+body[data-page="home"] .about-lead,
+body[data-page="home"] .about .detail,
+body[data-page="home"] .project-copy,
+body[data-page="home"] .close .kicker,
+body[data-page="home"] .build,
+body[data-page="home"] .close-mail,
+body[data-page="home"] .steps li,
+body[data-page="home"] .foot-row,
+body[data-page="home"] .marquee {
+  background: rgb(16 22 20 / 88%);
+  box-shadow: 0 0 26px 18px rgb(16 22 20 / 88%);
+  border-radius: 0.35rem;
+}
+body[data-page="home"] .marquee {
+  box-shadow: none;
+  background: rgb(16 22 20 / 88%);
+}
+body[data-page="home"] .hero {
+  min-height: 100svh;
+}
+@media (min-width: 800px) and (min-height: 640px) {
+  body[data-page="home"] .hero { min-height: 100svh; }
+  body[data-page="home"] .hero-grid {
+    padding-block: clamp(1.5rem, 3.5vw, 2.75rem) clamp(1.25rem, 3vw, 2.1rem);
+    gap: 1.5rem;
+  }
+}
+
+body[data-page="home"] .hero h1,
+body[data-page="home"] .section-head h2,
+body[data-page="home"] .about h2,
+body[data-page="home"] .contact h2,
+body[data-page="home"] .build {
+  color: #f4f7f4;
+  text-shadow: 0 1px 2px rgb(16 22 20 / 80%), 0 0 24px rgb(16 22 20 / 70%);
+}
+body[data-page="home"] .hero .lede {
+  max-width: 38rem;
+  color: #f4f7f4;
+  font-size: clamp(1.22rem, 2.15vw, 1.62rem);
+  font-weight: 600;
+  line-height: 1.38;
+  text-shadow: 0 1px 2px rgb(16 22 20 / 90%), 0 0 16px rgb(16 22 20 / 75%);
+}
+body[data-page="home"] .note,
+body[data-page="home"] .kicker,
+body[data-page="home"] .about-lead,
+body[data-page="home"] .close-mail,
+body[data-page="home"] .first-client,
+body[data-page="home"] .detail {
+  text-shadow: 0 1px 2px rgb(16 22 20 / 85%), 0 0 14px rgb(16 22 20 / 70%);
+}
+body[data-page="home"] .text-link {
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: rgb(16 22 20 / 90%);
+  color: #f4f7f4;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  text-shadow: none;
+  box-shadow: 0 0 0 1px rgb(157 255 194 / 22%);
+}
+body[data-page="home"] .button {
+  box-shadow: 0 0 0 3px #101614, 0 8px 22px rgb(16 22 20 / 40%);
+}
+body[data-page="home"] .hero {
+  background: transparent;
+}
+
+body[data-page="home"] .hero-fx {
+  display: none;
+}
+
+body[data-page="home"] .websites,
+body[data-page="home"] .process,
+body[data-page="home"] .home-concepts,
+body[data-page="home"] .work,
+body[data-page="home"] .method-sec,
+body[data-page="home"] .standards,
+body[data-page="home"] .about,
+body[data-page="home"] .contact,
+body[data-page="home"] .close,
+body[data-page="home"] .foot,
+body[data-page="home"] .marquee {
+  background: transparent;
+}
+
+body[data-page="home"] .card {
+  background: color-mix(in srgb, #101614 90%, transparent);
+  border-color: color-mix(in srgb, #9dffc2 22%, #5f8570);
+}
+
+body[data-page="home"] .price-card-main,
+body[data-page="home"] .card.spec-card {
+  background: color-mix(in srgb, #101614 92%, transparent);
+  border-color: color-mix(in srgb, #9dffc2 35%, transparent);
+}
+
+body[data-page="home"] .marquee {
+  border-color: var(--line);
+}
+
+body[data-page="home"] .marquee p {
+  color: #f4f7f4;
+}
+
+body[data-page="home"] .note,
+body[data-page="home"] .detail,
+body[data-page="home"] .about-lead,
+body[data-page="home"] .first-client,
+body[data-page="home"] .own,
+body[data-page="home"] .after-offer,
+body[data-page="home"] .habit p,
+body[data-page="home"] .checks li,
+body[data-page="home"] .steps li span:last-child,
+body[data-page="home"] .project-copy p,
+body[data-page="home"] .case p {
+  color: #e6f3eb;
+  text-shadow: 0 1px 2px rgb(16 22 20 / 85%), 0 0 12px rgb(16 22 20 / 65%);
+}
+body[data-page="home"] .free-sample {
+  color: var(--mint);
+}
+
+body[data-page="home"] .free-sample {
+  color: var(--mint);
+}
+
+body[data-page="home"] input,
+body[data-page="home"] select,
+body[data-page="home"] textarea {
+  background: color-mix(in srgb, #101614 90%, transparent);
+  color: #f4f7f4;
+  border-color: color-mix(in srgb, #5f8570 55%, transparent);
+  font-size: 1rem;
+}
+
+body[data-page="home"] .segments span {
+  background: color-mix(in srgb, #101614 90%, transparent);
+  color: #f4f7f4;
+  border-color: color-mix(in srgb, #5f8570 55%, transparent);
+}
+
+body[data-page="home"] .segments input:checked + span {
+  background: var(--mint);
+  color: #101614;
+  border-color: var(--mint);
+}
+
+body[data-page="home"] #form-status.form-ok {
+  color: var(--mint);
+}
+
+body[data-page="home"] .shell,
+body[data-page="home"] .hero-grid,
+body[data-page="home"] .process-window,
+body[data-page="home"] .shot-pair {
+  box-sizing: border-box;
+  width: min(100%, var(--shell));
+  margin-inline: auto;
+  padding-left: var(--content-pad-left);
+  padding-right: var(--content-pad-right);
+}
+
+body[data-page="home"] .marquee {
+  box-sizing: border-box;
+  width: auto;
+  max-width: none;
+  margin-left: calc((100% - min(100%, var(--shell))) / 2 + var(--content-pad-left));
+  margin-right: calc((100% - min(100%, var(--shell))) / 2 + var(--content-pad-right));
+}
+
+body[data-page="home"] .hero h1,
+body[data-page="home"] .hero h1 .line,
+body[data-page="home"] .hero h1 .line-inner,
+body[data-page="home"] h2,
+body[data-page="home"] h3,
+body[data-page="home"] .build,
+body[data-page="home"] .steps strong,
+body[data-page="home"] .shot .num,
+body[data-page="home"] .lede,
+body[data-page="home"] .note {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+body[data-page="home"] .logo-lockup {
+  max-width: 100%;
+}
+
+body[data-page="home"] p,
+body[data-page="home"] a,
+body[data-page="home"] li,
+body[data-page="home"] label,
+body[data-page="home"] legend,
+body[data-page="home"] .form-mail {
+  overflow-wrap: anywhere;
+}
+
+body[data-page="home"] .skip {
+  left: max(0.75rem, env(safe-area-inset-left, 0px), 20px);
+}
+
+/* Direction-aware film: content is visible by default. JS only adds transforms
+   after html.is-film is set, so a failed load never leaves a blank page. */
+html.is-film [data-film] {
+  will-change: opacity, transform;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ---- Rolodex ----------------------------------------------------------- */
+
+body[data-page="home"] .dex {
+  position: fixed;
+  top: 50%;
+  right: max(0.35rem, env(safe-area-inset-right));
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  width: 3.15rem;
+  height: min(22rem, 62svh);
+  padding: 0.7rem 0.25rem;
+  border: 1px solid color-mix(in srgb, #9dffc2 28%, transparent);
+  border-radius: 1.15rem;
+  background: color-mix(in srgb, #101614 88%, transparent);
+  color: #f4f7f4;
+  transform: translateY(-50%);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  overflow: hidden;
+  transition: width 0.28s ease, height 0.28s ease, padding 0.28s ease;
+}
+
+body[data-page="home"] .dex.is-expanded,
+body[data-page="home"] .dex:focus-within {
+  width: min(12.75rem, calc(100vw - 1.25rem));
+  height: auto;
+  max-height: min(36rem, 86svh);
+  padding: 0.85rem 0.65rem 1.15rem;
+  overflow: visible;
+  cursor: ns-resize;
+}
+
+body[data-page="home"] .dex-kicker {
+  display: none;
+  margin: 0 0 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mint);
+  text-align: left;
+  pointer-events: none;
+}
+
+body[data-page="home"] .dex.is-expanded .dex-kicker,
+body[data-page="home"] .dex:focus-within .dex-kicker {
+  display: block;
+}
+
+body[data-page="home"] .dex-now {
+  margin: 0;
+  padding: 0.2rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: var(--mint);
+  position: absolute;
+  inset: 1.1rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+body[data-page="home"] .dex.is-expanded .dex-now,
+body[data-page="home"] .dex:focus-within .dex-now {
+  display: none;
+}
+
+body[data-page="home"] .dex-wheel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  perspective: 700px;
+  transform-style: preserve-3d;
+  opacity: 0;
+  pointer-events: none;
+}
+
+body[data-page="home"] .dex.is-expanded .dex-wheel,
+body[data-page="home"] .dex:focus-within .dex-wheel,
+body[data-page="home"] .dex-wheel:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+body[data-page="home"] .dex-item {
+  --offset: 0;
+  --abs: 0;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  transform: rotateX(calc(var(--offset) * -4deg));
+  opacity: calc(1 - min(0.25, var(--abs) * 0.05));
+  transform-origin: center left;
+  transition: transform 0.2s ease, opacity 0.2s ease, color 0.16s ease;
+}
+
+body[data-page="home"] .dex-item a {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.25rem 0.55rem;
+  color: inherit;
+  font-size: 0.98rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  border-radius: 0.5rem;
+}
+
+body[data-page="home"] .dex-item.is-current {
+  font-weight: 600;
+  color: var(--mint);
+}
+
+body[data-page="home"] .dex-item.is-current a {
+  font-weight: 600;
+}
+
+body[data-page="home"] .dex-item:not(.is-current) a {
+  color: #d7efe0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .dex,
+  body[data-page="home"] .dex-item,
+  body[data-page="home"] .dex-kicker,
+  body[data-page="home"] .dex-now,
+  body[data-page="home"] .dex-wheel {
+    transition: none;
+  }
+  body[data-page="home"] .dex-item {
+    transform: none;
+    opacity: 1;
+  }
+  body[data-page="home"] .marquee-track {
+    animation: none;
+  }
+  html.is-film [data-film] {
+    will-change: auto;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 699px) {
+  body[data-page="home"] .dex {
+    width: 2.7rem;
+    height: 44vh;
+    right: max(0.2rem, env(safe-area-inset-right));
+  }
+}
+
+/* No-JS: the section list stays open and clickable. JS adds .is-dex and collapses it. */
+html:not(.is-dex) body[data-page="home"] .dex {
+  width: min(13.5rem, calc(100vw - 1.5rem));
+  height: auto;
+  max-height: 80svh;
+  padding: 0.9rem 0.7rem 1rem;
+  overflow: auto;
+}
+html:not(.is-dex) body[data-page="home"] .dex-kicker { display: block; }
+html:not(.is-dex) body[data-page="home"] .dex-now { display: none; }
+html:not(.is-dex) body[data-page="home"] .dex-wheel {
+  opacity: 1;
+  pointer-events: auto;
+  height: auto;
+}
+html:not(.is-dex) body[data-page="home"] .dex-item {
+  transform: none;
+  opacity: 1;
+}
+
+/* Desktop rolodex drum: always shows 3 cards (prev, current, next). Phone stays as-is. */
+html.is-dex-desktop body[data-page="home"] .dex {
+  width: 9rem;
+  height: 16.75rem;
+  padding: 0.65rem 0.55rem 0.7rem;
+  overflow: hidden;
+  cursor: ns-resize;
+  top: 50%;
+  transform: none;
+  margin-top: -8.375rem;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0.15rem;
+}
+html.is-dex-desktop body[data-page="home"] .dex.is-hot,
+html.is-dex-desktop body[data-page="home"] .dex:focus-within {
+  width: 9rem;
+  height: 16.75rem;
+  padding: 0.65rem 0.55rem 0.7rem;
+  overflow: visible;
+  border-color: color-mix(in srgb, #9dffc2 48%, transparent);
+}
+html.is-dex-desktop body[data-page="home"] .dex:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+html.is-dex-desktop body[data-page="home"] .dex-kicker {
+  display: block;
+  margin: 0 0 0.15rem;
+  text-align: center;
+  font-size: 0.62rem;
+}
+html.is-dex-desktop body[data-page="home"] .dex-now {
+  display: none;
+}
+html.is-dex-desktop body[data-page="home"] .dex-wheel,
+html.is-dex-desktop body[data-page="home"] .dex.is-expanded .dex-wheel,
+html.is-dex-desktop body[data-page="home"] .dex:focus-within .dex-wheel {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: calc(100% - 0.9rem);
+  min-height: 12.5rem;
+  opacity: 1;
+  pointer-events: auto;
+  perspective: 900px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+  overflow: hidden;
+  border-radius: 0.7rem;
+}
+html.is-dex-desktop body[data-page="home"] .dex-item {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  width: auto;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-50%);
+  transform-origin: center center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+html.is-dex-desktop body[data-page="home"] .dex-item a {
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.45rem 0.5rem;
+  border: 1px solid color-mix(in srgb, #9dffc2 20%, transparent);
+  background: color-mix(in srgb, #101614 88%, #1a2a22);
+  box-shadow: 0 6px 16px rgb(16 22 20 / 35%);
+  font-size: 0.95rem;
+}
+html.is-dex-desktop body[data-page="home"] .dex-item.is-current a {
+  color: var(--mint);
+  border-color: color-mix(in srgb, #9dffc2 60%, transparent);
+  background: color-mix(in srgb, #9dffc2 14%, #101614);
+  font-weight: 600;
+}
+html.is-dex-desktop body[data-page="home"] .dex-item:not(.is-current) a {
+  color: #c5d9cc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.is-dex-desktop body[data-page="home"] .dex-item {
+    /* Keep hide/show and fade from JS; do not force every card visible. */
+    opacity: unset;
+    transform: none;
+  }
+}

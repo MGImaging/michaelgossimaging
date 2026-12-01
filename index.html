@@ -1,5 +1,5 @@
 ﻿<!doctype html>
-<html lang="en">
+<html lang="en" class="page-home">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -86,38 +86,32 @@
       }
     </script>
   </head>
-  <body>
+  <body data-page="home">
     <a class="skip" href="#main">Skip to content</a>
-    <header class="top">
-      <a class="brand" href="#top">
-        <svg class="logo logo-mark" viewBox="0 0 210 48" role="img" aria-label="Michael Goss Imaging">
-          <rect width="210" height="48" rx="12" fill="#101614"/>
-          <path class="line" pathLength="100" d="M14 24H132" fill="none" stroke="#5f8570" stroke-width="2" stroke-linecap="round"/>
-          <circle class="node n1" cx="18" cy="24" r="3.5" fill="none" stroke="#d7efe0" stroke-width="1.6"/>
-          <circle class="node n2" cx="46" cy="24" r="3.5" fill="none" stroke="#d7efe0" stroke-width="1.6"/>
-          <circle class="node n3" cx="74" cy="24" r="5.4" fill="#9dffc2"/>
-          <circle class="node n4" cx="102" cy="24" r="3.5" fill="none" stroke="#d7efe0" stroke-width="1.6"/>
-          <circle class="node n5" cx="130" cy="24" r="3.5" fill="none" stroke="#d7efe0" stroke-width="1.6"/>
-          <text class="word" x="146" y="30" fill="#f4f7f4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="18" font-weight="600" letter-spacing="0.8">MGI</text>
-        </svg>
-      </a>
-      <nav aria-label="Primary">
-        <a href="#websites">Websites</a>
-        <a href="#automation">Automation</a>
-        <a href="#method">How I work</a>
-        <a href="#standards">Standards</a>
-        <a href="https://mgimaging.github.io/portfolio" target="_blank" rel="noopener">Portfolio</a>
-        <a data-magnetic href="#contact">Email me</a>
-      </nav>
-      <div class="scroll-progress" aria-hidden="true"></div>
-    </header>
+    <a class="skip skip-dex" href="#dex">Skip to section list</a>
+    <div class="pixel-field" aria-hidden="true"></div>
+    <nav id="dex" class="dex" aria-label="Page sections" aria-controls="main" tabindex="0">
+      <p class="dex-kicker">Sections</p>
+      <p class="dex-now">Intro</p>
+      <ul class="dex-wheel" role="listbox" aria-label="Page sections" aria-activedescendant="dex-item-top">
+        <li role="option" id="dex-item-top" class="dex-item is-current" data-dex="top" aria-current="true" aria-selected="true"><a href="#top">Intro</a></li>
+        <li role="option" id="dex-item-websites" class="dex-item" data-dex="websites" aria-selected="false"><a href="#websites">Websites</a></li>
+        <li role="option" id="dex-item-website-concepts" class="dex-item" data-dex="website-concepts" aria-selected="false"><a href="#website-concepts">Concepts</a></li>
+        <li role="option" id="dex-item-automation" class="dex-item" data-dex="automation" aria-selected="false"><a href="#automation">Automation</a></li>
+        <li role="option" id="dex-item-method" class="dex-item" data-dex="method" aria-selected="false"><a href="#method">How I work</a></li>
+        <li role="option" id="dex-item-standards" class="dex-item" data-dex="standards" aria-selected="false"><a href="#standards">Standards</a></li>
+        <li role="option" id="dex-item-about" class="dex-item" data-dex="about" aria-selected="false"><a href="#about">About</a></li>
+        <li role="option" id="dex-item-contact" class="dex-item" data-dex="contact" aria-selected="false"><a href="#contact">Contact</a></li>
+      </ul>
+      <p class="dex-live visually-hidden" aria-live="polite"></p>
+    </nav>
 
     <main id="main">
-      <section class="hero" id="top">
+      <section class="hero" id="top" data-film data-film-section="top">
         <div class="hero-fx" aria-hidden="true"></div>
         <div class="shell hero-grid">
           <svg class="logo logo-lockup" viewBox="0 0 520 230" aria-hidden="true">
-            <rect width="520" height="230" rx="22" fill="#101614"/>
+            <rect width="520" height="230" rx="22" fill="none"/>
             <path class="line" pathLength="100" d="M36 58H484" fill="none" stroke="#5f8570" stroke-width="3" stroke-linecap="round"/>
             <circle class="node n1" cx="52" cy="58" r="7" fill="none" stroke="#d7efe0" stroke-width="2.5"/>
             <circle class="node n2" cx="156" cy="58" r="7" fill="none" stroke="#d7efe0" stroke-width="2.5"/>
@@ -145,7 +139,7 @@
       </section>
 
       <div id="websites">
-      <section class="websites">
+      <section class="websites" data-film data-film-section="websites">
         <div class="shell">
           <div class="section-head" data-reveal>
             <p class="kicker">01 — Websites</p>
@@ -172,7 +166,7 @@
         </div>
       </section>
 
-      <section class="process" id="process">
+      <section class="process" id="process" data-film data-film-section="websites">
         <div class="process-sticky">
           <div class="shell section-head">
             <p class="kicker">How a website gets built</p>
@@ -207,7 +201,7 @@
       </section>
       </div>
 
-      <section class="home-concepts" id="website-concepts">
+      <section class="home-concepts" id="website-concepts" data-film data-film-section="website-concepts">
         <div class="shell">
           <div class="section-head" data-reveal>
             <h2>Website concepts</h2>
@@ -238,12 +232,12 @@
       </div>
 
       <section class="work" id="automation">
-        <div class="shell section-head" data-reveal>
+        <div class="shell section-head" data-reveal data-film data-film-section="automation">
           <p class="kicker">02 — AI automation</p>
           <h2>Workflows that keep running.</h2>
           <p class="note">This is the second offer. I quote each workflow to the job.</p>
         </div>
-        <div class="shell quote-block">
+        <div class="shell quote-block" data-film data-film-section="automation">
           <article class="card price-card" data-reveal>
             <p class="kicker">AI automation</p>
             <p class="amount"><span class="sum quote">Custom quote</span></p>
@@ -263,14 +257,14 @@
           </article>
           -->
         </div>
-        <div class="shell section-head" data-reveal>
+        <div class="shell section-head" data-reveal data-film data-film-section="automation">
           <p class="kicker">Systems I run</p>
           <h2>Three systems I run, with the spec and the result.</h2>
           <p class="note">These are my own projects. Each pair of pictures is a screenshot of the live page, desktop and phone. The full write-up, including a paper-trading test that showed no edge, is on my portfolio.</p>
           <p class="portfolio-cta"><a class="button" data-magnetic href="https://mgimaging.github.io/portfolio" target="_blank" rel="noopener">Open the portfolio</a></p>
         </div>
 
-        <article class="project">
+        <article class="project" data-film data-film-section="automation">
           <div class="shot-pair">
             <a class="shot shot-desk" href="https://spaces.media" target="_blank" rel="noopener">
               <span class="num">01</span>
@@ -354,7 +348,7 @@
           </div>
         </article>
 
-        <article class="project">
+        <article class="project" data-film data-film-section="automation">
           <div class="shot-pair">
             <a class="shot shot-desk" href="https://botscoreboard.com" target="_blank" rel="noopener">
               <span class="num">02</span>
@@ -396,7 +390,7 @@
           </div>
         </article>
 
-        <article class="project">
+        <article class="project" data-film data-film-section="automation">
           <div class="shot-pair">
             <a class="shot shot-desk" href="https://mgimaging.github.io/portfolio" target="_blank" rel="noopener">
               <span class="num">03</span>
@@ -415,7 +409,7 @@
           <div class="shell project-copy">
             <div>
               <p class="kicker">The public record</p>
-              <h3><a href="https://mgimaging.github.io/portfolio" target="_blank" rel="noopener">Portfolio</a></h3>
+              <h3 id="portfolio"><a href="https://mgimaging.github.io/portfolio" target="_blank" rel="noopener">Portfolio</a></h3>
             </div>
             <div class="case">
               <div>
@@ -439,7 +433,7 @@
         </article>
       </section>
 
-      <section class="method-sec" id="method">
+      <section class="method-sec" id="method" data-film data-film-section="method">
         <div class="shell">
           <div class="section-head" data-reveal>
             <p class="kicker">03 — How I work</p>
@@ -463,7 +457,7 @@
         </div>
       </section>
 
-      <section class="standards" id="standards">
+      <section class="standards" id="standards" data-film data-film-section="standards">
         <div class="shell">
           <div class="section-head" data-reveal>
             <p class="kicker">04 — Standards</p>
@@ -502,7 +496,7 @@
         </div>
       </section>
 
-      <section class="about" id="about">
+      <section class="about" id="about" data-film data-film-section="about">
         <div class="shell about-grid" data-reveal>
           <div class="section-head">
             <p class="kicker">05 — About</p>
@@ -518,7 +512,7 @@
         </div>
       </section>
 
-      <section class="close">
+      <section class="close" data-film data-film-section="contact">
         <div class="shell">
           <p class="kicker">Next</p>
           <a class="build" data-magnetic href="mailto:michael@michaelgossimaging.com">Let’s build</a>
@@ -526,7 +520,7 @@
         </div>
       </section>
 
-      <section class="contact" id="contact">
+      <section class="contact" id="contact" data-film data-film-section="contact">
         <div class="shell contact-grid">
           <div class="section-head" data-reveal>
             <p class="kicker">Contact</p>
