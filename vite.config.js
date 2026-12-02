@@ -27,6 +27,7 @@ export default defineConfig({
       input: {
         main: resolve(root, 'index.html'),
         concepts: resolve(root, 'concepts/index.html'),
+        portfolio: resolve(root, 'portfolio/index.html'),
       },
     },
   },
