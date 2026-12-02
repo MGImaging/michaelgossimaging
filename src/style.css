@@ -2391,12 +2391,15 @@ html.has-scenes body[data-page="home"] .scene {
   margin: 0;
   padding: clamp(0.75rem, 3svh, 2.25rem) 0;
   border: 0;
-  overflow-x: clip;
-  overflow-y: auto;
-  overscroll-behavior-y: auto;
+  overflow: clip;
   scrollbar-width: none;
   opacity: 0;
   pointer-events: none;
+}
+html.has-scenes body[data-page="home"] .scene.is-tall {
+  overflow-x: clip;
+  overflow-y: auto;
+  overscroll-behavior-y: auto;
 }
 html.has-scenes body[data-page="home"] .scene::-webkit-scrollbar { display: none; }
 html.has-scenes body[data-page="home"] .scene.hero { opacity: 1; }
@@ -2550,4 +2553,37 @@ html.has-scenes body[data-page="home"] .footer-scene .foot-row a {
   html.has-scenes body[data-page="home"] .contact textarea { min-height: 4.6rem; }
   html.has-scenes body[data-page="home"] .contact #form-status { min-height: 0; }
   html.has-scenes body[data-page="home"] .contact .form-mail a { min-height: 36px; }
+}
+
+
+/* ==========================================================================
+   Smoothness pass: keep the main thread and the compositor quiet while the film plays.
+   ========================================================================== */
+
+/* Phone pixel field: the PNG is painted once on an oversized layer; scroll only moves it
+   with a transform (no repaint). */
+body[data-page="home"] .pixel-field.is-drift {
+  inset: -48px 0;
+  will-change: transform;
+  transform: translate3d(0, 40px, 0);
+}
+
+/* Each scene is its own layout/paint island so changing one never touches the others. */
+html.has-scenes body[data-page="home"] .scene {
+  contain: layout paint style;
+}
+
+/* Only the scene on stage animates. Infinite loops (marquee, logo pulse) in scenes that are
+   faded out would otherwise force style + layout + paint + commit on every frame. */
+html.scenes-ready body[data-page="home"] .scene:not(.is-current) .marquee-track,
+html.scenes-ready body[data-page="home"] .scene:not(.is-current) .logo .node,
+html.scenes-ready body[data-page="home"] .scene:not(.is-current) .logo .line,
+html.scenes-ready body[data-page="home"] .scene:not(.is-current) .logo .word,
+html.scenes-ready body[data-page="home"] .scene:not(.is-current) .logo .sub {
+  animation-play-state: paused;
+}
+body[data-page="home"] .logo-lockup { contain: layout style; }
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .pixel-field.is-drift { transform: none; }
 }

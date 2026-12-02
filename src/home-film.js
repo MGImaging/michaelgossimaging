@@ -113,7 +113,7 @@ function initStackedTracking(dex) {
 export function initHomeFilm() {
   const root = document.documentElement
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  initPixelField(document.querySelector('.pixel-field'), { reduce })
+  const field = initPixelField(document.querySelector('.pixel-field'), { reduce })
 
   let film = null
   const dex = initRolodex({
@@ -132,7 +132,7 @@ export function initHomeFilm() {
   }
 
   try {
-    film = initScenes({ dex })
+    film = initScenes({ dex, field })
   } catch (error) {
     film = null
   }

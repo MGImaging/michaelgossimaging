@@ -39,23 +39,24 @@ function hasWebGL2() {
 export function initPixelField(container, { reduce = false } = {}) {
   if (!container) return null
   const isPhone = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches
-  // Phones use the static PNG (shifted on scroll) so the film stays at 60fps.
+  const still = { setProgress() {}, pause() {}, resume() {} }
+
+  // Phones (and low power / no WebGL) use the static PNG. It is drawn once; the slow
+  // drift is a compositor-only transform on an oversized layer (no repaint per frame).
   if (reduce || isPhone || isLowPowerDevice() || !hasWebGL2()) {
-    if (!reduce) {
-      let ticking = false
-      const drift = () => {
-        ticking = false
-        const max = document.documentElement.scrollHeight - window.innerHeight
-        const t = max > 0 ? window.scrollY / max : 0
-        container.style.backgroundPosition = `${50 + t * 8}% ${50 + t * 24}%`
-      }
-      window.addEventListener('scroll', () => {
-        if (ticking) return
-        ticking = true
-        requestAnimationFrame(drift)
-      }, { passive: true })
+    if (reduce) return still
+    container.classList.add('is-drift')
+    let last = 1e9
+    return {
+      setProgress(t) {
+        const y = Math.round(40 - 80 * t)
+        if (y === last) return
+        last = y
+        container.style.transform = `translate3d(0, ${y}px, 0)`
+      },
+      pause() {},
+      resume() {},
     }
-    return null
   }
 
   const sizing = defaultPatternSizing
@@ -77,37 +78,68 @@ export function initPixelField(container, { reduce = false } = {}) {
   }
 
   try {
+    // The warp moves at 8% speed: too slow to see at 60fps. Rather than a full-screen GL
+    // draw every frame, time is advanced by hand at about 12fps while idle, and the field
+    // is held still while the page is being scrolled so the GPU belongs to the fades.
+    const SPEED = 0.08
     const shader = new ShaderMount(
       container,
       ditheringFragmentShader,
       uniforms,
       { antialias: false, powerPreference: 'low-power' },
-      0.08,
+      0,
       0,
       1,
       800 * 450,
     )
     container.classList.add('is-live')
+    shader.setFrame(0)
 
-    let ticking = false
-    const drift = () => {
-      ticking = false
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      const t = max > 0 ? window.scrollY / max : 0
-      shader.setUniforms({
-        u_offsetY: t * 0.42,
-        u_offsetX: t * 0.08,
-      })
+    let frame = 0
+    let timer = 0
+    let paused = false
+    let lastTick = 0
+    const idleTick = () => {
+      if (document.hidden) return
+      const now = performance.now()
+      frame += (now - lastTick) * SPEED
+      lastTick = now
+      shader.setFrame(frame)
     }
-    const onScroll = () => {
-      if (ticking) return
-      ticking = true
-      requestAnimationFrame(drift)
+    const startIdle = () => {
+      if (timer || reduce) return
+      lastTick = performance.now()
+      timer = window.setInterval(idleTick, 80)
     }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    drift()
-    return shader
+    const stopIdle = () => {
+      window.clearInterval(timer)
+      timer = 0
+    }
+    startIdle()
+
+    // Slow drift as a compositor-only transform on an oversized canvas, so scrolling never
+    // re-draws the shader.
+    container.classList.add('is-drift')
+    let lastY = 1e9
+    return {
+      setProgress(t) {
+        const y = Math.round(40 - 80 * t)
+        if (y === lastY) return
+        lastY = y
+        container.style.transform = `translate3d(0, ${y}px, 0)`
+      },
+      pause() {
+        if (paused) return
+        paused = true
+        stopIdle()
+      },
+      resume() {
+        if (!paused) return
+        paused = false
+        startIdle()
+      },
+    }
   } catch {
-    return null
+    return still
   }
 }
