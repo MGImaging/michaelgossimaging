@@ -1,4 +1,4 @@
-import { createTimeline, animate } from 'animejs'
+import { animate } from 'animejs'
 
 /*
  * Scene-by-scene film.
@@ -10,10 +10,13 @@ import { createTimeline, animate } from 'animejs'
  *   fade in  (IN)   ->  hold (fully visible, nothing moves)  ->  fade out (OUT)
  *
  * and the next scene's fade-in starts exactly when the previous fade-out ends,
- * so two scenes are never visible together. The timeline is an Anime.js v4
- * timeline that is seeked from the scroll position (scroll-linked, paused).
+ * so two scenes are never visible together. Because the spans are contiguous,
+ * exactly one scene is ever mid-fade: the one the position is inside. Each frame
+ * drives only that scene's wrapper (opacity + translateY, from the eased
+ * progress, inOutSine). When the position crosses into another scene, the
+ * scenes it passed are written once to their resting state.
  * Scrolling down: a scene rises in from below and leaves upward.
- * Scrolling up plays the same timeline backwards: it returns from above and
+ * Scrolling up runs the same maths backwards: it returns from above and
  * leaves downward.
  *
  * Smoothness: the scrollbar position is only the *target*. The position that is
@@ -28,10 +31,10 @@ export const SCENE_TIMING = { IN: 0.28, OUT: 0.28, HOLD: 0.4, FIRST_HOLD: 0.45, 
 
 /*
  * The drawn position chases the scroll position with this time-constant (seconds).
- * Slightly longer than the first smoothness pass, so a wheel notch or a swipe
- * glides through the fade instead of stepping.
+ * Short enough that the fade tracks the finger or wheel closely, long enough that
+ * a wheel notch still glides instead of stepping.
  */
-export const SMOOTH_TAU = { touch: 0.12, pointer: 0.16 }
+export const SMOOTH_TAU = { touch: 0.1, pointer: 0.1 }
 
 function clamp(v, lo, hi) {
   return Math.min(hi, Math.max(lo, v))
@@ -39,6 +42,11 @@ function clamp(v, lo, hi) {
 
 function easeInOutCubic(t) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+}
+
+// Same curve as Anime.js 'inOutSine'.
+function inOutSine(t) {
+  return 0.5 - 0.5 * Math.cos(Math.PI * t)
 }
 
 function layerOf(el) {
@@ -80,17 +88,35 @@ export function initScenes({ dex } = {}) {
   })
   const total = cursor
 
-  /* ---- Anime.js timeline: opacity + a small travel on the wrapper only ---- */
-  const tl = createTimeline({ autoplay: false, defaults: { ease: 'linear' } })
-  plan.forEach((s, i) => {
-    if (i > 0) {
-      tl.add(s.layer, { opacity: [0, 1], y: [TRAVEL, 0], duration: IN * 1000, ease: 'inOutSine', composition: 'none' }, s.inStart * 1000)
+  /* ---- layer state for scene i at position u (opacity + travel in px) ---- */
+  const written = plan.map(() => ({ o: NaN, y: NaN }))
+
+  function paintLayer(i, u) {
+    const s = plan[i]
+    let o = 1
+    let y = 0
+    if (i > 0 && u < s.inEnd) {
+      const e = u <= s.inStart ? 0 : inOutSine((u - s.inStart) / IN)
+      o = e
+      y = TRAVEL * (1 - e)
+    } else if (i < plan.length - 1 && u > s.holdEnd) {
+      const e = u >= s.outEnd ? 1 : inOutSine((u - s.holdEnd) / OUT)
+      o = 1 - e
+      y = -TRAVEL * e
     }
-    if (i < plan.length - 1) {
-      tl.add(s.layer, { opacity: [1, 0], y: [0, -TRAVEL], duration: OUT * 1000, ease: 'inOutSine', composition: 'none' }, s.holdEnd * 1000)
+    // Quantise so a settled scene is not rewritten every frame.
+    o = Math.round(o * 1000) / 1000
+    y = Math.round(y * 100) / 100
+    const w = written[i]
+    if (w.o !== o) {
+      s.layer.style.opacity = o
+      w.o = o
     }
-  })
-  tl.add({ duration: 1 }, total * 1000)
+    if (w.y !== y) {
+      s.layer.style.transform = y === 0 ? 'none' : `translate3d(0,${y}px,0)`
+      w.y = y
+    }
+  }
 
   let unit = 0
   let top0 = 0
@@ -101,18 +127,22 @@ export function initScenes({ dex } = {}) {
   const tau = coarse ? SMOOTH_TAU.touch : SMOOTH_TAU.pointer
 
   // Only a scene that is really taller than the screen becomes its own scroller.
-  function markTall() {
+  // Measured here (load, resize, fonts ready), never while the film is playing.
+  // All scenes are briefly rendered so the hidden ones can be measured too.
+  const root = document.documentElement
+  function measureTall() {
+    root.classList.add('scenes-measuring')
     plan.forEach((s) => {
-      if (current >= 0 && !s.el.classList.contains('is-staged')) return
       s.el.classList.toggle('is-tall', !s.el.classList.contains('hero') && s.el.scrollHeight > s.el.clientHeight + 2)
     })
+    root.classList.remove('scenes-measuring')
   }
 
   function layout() {
     unit = stage.clientHeight || window.innerHeight
     top0 = film.getBoundingClientRect().top + window.scrollY
     film.style.setProperty('--film-len', String(total + 1))
-    markTall()
+    measureTall()
   }
 
   function indexAt(u) {
@@ -136,7 +166,12 @@ export function initScenes({ dex } = {}) {
 
   function setCurrent(i) {
     if (i === current) return
+    // Scenes between the old and the new position (and their neighbours) get
+    // their resting state once, so a fast fling or a jump never leaves one half-faded.
+    const from = current < 0 ? 0 : Math.min(current, i)
+    const to = current < 0 ? plan.length - 1 : Math.max(current, i)
     current = i
+    for (let k = Math.max(0, from - 1); k <= Math.min(plan.length - 1, to + 1); k++) paintLayer(k, shown)
     plan.forEach((s, k) => {
       const near = Math.abs(k - i) <= 1
       const on = k === i
@@ -152,14 +187,12 @@ export function initScenes({ dex } = {}) {
     predecode(i)
     predecode(i + 1)
     predecode(i - 1)
-    markTall()
   }
 
   function render() {
-    // Writes only: seek the timeline (opacity + transform on staged wrappers)
-    // and update which scenes are on stage. No layout reads.
-    tl.seek(shown * 1000)
+    // Writes only, and only for the scene the position is inside. No layout reads.
     setCurrent(indexAt(shown))
+    paintLayer(current, shown)
     if (dex) dex.setCurrent(plan[current].dex)
   }
 
@@ -285,6 +318,7 @@ export function initScenes({ dex } = {}) {
   window.addEventListener('scroll', onScroll, { passive: true })
 
   let lastUnit = unit
+  let lastWidth = window.innerWidth
   let resizeTimer = 0
   window.addEventListener('resize', () => {
     window.clearTimeout(resizeTimer)
@@ -292,9 +326,15 @@ export function initScenes({ dex } = {}) {
       const nextUnit = stage.clientHeight || window.innerHeight
       if (Math.abs(nextUnit - lastUnit) < 1) {
         // iOS toolbar show/hide: the stage uses svh so nothing changes. Keep easing, never jump.
+        // Only a real width change needs the scenes measured again.
+        if (window.innerWidth !== lastWidth) {
+          lastWidth = window.innerWidth
+          measureTall()
+        }
         onScroll()
         return
       }
+      lastWidth = window.innerWidth
       const u = clamp((window.scrollY - top0) / lastUnit, 0, total)
       lastUnit = nextUnit
       layout()
@@ -326,6 +366,11 @@ export function initScenes({ dex } = {}) {
   }
 
   document.documentElement.classList.add('scenes-ready')
+
+  // Web fonts change line breaks, so measure which scenes are tall once they arrive.
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => { measureTall() }).catch(() => {})
+  }
 
   return {
     goTo,

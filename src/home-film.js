@@ -2,10 +2,6 @@ import { animate, stagger, splitText, createDrawable, utils } from 'animejs'
 import { initRolodex } from './rolodex.js'
 import { initScenes } from './scenes.js'
 
-function canHoverDesktop() {
-  return window.matchMedia('(hover: hover) and (pointer: fine)').matches
-}
-
 function easeInOutCubic(t) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
 }
@@ -71,22 +67,6 @@ function initHeroIntro() {
   }
 }
 
-function initConceptHover() {
-  if (!canHoverDesktop()) return
-  const row = document.querySelector('.home-concept-row')
-  if (!row) return
-  const lazy = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue
-      lazy.disconnect()
-      import('./concept-warp.js')
-        .then((mod) => { mod.initConceptWarp(row) })
-        .catch(() => {})
-    }
-  }, { rootMargin: '25% 0px' })
-  lazy.observe(row)
-}
-
 function initStackedTracking(dex) {
   // Reduced motion / fallback: normal stacked page. Keep the rolodex on the section in view.
   const sections = [...document.querySelectorAll('.scene[data-scene-dex]')]
@@ -124,7 +104,7 @@ export function initHomeFilm() {
   if (reduce || !root.classList.contains('has-scenes')) {
     root.classList.remove('has-scenes')
     initStackedTracking(dex)
-    if (!reduce) { initHeroIntro(); initConceptHover() }
+    if (!reduce) initHeroIntro()
     return
   }
 
@@ -138,11 +118,9 @@ export function initHomeFilm() {
     root.classList.remove('has-scenes')
     initStackedTracking(dex)
     initHeroIntro()
-    initConceptHover()
     return
   }
 
   initHeroIntro()
-  initConceptHover()
   window.__mgiFilm = film
 }
