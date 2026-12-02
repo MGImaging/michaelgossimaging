@@ -102,3 +102,11 @@ function initNativeProgress() {
 if (document.body.dataset.page !== 'home') {
   initNativeProgress()
 }
+
+// "Ask about automation" lands on the form with that choice already picked.
+document.addEventListener('click', (event) => {
+  const link = event.target.closest && event.target.closest('a[data-need]')
+  if (!link) return
+  const radio = document.querySelector(`#lead-form input[name="need"][value="${link.dataset.need}"]`)
+  if (radio) radio.checked = true
+})

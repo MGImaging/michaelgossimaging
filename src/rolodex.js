@@ -4,17 +4,12 @@ const SECTIONS = [
   { id: 'top', label: 'Intro' },
   { id: 'websites', label: 'Websites' },
   { id: 'website-concepts', label: 'Concepts' },
-  { id: 'automation', label: 'Automation' },
   { id: 'method', label: 'How I work' },
-  { id: 'standards', label: 'Standards' },
-  { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
 ]
 
 const N = SECTIONS.length
-const NOTCH = 56
 const FLIP_MS = 420
-const COAST_MS = 140
 const USER_LOCK_MS = 1400
 
 function prefersFinePointer() {
@@ -72,8 +67,6 @@ export function initRolodex({ reduce = false, scrollToSection } = {}) {
   let flipAnim = null
   let flipping = false
   let queuedDir = 0
-  let accum = 0
-  let coastTimer = 0
   let userControl = false
   let userTimer = 0
   const proxy = { spin: 0 }
@@ -263,31 +256,6 @@ export function initRolodex({ reduce = false, scrollToSection } = {}) {
     peekTimer = 0
   }
 
-  function onDesktopWheel(event) {
-    markUser()
-    let dy = event.deltaY || event.deltaX
-    if (event.deltaMode === 1) dy *= 16
-    if (event.deltaMode === 2) dy *= NOTCH
-    accum += dy
-    window.clearTimeout(coastTimer)
-    const step = () => {
-      if (Math.abs(accum) < NOTCH) return
-      const dir = Math.sign(accum)
-      accum -= dir * NOTCH
-      if (flipBy(dir, { announce: true })) vibrate(8)
-    }
-    step()
-    coastTimer = window.setTimeout(() => {
-      if (Math.abs(accum) >= NOTCH * 0.45) {
-        const dir = Math.sign(accum)
-        accum = 0
-        if (flipBy(dir, { announce: true })) vibrate(8)
-      } else {
-        accum = 0
-      }
-    }, COAST_MS)
-  }
-
   root.addEventListener('pointerenter', () => {
     window.clearTimeout(leaveTimer)
     if (desktop()) {
@@ -310,17 +278,8 @@ export function initRolodex({ reduce = false, scrollToSection } = {}) {
     }, 160)
   })
 
-  root.addEventListener('wheel', (event) => {
-    event.preventDefault()
-    if (desktop()) {
-      onDesktopWheel(event)
-      return
-    }
-    expand()
-    const dir = Math.sign(event.deltaY) || Math.sign(event.deltaX)
-    if (!dir) return
-    if (setIndexPhone(index + dir, { announce: true })) vibrate(8)
-  }, { passive: false })
+  // No wheel listener on purpose: the mouse wheel over the section list scrolls the page
+  // like anywhere else. The list follows the film; click, tap, hold-drag or the keys move it.
 
   const onPointerDown = (event) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return
