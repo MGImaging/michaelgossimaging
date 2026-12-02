@@ -12,6 +12,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/Draggable.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/InertiaPlugin.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/CustomEase.min.js"></script>
+  <script defer src="app.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -75,12 +83,10 @@
           <article class="pair">
             <div class="stage">
               <picture class="shot before">
-                <source srcset="ba/pair1-before.webp" type="image/webp">
-                <img src="ba/pair1-before.jpg" width="1400" height="1865" alt="Unfinished room with exposed wall studs and a window." loading="lazy" decoding="async">
+                <img src="ba/pair1-before.webp" width="1400" height="1865" alt="Unfinished room with exposed wall studs and a window." loading="lazy" decoding="async">
               </picture>
               <picture class="shot after">
-                <source srcset="ba/pair1-after.webp" type="image/webp">
-                <img src="ba/pair1-after.jpg" width="1400" height="1867" alt="Finished room with light walls, a ceiling fan, and wood floors." loading="lazy" decoding="async">
+                <img src="ba/pair1-after.webp" width="1400" height="1867" alt="Finished room with light walls, a ceiling fan, and wood floors." loading="lazy" decoding="async">
               </picture>
               <span class="tag before-tag">Before</span>
               <span class="tag after-tag">After</span>
@@ -91,12 +97,10 @@
             <h3 class="pair-label">Kitchen, East Cobb, GA</h3>
             <div class="stage">
               <picture class="shot before">
-                <source srcset="ba/pair2-before.webp" type="image/webp">
-                <img src="ba/pair2-before.jpg" width="1400" height="1865" alt="Kitchen with dark wood cabinets and a tile floor. East Cobb, Georgia." loading="lazy" decoding="async">
+                <img src="ba/pair2-before.webp" width="1400" height="1865" alt="Kitchen with dark wood cabinets and a tile floor. East Cobb, Georgia." loading="lazy" decoding="async">
               </picture>
               <picture class="shot after">
-                <source srcset="ba/pair2-after.webp" type="image/webp">
-                <img src="ba/pair2-after.jpg" width="1400" height="1865" alt="Kitchen with white cabinets and a center island. East Cobb, Georgia." loading="lazy" decoding="async">
+                <img src="ba/pair2-after.webp" width="1400" height="1865" alt="Kitchen with white cabinets and a center island. East Cobb, Georgia." loading="lazy" decoding="async">
               </picture>
               <span class="tag before-tag">Before</span>
               <span class="tag after-tag">After</span>
@@ -106,12 +110,10 @@
           <article class="pair">
             <div class="stage">
               <picture class="shot before">
-                <source srcset="ba/pair3-before.webp" type="image/webp">
-                <img src="ba/pair3-before.jpg" width="1400" height="1865" alt="Bathroom with a wood vanity and a tiled shower." loading="lazy" decoding="async">
+                <img src="ba/pair3-before.webp" width="1400" height="1865" alt="Bathroom with a wood vanity and a tiled shower." loading="lazy" decoding="async">
               </picture>
               <picture class="shot after">
-                <source srcset="ba/pair3-after.webp" type="image/webp">
-                <img src="ba/pair3-after.jpg" width="1400" height="1865" alt="Bathroom with a glass shower and a freestanding tub." loading="lazy" decoding="async">
+                <img src="ba/pair3-after.webp" width="1400" height="1865" alt="Bathroom with a glass shower and a freestanding tub." loading="lazy" decoding="async">
               </picture>
               <span class="tag before-tag">Before</span>
               <span class="tag after-tag">After</span>
@@ -121,12 +123,10 @@
           <article class="pair">
             <div class="stage">
               <picture class="shot before">
-                <source srcset="ba/pair4-before.webp" type="image/webp">
-                <img src="ba/pair4-before.jpg" width="1400" height="1865" alt="Bathroom with a built-in tub and tiled walls." loading="lazy" decoding="async">
+                <img src="ba/pair4-before.webp" width="1400" height="1865" alt="Bathroom with a built-in tub and tiled walls." loading="lazy" decoding="async">
               </picture>
               <picture class="shot after">
-                <source srcset="ba/pair4-after.webp" type="image/webp">
-                <img src="ba/pair4-after.jpg" width="1400" height="1865" alt="Bathroom with a white vanity and a glass shower." loading="lazy" decoding="async">
+                <img src="ba/pair4-after.webp" width="1400" height="1865" alt="Bathroom with a white vanity and a glass shower." loading="lazy" decoding="async">
               </picture>
               <span class="tag before-tag">Before</span>
               <span class="tag after-tag">After</span>
@@ -137,12 +137,10 @@
             <h3 class="pair-label">Primary bathroom, Woodstock, GA</h3>
             <div class="stage">
               <picture class="shot before">
-                <source srcset="ba/pair5-before.webp" type="image/webp">
-                <img src="ba/pair5-before.jpg" width="1400" height="1865" alt="Primary bathroom with a tub and shower and a window. Woodstock, Georgia." loading="lazy" decoding="async">
+                <img src="ba/pair5-before.webp" width="1400" height="1865" alt="Primary bathroom with a tub and shower and a window. Woodstock, Georgia." loading="lazy" decoding="async">
               </picture>
               <picture class="shot after">
-                <source srcset="ba/pair5-after.webp" type="image/webp">
-                <img src="ba/pair5-after.jpg" width="1400" height="1865" alt="Primary bathroom with a double vanity, a glass shower, and a freestanding tub. Woodstock, Georgia." loading="lazy" decoding="async">
+                <img src="ba/pair5-after.webp" width="1400" height="1865" alt="Primary bathroom with a double vanity, a glass shower, and a freestanding tub. Woodstock, Georgia." loading="lazy" decoding="async">
               </picture>
               <span class="tag before-tag">Before</span>
               <span class="tag after-tag">After</span>
@@ -207,32 +205,27 @@
           </figure>
           <figure class="slide" role="group" aria-roledescription="slide" aria-label="7 of 11">
             <picture>
-              <source srcset="more/extra1.webp" type="image/webp">
-              <img src="more/extra1.jpg" width="1400" height="1865" alt="Bathroom with a clawfoot tub and a pedestal sink. Sandy Springs, Georgia." loading="lazy" decoding="async">
+              <img src="more/extra1.webp" width="1400" height="1865" alt="Bathroom with a clawfoot tub and a pedestal sink. Sandy Springs, Georgia." loading="lazy" decoding="async">
             </picture>
           </figure>
           <figure class="slide" role="group" aria-roledescription="slide" aria-label="8 of 11">
             <picture>
-              <source srcset="more/extra2.webp" type="image/webp">
-              <img src="more/extra2.jpg" width="1400" height="1867" alt="Bathroom with a dark double vanity and a glass shower." loading="lazy" decoding="async">
+              <img src="more/extra2.webp" width="1400" height="1867" alt="Bathroom with a dark double vanity and a glass shower." loading="lazy" decoding="async">
             </picture>
           </figure>
           <figure class="slide" role="group" aria-roledescription="slide" aria-label="9 of 11">
             <picture>
-              <source srcset="more/extra3.webp" type="image/webp">
-              <img src="more/extra3.jpg" width="1400" height="1865" alt="Bathroom with a white vanity and a glass shower." loading="lazy" decoding="async">
+              <img src="more/extra3.webp" width="1400" height="1865" alt="Bathroom with a white vanity and a glass shower." loading="lazy" decoding="async">
             </picture>
           </figure>
           <figure class="slide" role="group" aria-roledescription="slide" aria-label="10 of 11">
             <picture>
-              <source srcset="more/extra4.webp" type="image/webp">
-              <img src="more/extra4.jpg" width="1400" height="1865" alt="Bathroom with a white vanity, a glass shower, and a freestanding tub." loading="lazy" decoding="async">
+              <img src="more/extra4.webp" width="1400" height="1865" alt="Bathroom with a white vanity, a glass shower, and a freestanding tub." loading="lazy" decoding="async">
             </picture>
           </figure>
           <figure class="slide" role="group" aria-roledescription="slide" aria-label="11 of 11">
             <picture>
-              <source srcset="more/extra5.webp" type="image/webp">
-              <img src="more/extra5.jpg" width="1400" height="1865" alt="Bathroom with light wood vanities and a glass shower." loading="lazy" decoding="async">
+              <img src="more/extra5.webp" width="1400" height="1865" alt="Bathroom with light wood vanities and a glass shower." loading="lazy" decoding="async">
             </picture>
           </figure>
           </div>
@@ -402,12 +395,5 @@
     <p>Katz Renovations · East Cobb, Georgia</p>
     <p><a href="tel:+17702960592">(770) 296-0592</a></p>
   </footer>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/Draggable.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/InertiaPlugin.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/CustomEase.min.js"></script>
-  <script src="app.js"></script>
 </body>
 </html>

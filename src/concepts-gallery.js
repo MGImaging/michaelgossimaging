@@ -40,17 +40,6 @@ function pauseVideo(video, { reset = false } = {}) {
   }
 }
 
-function warmVideo(video) {
-  if (!video) return
-  loadVideo(video)
-  const prime = () => {
-    if (video.readyState < 2) return
-    try { video.currentTime = 0 } catch { /* ignore */ }
-  }
-  if (video.readyState >= 2) prime()
-  else video.addEventListener('loadeddata', prime, { once: true })
-}
-
 function videoOf(card) {
   return card?.querySelector('.concept-preview')
 }
@@ -117,18 +106,8 @@ function deactivateCard(card) {
 if (motionOn && cards.length) {
   document.documentElement.classList.add('has-tile-previews')
 
-  const nearby = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue
-      const video = videoOf(entry.target)
-      if (canHover) warmVideo(video)
-      else loadVideo(video)
-    }
-  }, { rootMargin: '40% 0px 40% 0px' })
-
-  for (const card of cards) {
-    if (videoOf(card)) nearby.observe(card)
-  }
+  // Preview clips are fetched only when a card is actually activated (hover or
+  // focus on desktop, the card in view on touch). Until then the poster is all that loads.
 
   if (canHover) {
     for (const card of cards) {

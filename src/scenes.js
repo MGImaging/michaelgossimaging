@@ -34,7 +34,7 @@ export const SCENE_TIMING = { IN: 0.28, OUT: 0.28, HOLD: 0.4, FIRST_HOLD: 0.45, 
  * Short enough that the fade tracks the finger or wheel closely, long enough that
  * a wheel notch still glides instead of stepping.
  */
-export const SMOOTH_TAU = { touch: 0.08, pointer: 0.08 }
+export const SMOOTH_TAU = { touch: 0.1, pointer: 0.1 }
 
 function clamp(v, lo, hi) {
   return Math.min(hi, Math.max(lo, v))
