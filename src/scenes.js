@@ -18,18 +18,20 @@ import { createTimeline, animate } from 'animejs'
  *
  * Smoothness: the scrollbar position is only the *target*. The position that is
  * drawn chases it with a short exponential ease (see SMOOTH_TAU), driven by one
- * rAF loop that sleeps whenever the drawing has caught up.
+ * rAF loop that sleeps whenever the drawing has caught up. The loop never
+ * reads layout (no scrollY, no getBoundingClientRect, no offset/client sizes).
+ * Only the current scene and its two neighbours stay in the render tree;
+ * animation writes go to one .scene-layer wrapper (opacity + transform only).
  */
 
-export const SCENE_TIMING = { IN: 0.28, OUT: 0.28, HOLD: 0.4, FIRST_HOLD: 0.45, LAST_HOLD: 0.4, TRAVEL: 28 }
+export const SCENE_TIMING = { IN: 0.28, OUT: 0.28, HOLD: 0.4, FIRST_HOLD: 0.45, LAST_HOLD: 0.4, TRAVEL: 16 }
 
 /*
  * The drawn position chases the scroll position with this time-constant (seconds).
- * Wheel notches and iOS momentum arrive as uneven steps; the drawn position eases
- * between them so fades move at an even pace. It never decides *which* scene is
- * showing, only how far through a fade we are.
+ * Slightly longer than the first smoothness pass, so a wheel notch or a swipe
+ * glides through the fade instead of stepping.
  */
-export const SMOOTH_TAU = { touch: 0.07, pointer: 0.11 }
+export const SMOOTH_TAU = { touch: 0.12, pointer: 0.16 }
 
 function clamp(v, lo, hi) {
   return Math.min(hi, Math.max(lo, v))
@@ -39,7 +41,11 @@ function easeInOutCubic(t) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
 }
 
-export function initScenes({ dex, field } = {}) {
+function layerOf(el) {
+  return el.querySelector(':scope > .scene-layer') || el
+}
+
+export function initScenes({ dex } = {}) {
   const film = document.getElementById('film')
   const stage = film && film.querySelector('.stage')
   if (!film || !stage) return null
@@ -58,29 +64,30 @@ export function initScenes({ dex, field } = {}) {
     const inEnd = first ? cursor : cursor + IN
     const holdEnd = inEnd + (first ? FIRST_HOLD : last ? LAST_HOLD : HOLD)
     const outEnd = last ? holdEnd : holdEnd + OUT
+    const layer = layerOf(el)
     plan.push({
       el,
+      layer,
       id: el.dataset.scene,
       dex: el.dataset.sceneDex || el.dataset.scene,
       inStart,
       inEnd,
       holdEnd,
       outEnd,
-      // where a jump lands: the middle of the hold (the very top for the first scene)
       landing: first ? 0 : (inEnd + holdEnd) / 2,
     })
     cursor = outEnd
   })
   const total = cursor
 
-  /* ---- Anime.js timeline: opacity + a small travel, nothing else ---- */
+  /* ---- Anime.js timeline: opacity + a small travel on the wrapper only ---- */
   const tl = createTimeline({ autoplay: false, defaults: { ease: 'linear' } })
   plan.forEach((s, i) => {
     if (i > 0) {
-      tl.add(s.el, { opacity: [0, 1], y: [TRAVEL, 0], duration: IN * 1000, ease: 'inOutSine', composition: 'none' }, s.inStart * 1000)
+      tl.add(s.layer, { opacity: [0, 1], y: [TRAVEL, 0], duration: IN * 1000, ease: 'inOutSine', composition: 'none' }, s.inStart * 1000)
     }
     if (i < plan.length - 1) {
-      tl.add(s.el, { opacity: [1, 0], y: [0, -TRAVEL], duration: OUT * 1000, ease: 'inOutSine', composition: 'none' }, s.holdEnd * 1000)
+      tl.add(s.layer, { opacity: [1, 0], y: [0, -TRAVEL], duration: OUT * 1000, ease: 'inOutSine', composition: 'none' }, s.holdEnd * 1000)
     }
   })
   tl.add({ duration: 1 }, total * 1000)
@@ -88,24 +95,24 @@ export function initScenes({ dex, field } = {}) {
   let unit = 0
   let top0 = 0
   let current = -1
-  let target = 0 // scroll position in film units: where the scrollbar is
-  let shown = 0 // scroll position in film units: what is drawn
+  let target = 0
+  let shown = 0
   const coarse = window.matchMedia('(pointer: coarse)').matches
   const tau = coarse ? SMOOTH_TAU.touch : SMOOTH_TAU.pointer
 
-  // Only a scene that is really taller than the screen becomes its own scroller. Everything
-  // else stays overflow: clip, so touches never land on a nested scroller (iOS chaining).
+  // Only a scene that is really taller than the screen becomes its own scroller.
   function markTall() {
     plan.forEach((s) => {
+      if (current >= 0 && !s.el.classList.contains('is-staged')) return
       s.el.classList.toggle('is-tall', !s.el.classList.contains('hero') && s.el.scrollHeight > s.el.clientHeight + 2)
     })
   }
 
   function layout() {
     unit = stage.clientHeight || window.innerHeight
-    markTall()
     top0 = film.getBoundingClientRect().top + window.scrollY
     film.style.setProperty('--film-len', String(total + 1))
+    markTall()
   }
 
   function indexAt(u) {
@@ -115,8 +122,6 @@ export function initScenes({ dex, field } = {}) {
     return 0
   }
 
-  // Images are decoded ahead of time for the scenes either side of the current one,
-  // so a fade never has to wait on a JPEG decode.
   const decoded = new WeakSet()
   function predecode(i) {
     const s = plan[i]
@@ -134,30 +139,32 @@ export function initScenes({ dex, field } = {}) {
     current = i
     plan.forEach((s, k) => {
       const near = Math.abs(k - i) <= 1
-      s.el.style.pointerEvents = k === i ? 'auto' : 'none'
-      s.el.style.willChange = near ? 'opacity, transform' : ''
-      s.el.classList.toggle('is-current', k === i)
-      s.el.toggleAttribute('data-scene-active', k === i)
+      const on = k === i
+      s.el.style.pointerEvents = on ? 'auto' : 'none'
+      s.el.classList.toggle('is-current', on)
+      s.el.classList.toggle('is-staged', near)
+      s.el.toggleAttribute('data-scene-active', on)
+      s.el.toggleAttribute('inert', !near)
+      s.layer.style.willChange = near ? 'opacity, transform' : ''
     })
     film.dataset.sceneCurrent = plan[i].id
     film.dataset.sceneIndex = String(i)
     predecode(i)
     predecode(i + 1)
     predecode(i - 1)
+    markTall()
   }
 
   function render() {
+    // Writes only: seek the timeline (opacity + transform on staged wrappers)
+    // and update which scenes are on stage. No layout reads.
     tl.seek(shown * 1000)
     setCurrent(indexAt(shown))
     if (dex) dex.setCurrent(plan[current].dex)
-    if (field) field.setProgress(shown / total)
   }
 
-  /* One rAF loop that only runs while the drawn position is still catching up. */
   let raf = 0
   let lastT = 0
-  let moving = false
-  let restTimer = 0
 
   function tick(now) {
     raf = 0
@@ -167,30 +174,17 @@ export function initScenes({ dex, field } = {}) {
     if (Math.abs(gap) < 0.0006) shown = target
     else shown += gap * (1 - Math.exp(-dt / tau))
     render()
-    if (shown !== target) {
-      raf = requestAnimationFrame(tick)
-    } else {
-      window.clearTimeout(restTimer)
-      restTimer = window.setTimeout(() => {
-        moving = false
-        if (field) field.resume()
-      }, 320)
-    }
+    if (shown !== target) raf = requestAnimationFrame(tick)
   }
 
   function kick() {
-    if (!moving) {
-      moving = true
-      if (field) field.pause()
-    }
-    window.clearTimeout(restTimer)
     if (!raf) {
       lastT = performance.now()
       raf = requestAnimationFrame(tick)
     }
   }
 
-  // scrollY is read once per scroll event (before the frame's style work), never inside the draw loop.
+  // scrollY is read once per scroll event, never inside the draw loop.
   function readScroll() {
     target = clamp((window.scrollY - top0) / unit, 0, total)
   }
@@ -200,7 +194,6 @@ export function initScenes({ dex, field } = {}) {
     if (target !== shown) kick()
   }
 
-  // Draw the scroll position right now with no easing (resize, hash, cuts, first paint).
   function snap() {
     if (raf) {
       cancelAnimationFrame(raf)
@@ -299,7 +292,6 @@ export function initScenes({ dex, field } = {}) {
       const nextUnit = stage.clientHeight || window.innerHeight
       if (Math.abs(nextUnit - lastUnit) < 1) {
         // iOS toolbar show/hide: the stage uses svh so nothing changes. Keep easing, never jump.
-        markTall()
         onScroll()
         return
       }
@@ -311,7 +303,6 @@ export function initScenes({ dex, field } = {}) {
     }, 120)
   }, { passive: true })
 
-  // In-page links jump to a scene instead of the browser's anchor scroll.
   document.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.button) return
     const link = event.target.closest && event.target.closest('a[href^="#"]')
@@ -324,7 +315,6 @@ export function initScenes({ dex, field } = {}) {
     goTo(i)
   })
 
-  // Keyboard users who Tab into a scene that is not showing bring it on stage.
   stage.addEventListener('focusin', (event) => {
     const i = sceneIndexOf(event.target)
     if (i >= 0 && i !== current) goTo(i, { instant: true })
@@ -345,7 +335,6 @@ export function initScenes({ dex, field } = {}) {
     total,
     get current() { return current },
     get unit() { return unit },
-    // drawn position in pixels of scroll (what is on screen), and the scrollbar target
     get applied() { return shown * unit },
     get targetPx() { return target * unit },
     refresh() { layout(); snap() },

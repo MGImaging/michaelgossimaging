@@ -1,5 +1,4 @@
 import { animate, stagger, splitText, createDrawable, utils } from 'animejs'
-import { initPixelField } from './pixel-field.js'
 import { initRolodex } from './rolodex.js'
 import { initScenes } from './scenes.js'
 
@@ -113,8 +112,6 @@ function initStackedTracking(dex) {
 export function initHomeFilm() {
   const root = document.documentElement
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const field = initPixelField(document.querySelector('.pixel-field'), { reduce })
-
   let film = null
   const dex = initRolodex({
     reduce,
@@ -132,7 +129,7 @@ export function initHomeFilm() {
   }
 
   try {
-    film = initScenes({ dex, field })
+    film = initScenes({ dex })
   } catch (error) {
     film = null
   }
