@@ -11,6 +11,9 @@ const SECTIONS = [
 const N = SECTIONS.length
 const FLIP_MS = 420
 const USER_LOCK_MS = 1400
+const WHEEL_NOTCH = 50
+const WHEEL_COOL_MS = 280
+const WHEEL_IDLE_MS = 160
 
 function prefersFinePointer() {
   return window.matchMedia('(hover: hover) and (pointer: fine)').matches
@@ -67,9 +70,16 @@ export function initRolodex({ reduce = false, scrollToSection } = {}) {
   let flipAnim = null
   let flipping = false
   let queuedDir = 0
+  let queuedNoWrap = false
+  let queuedScroll = false
+  let destIndex = 0
   let userControl = false
   let userTimer = 0
   const proxy = { spin: 0 }
+  let wheelAccum = 0
+  let wheelCoolUntil = 0
+  let wheelLastDir = 0
+  let wheelIdleTimer = 0
 
   function desktop() {
     return isDesktopDex()
@@ -142,8 +152,16 @@ export function initRolodex({ reduce = false, scrollToSection } = {}) {
     flipping = false
   }
 
+  function scrollFilm(i) {
+    const el = document.getElementById(sectionOf(i).id)
+    if (!el) return
+    if (typeof scrollToSection === 'function') scrollToSection(el)
+    else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+  }
+
   function flipTo(target, { announce: shouldAnnounce = false, immediate = false } = {}) {
     const dest = wrapIndex(target)
+    destIndex = dest
     if (immediate || reduce) {
       stopFlip()
       spin = dest
@@ -176,8 +194,15 @@ export function initRolodex({ reduce = false, scrollToSection } = {}) {
         applySpin(spin, { snap: true })
         if (queuedDir) {
           const dir = queuedDir
+          const noWrap = queuedNoWrap
+          const scroll = queuedScroll
           queuedDir = 0
-          flipBy(dir, { announce: shouldAnnounce })
+          queuedNoWrap = false
+          queuedScroll = false
+          const next = dest + dir
+          if (noWrap && (next < 0 || next >= N)) return
+          flipTo(next, { announce: shouldAnnounce })
+          if (scroll) scrollFilm(wrapIndex(next))
         }
       },
     })
@@ -187,11 +212,66 @@ export function initRolodex({ reduce = false, scrollToSection } = {}) {
 
   function flipBy(dir, opts = {}) {
     if (!dir) return false
+    const noWrap = !!opts.noWrap
+    const from = flipping ? destIndex : index
+    const next = from + dir
+    if (noWrap && (next < 0 || next >= N)) {
+      queuedDir = 0
+      return false
+    }
     if (flipping) {
       queuedDir = dir
+      queuedNoWrap = noWrap
+      queuedScroll = !!opts.scroll
       return true
     }
-    return flipTo(index + dir, opts)
+    const changed = flipTo(next, opts)
+    if (opts.scroll) scrollFilm(wrapIndex(next))
+    return changed
+  }
+
+  function canWheelFlip(dir) {
+    if (!dir) return false
+    const i = flipping ? destIndex : index
+    if (dir < 0 && i <= 0) return false
+    if (dir > 0 && i >= N - 1) return false
+    return true
+  }
+
+  function onDesktopWheel(event) {
+    if (event.ctrlKey || event.metaKey) return
+    let dy = event.deltaY
+    if (!dy) dy = event.deltaX
+    if (!dy) return
+    if (event.deltaMode === 1) dy *= 16
+    if (event.deltaMode === 2) dy *= WHEEL_NOTCH
+    const dir = Math.sign(dy)
+    const now = performance.now()
+
+    /* Eat the tail of a flick after a real flip so inertia doesn't also scroll the film.
+       Once that cooldown ends, further wheel at an end is released to the page. */
+    if (now < wheelCoolUntil && dir === wheelLastDir) {
+      event.preventDefault()
+      return
+    }
+
+    if (!canWheelFlip(dir)) {
+      wheelAccum = 0
+      return
+    }
+
+    event.preventDefault()
+    markUser()
+    if (wheelAccum && Math.sign(wheelAccum) !== dir) wheelAccum = 0
+    wheelAccum += dy
+    window.clearTimeout(wheelIdleTimer)
+    wheelIdleTimer = window.setTimeout(() => { wheelAccum = 0 }, WHEEL_IDLE_MS)
+
+    if (Math.abs(wheelAccum) < WHEEL_NOTCH) return
+    wheelAccum = 0
+    wheelLastDir = dir
+    wheelCoolUntil = now + WHEEL_COOL_MS
+    flipBy(dir, { announce: true, noWrap: true, scroll: true })
   }
 
   function setIndexPhone(next, { announce: shouldAnnounce = false } = {}) {
@@ -268,6 +348,7 @@ export function initRolodex({ reduce = false, scrollToSection } = {}) {
   root.addEventListener('pointerleave', () => {
     if (desktop()) {
       root.classList.remove('is-hot')
+      wheelAccum = 0
       return
     }
     if (holding) return
@@ -278,8 +359,13 @@ export function initRolodex({ reduce = false, scrollToSection } = {}) {
     }, 160)
   })
 
-  // No wheel listener on purpose: the mouse wheel over the section list scrolls the page
-  // like anywhere else. The list follows the film; click, tap, hold-drag or the keys move it.
+  /* Desktop only: wheel over the drum flips one card at a time. At the first card
+     scrolling up, or the last card scrolling down, the event is not cancelled so
+     the page (and the film) keep scrolling. Phone and keyboard behavior is unchanged. */
+  root.addEventListener('wheel', (event) => {
+    if (!desktop()) return
+    onDesktopWheel(event)
+  }, { passive: false })
 
   const onPointerDown = (event) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return
