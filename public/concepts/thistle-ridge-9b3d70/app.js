@@ -25,7 +25,7 @@
     if (window.ScrollTrigger) ScrollTrigger.getAll().forEach(function (st) { st.kill(); });
     gsap.killTweensOf("*");
     teardownHeroPhoto();
-    gsap.set("header .brand, header nav a, .hero-card, .hero-card .eyebrow, .hero-card h1, .hero-card .lede, .hero-card .button, .hero-frame, .hero-frame img, .band h2, .section-rule, .rows article, .process li, .step-idx, #area p, #questions details, #consult > div, #consult .consult-form, #consult .consult-intro, #consult .consult-intro p, #consult .consult-enhanced, #consult .consult-details, footer, footer p, .brand-roof", {
+    gsap.set("header .brand, header nav a, .hero-card, .hero-card .eyebrow, .hero-card h1, .hero-card .lede, .hero-card .button, .hero-frame, .hero-frame img, .band h2, .section-rule, .rows article, .process li, .step-idx, #area p, #examples .examples-note, #examples .example-card, #questions details, #consult > div, #consult .consult-form, #consult .consult-intro, #consult .consult-intro p, #consult .consult-enhanced, #consult .consult-details, footer, footer p, .brand-roof", {
       clearProps: "all"
     });
     document.querySelectorAll(".step-idx[data-final]").forEach(function (el) {
@@ -274,6 +274,35 @@
     }
   }
 
+
+  function buildExamples() {
+    var section = document.getElementById("examples");
+    if (!section) return;
+    var heading = section.querySelector("h2");
+    var note = section.querySelector(".examples-note");
+    var cards = section.querySelectorAll(".example-card");
+    var split = splitWords(heading);
+    var head = heading || section;
+    var tl = gsap.timeline({ scrollTrigger: enter(head, { end: "top 52%" }) });
+    if (split && split.words.length) {
+      tl.from(split.words, { yPercent: 110, stagger: 0.05, ease: "none", duration: 0.4 }, 0);
+    } else if (heading) {
+      tl.from(heading, { y: 18, autoAlpha: 0, duration: 0.4, ease: "none" }, 0);
+    }
+    drawLine(tl, section, 0.06);
+    if (note) {
+      tl.from(note, { y: 16, autoAlpha: 0, ease: "power2.out", duration: 0.45 }, 0.12);
+    }
+    cards.forEach(function (card, i) {
+      gsap.from(card, {
+        x: i % 2 === 0 ? -48 : 48,
+        autoAlpha: 0,
+        ease: "power2.out",
+        scrollTrigger: enter(card, { start: "top 90%", end: "top 58%" })
+      });
+    });
+  }
+
   function buildQuestions() {
     var section = document.getElementById("questions");
     if (!section) return;
@@ -348,6 +377,7 @@
       buildServices();
       buildProcess();
       buildArea();
+      buildExamples();
       buildQuestions();
       buildConsult();
       buildFooter();
