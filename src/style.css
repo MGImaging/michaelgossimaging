@@ -1122,7 +1122,7 @@ body[data-page="home"] {
   --gutter-left: max(var(--gutter-base), env(safe-area-inset-left, 0px));
   --gutter-right: max(var(--gutter-base), env(safe-area-inset-right, 0px));
   /* Collapsed rolodex occupancy from the viewport edge, plus a gap. */
-  --dex-reserve: calc(2.7rem + 0.2rem + 0.75rem);
+  --dex-reserve: calc(2.7rem + 0.2rem + 1.15rem);
   /* When the centered shell already clears the viewport gutter, don't add more. */
   --shell-side: max(0px, calc((100vw - min(100vw, var(--shell))) / 2));
   --content-pad-left: max(0px, calc(var(--gutter-left) - var(--shell-side)));
@@ -1130,12 +1130,12 @@ body[data-page="home"] {
 }
 @media (min-width: 700px) {
   body[data-page="home"] {
-    --dex-reserve: calc(3.15rem + 0.35rem + 0.75rem);
+    --dex-reserve: calc(3.15rem + 0.35rem + 1.15rem);
   }
 }
 @media (hover: hover) and (pointer: fine) and (min-width: 700px) {
   body[data-page="home"] {
-    --dex-reserve: calc(9rem + 0.35rem + 0.75rem);
+    --dex-reserve: calc(9rem + 0.35rem + 1.25rem);
   }
 }
 
@@ -1175,18 +1175,23 @@ body[data-page="home"] .hero-grid {
 body[data-page="home"] .hero-grid::before {
   content: "";
   position: absolute;
-  inset: -1rem -8% -1.25rem -6%;
+  inset: 0.15rem 0 0.15rem 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(ellipse 80% 90% at 32% 46%, rgb(16 22 20 / 55%) 0%, rgb(16 22 20 / 22%) 58%, rgb(16 22 20 / 0%) 78%);
+  background: linear-gradient(180deg, rgb(16 22 20 / 28%) 0%, rgb(16 22 20 / 16%) 70%, rgb(16 22 20 / 10%) 100%);
+  border-radius: 1rem;
 }
 body[data-page="home"] .logo-lockup {
-  background: rgb(16 22 20 / 88%);
-  box-shadow: 0 0 28px 20px rgb(16 22 20 / 88%);
+  background: none;
+  box-shadow: none;
   border-radius: 0.6rem;
+  filter: drop-shadow(0 1px 2px rgb(16 22 20 / 55%));
 }
 body[data-page="home"] .hero h1,
-body[data-page="home"] .hero .lede,
+body[data-page="home"] .hero .lede {
+  background: none;
+  box-shadow: none;
+}
 body[data-page="home"] .section-head h2,
 body[data-page="home"] .contact h2,
 body[data-page="home"] .section-head .kicker,
@@ -1194,8 +1199,8 @@ body[data-page="home"] .section-head .note,
 body[data-page="home"] .section-head .free-sample,
 body[data-page="home"] .close-mail,
 body[data-page="home"] .foot-row {
-  background: rgb(16 22 20 / 88%);
-  box-shadow: 0 0 26px 18px rgb(16 22 20 / 88%);
+  background: rgb(16 22 20 / 72%);
+  box-shadow: 0 0 18px 12px rgb(16 22 20 / 72%);
   border-radius: 0.35rem;
 }
 body[data-page="home"] .hero {
@@ -1212,8 +1217,8 @@ body[data-page="home"] .hero {
 body[data-page="home"] .hero h1,
 body[data-page="home"] .section-head h2,
 body[data-page="home"] .contact h2 {
-  color: #f4f7f4;
-  text-shadow: 0 1px 2px rgb(16 22 20 / 80%), 0 0 24px rgb(16 22 20 / 70%);
+  color: #f8fbf8;
+  text-shadow: 0 1px 2px rgb(16 22 20 / 65%), 0 0 16px rgb(16 22 20 / 40%);
 }
 body[data-page="home"] .hero .lede {
   max-width: 38rem;
@@ -1221,7 +1226,7 @@ body[data-page="home"] .hero .lede {
   font-size: clamp(1.22rem, 2.15vw, 1.62rem);
   font-weight: 600;
   line-height: 1.38;
-  text-shadow: 0 1px 2px rgb(16 22 20 / 90%), 0 0 16px rgb(16 22 20 / 75%);
+  text-shadow: 0 1px 2px rgb(16 22 20 / 60%), 0 0 12px rgb(16 22 20 / 35%);
 }
 body[data-page="home"] .note,
 body[data-page="home"] .kicker,
@@ -2037,11 +2042,16 @@ body[data-page="home"] .contact .foot-row a { min-height: 40px; }
   body[data-page="home"] .contact form.card label { font-size: 0.88rem; }
   body[data-page="home"] .contact fieldset.choice { padding-block: 0; }
 }
-@media (max-width: 759px) and (max-height: 830px) {
-  body[data-page="home"] .contact .contact-head { padding-block: 0.6rem; }
+@media (max-width: 759px) and (max-height: 870px) {
+  body[data-page="home"] .contact .contact-head { padding-block: 0.45rem; }
+  body[data-page="home"] .contact-head .note { margin-top: 0.3rem; }
   body[data-page="home"] .contact .form-mail a { min-height: 26px; }
-  body[data-page="home"] .contact .foot-row a { min-height: 30px; }
-  body[data-page="home"] .contact form.card { padding-block: 0.55rem; gap: 0.3rem; }
+  body[data-page="home"] .contact .foot-row a { min-height: 28px; }
+  body[data-page="home"] .contact form.card { padding-block: 0.45rem; gap: 0.28rem; }
+  body[data-page="home"] .contact .contact-grid,
+  body[data-page="home"] .contact-grid { gap: 0.35rem; }
+  body[data-page="home"] .contact textarea { height: 2.8rem; min-height: 0; }
+  body[data-page="home"] .contact .foot { margin-top: 0.2rem; }
 }
 @media (min-width: 760px) and (max-height: 820px) {
   body[data-page="home"] .contact form.card { gap: 0.55rem; padding-block: 0.8rem; }
@@ -2119,3 +2129,155 @@ body.portfolio-page .top nav a[aria-current="page"] {
 
 /* dark pages set --ink to pale text; the mint button keeps dark text */
 body.concepts-page .button { color: #101614; }
+
+/* ==========================================================================
+   /thanks/: a short conversion page after the contact form
+   ========================================================================== */
+body.thanks-page .pixel-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #101614;
+  background-image: url("/images/pixel-field-2400.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  contain: strict;
+}
+@media (max-aspect-ratio: 3/5) {
+  body.thanks-page .pixel-field {
+    background-image: url("/images/pixel-field-portrait.webp");
+  }
+}
+body.thanks-page .top,
+body.thanks-page main,
+body.thanks-page .foot {
+  position: relative;
+  z-index: 1;
+}
+body.thanks-page .top {
+  background: color-mix(in srgb, #101614 70%, transparent);
+  border-bottom-color: rgb(157 255 194 / 16%);
+}
+body.thanks-page main {
+  min-height: calc(100svh - 8rem);
+  display: flex;
+  align-items: center;
+}
+body.thanks-page .thanks-card {
+  width: 100%;
+  padding: clamp(2.5rem, 10vw, 5.5rem) 0 clamp(3rem, 8vw, 5rem);
+}
+body.thanks-page .plate {
+  box-sizing: border-box;
+  width: min(100%, 38rem);
+  margin: 0;
+  padding: clamp(1.2rem, 3vw, 2.1rem) clamp(1.1rem, 3vw, 2rem);
+  background: rgb(16 22 20 / 94%);
+  border: 1px solid rgb(157 255 194 / 24%);
+  border-radius: 1.1rem;
+  color: #f4f7f4;
+}
+body.thanks-page .plate .kicker { color: var(--mint); }
+body.thanks-page .plate h1 {
+  margin: 0.45rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: #f4f7f4;
+}
+body.thanks-page .plate .lede {
+  margin: 0.85rem 0 0;
+  max-width: 28rem;
+  font-size: 1.12rem;
+  line-height: 1.5;
+  color: #e6f3eb;
+}
+body.thanks-page .thanks-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1.2rem;
+  margin: 1.4rem 0 0;
+}
+body.thanks-page .thanks-actions .text-link {
+  color: #f4f7f4;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+body.thanks-page .foot {
+  background: transparent;
+  border: 0;
+}
+body.thanks-page .foot-row a { color: #f4f7f4; }
+
+
+/* ==========================================================================
+   Hero: keep the sample CTA on a phone screen, including short phones and
+   in-app browser chrome. /ig/ stacked view shows the form first.
+   ========================================================================== */
+@media (max-width: 759px) {
+  html.has-scenes body[data-page="home"] .scene.hero .hero-grid,
+  body[data-page="home"] .hero-grid {
+    justify-content: space-between;
+    gap: 0.55rem;
+    padding-top: 0.65rem;
+    padding-bottom: max(0.65rem, env(safe-area-inset-bottom, 0px));
+  }
+  body[data-page="home"] .logo-lockup { width: min(100%, 11.25rem); }
+  body[data-page="home"] .hero h1 {
+    margin-top: 0.1rem;
+    font-size: clamp(1.7rem, 8.2vw, 2.3rem);
+    line-height: 1.05;
+  }
+  body[data-page="home"] .hero h1 .line { padding-block: 0.04em; }
+  body[data-page="home"] .hero .lede {
+    font-size: 1.02rem;
+    line-height: 1.32;
+    font-weight: 500;
+  }
+  body[data-page="home"] .hero-foot {
+    gap: 0.55rem 1rem;
+    margin-top: auto;
+  }
+  body[data-page="home"] .hero-actions { gap: 0.4rem 0.8rem; }
+}
+
+/* iPhone SE (667) and Instagram chrome (~100px shorter than the device). */
+@media (max-width: 759px) and (max-height: 760px) {
+  body[data-page="home"] .logo-lockup { width: min(100%, 9.25rem); }
+  body[data-page="home"] .hero h1 { font-size: clamp(1.5rem, 7vw, 1.95rem); }
+  body[data-page="home"] .hero .lede { font-size: 0.95rem; line-height: 1.3; }
+  html.has-scenes body[data-page="home"] .scene.hero .hero-grid,
+  body[data-page="home"] .hero-grid {
+    gap: 0.4rem;
+    padding-top: 0.4rem;
+    padding-bottom: 0.45rem;
+  }
+}
+
+@media (max-width: 759px) and (max-height: 600px) {
+  body[data-page="home"] .logo-lockup { width: min(100%, 8rem); }
+  body[data-page="home"] .hero h1 { font-size: clamp(1.35rem, 6.4vw, 1.7rem); }
+  body[data-page="home"] .hero .lede { font-size: 0.9rem; }
+}
+
+/* Instagram bio page: in the stacked (no-JS / reduced-motion) layout, the
+   contact form is first so the free-sample form is visible immediately. */
+html:not(.has-scenes) body[data-ig] .stage,
+html:not(.has-scenes) body[data-ig] #film {
+  display: flex;
+  flex-direction: column;
+}
+html:not(.has-scenes) body[data-ig] #contact {
+  order: -1;
+}
+
+@media (max-width: 759px) {
+  body.thanks-page .top nav { gap: 0.05rem; }
+  body.thanks-page .top nav a { min-height: 36px; padding: 0.25rem 0.45rem; font-size: 0.88rem; }
+}
+

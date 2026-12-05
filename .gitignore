@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Generated from index.html at Vite start. Do not edit by hand.
+ig/index.html
+
+# Local secrets (Cloudflare analytics token, etc.)
+.env
+.env.*.local
