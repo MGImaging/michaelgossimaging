@@ -1,6 +1,7 @@
 (function () {
   initConsult();
   initAreaChecker();
+  initMapChrome();
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce || !window.gsap || !window.ScrollTrigger) return;
@@ -518,6 +519,41 @@
       });
     });
   }
+
+
+  function initMapChrome() {
+    var svg = document.getElementById("area-map");
+    var frame = svg && svg.closest(".area-map-frame");
+    if (!svg || !frame) return;
+    var levels = ["0 0 680 540", "80 60 520 413", "150 110 380 302"];
+    var level = 0;
+    function apply() {
+      svg.setAttribute("viewBox", levels[level]);
+    }
+    var zoomIn = frame.querySelector(".map-zoom-in");
+    var zoomOut = frame.querySelector(".map-zoom-out");
+    if (zoomIn) {
+      zoomIn.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (level < levels.length - 1) {
+          level += 1;
+          apply();
+        }
+      });
+    }
+    if (zoomOut) {
+      zoomOut.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (level > 0) {
+          level -= 1;
+          apply();
+        }
+      });
+    }
+  }
+
 
   function initConsult() {
     var form = document.getElementById("consult-form");
