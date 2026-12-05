@@ -218,10 +218,15 @@ h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
 }
 .area-map .map-label {
   font-family: var(--display);
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
   fill: #12161b;
   text-anchor: middle;
+  paint-order: stroke fill;
+  stroke: #efeae2;
+  stroke-width: 7px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
 .area-map .map-label[text-anchor="end"] { text-anchor: end; }
 .area-map .map-label[text-anchor="start"] { text-anchor: start; }
@@ -230,6 +235,11 @@ h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
   font-size: 16px;
   font-weight: 600;
   text-anchor: start;
+  stroke-width: 6px;
+}
+@media (max-width: 759px) {
+  .area-map .map-label { font-size: 26px; stroke-width: 8px; }
+  .area-map .map-label-yard { font-size: 17px; }
 }
 .area-map[data-match="yes"] .zone-core path {
   fill: #c9a67a;
@@ -247,9 +257,8 @@ h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
 }
 .area-map .map-label.is-current {
   fill: #12161b;
-  paint-order: stroke fill;
   stroke: #efeae2;
-  stroke-width: 6px;
+  stroke-width: 9px;
 }
 .area-legend {
   list-style: none;
