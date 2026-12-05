@@ -12,10 +12,6 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear())
 const form = document.querySelector('form')
 const status = document.getElementById('form-status')
 if (form && status) {
-  const showSuccess = () => {
-    status.className = 'form-ok'
-    status.textContent = 'Got it, I’ll reply within one business day.'
-  }
   const showError = () => {
     status.className = 'form-error'
     status.replaceChildren('That did not send. Email ')
@@ -24,48 +20,56 @@ if (form && status) {
     link.textContent = 'michael@michaelgossimaging.com'
     status.append(link, '.')
   }
+  const goToThanks = () => {
+    window.location.assign(new URL(`${import.meta.env.BASE_URL}thanks/`, window.location.origin).href)
+  }
   form.addEventListener('submit', async (event) => {
     event.preventDefault()
     const data = new FormData(form)
     if (String(data.get('_honey') || '').trim()) {
-      showSuccess()
+      goToThanks()
       return
     }
     const name = String(data.get('name') || '').trim()
-    const email = String(data.get('email') || '').trim()
+    const business = String(data.get('business') || '').trim()
+    const contact = String(data.get('contact') || '').trim()
     const need = String(data.get('need') || '').trim()
-    const message = String(data.get('message') || '').trim()
-    if (!name || !email || !need) {
+    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)
+    const digits = contact.replace(/\D/g, '')
+    const isPhone = digits.length >= 10 && digits.length <= 15
+    if (!name || !need || (!isEmail && !isPhone)) {
       status.className = 'form-error'
-      status.textContent = 'Name, email, and what you need are required.'
+      status.textContent = 'Name, a way to reach you (email or phone), and what you need are required.'
       return
     }
-    const button = form.querySelector('button')
+    const button = form.querySelector('button[type="submit"]')
     if (button) button.disabled = true
     status.className = ''
     status.textContent = ''
     try {
+      const payload = {
+        name,
+        business,
+        need,
+        contact,
+        _subject: 'New lead from michaelgossimaging.com',
+        _template: 'table',
+        _captcha: 'false',
+        _honey: '',
+      }
+      if (isEmail) payload.email = contact
+      if (isPhone) payload.phone = contact
       const response = await fetch('https://formsubmit.co/ajax/michael@michaelgossimaging.com', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
-          name,
-          email,
-          need,
-          message,
-          _subject: 'New lead from michaelgossimaging.com',
-          _template: 'table',
-          _captcha: 'false',
-          _honey: '',
-        }),
+        body: JSON.stringify(payload),
       })
-      const payload = await response.json().catch(() => null)
-      if (!response.ok || (payload && String(payload.success) === 'false')) throw new Error('send failed')
-      form.reset()
-      showSuccess()
+      const result = await response.json().catch(() => null)
+      if (!response.ok || !result || String(result.success) !== 'true') throw new Error('send failed')
+      goToThanks()
     } catch {
       showError()
     } finally {

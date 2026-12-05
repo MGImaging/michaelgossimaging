@@ -89,6 +89,30 @@ function initStackedTracking(dex) {
   apply()
 }
 
+
+function isIgPath() {
+  const path = (window.location.pathname || '').replace(/\/+$/, '')
+  return path === '/ig' || path.endsWith('/ig')
+}
+
+function preselectWebsite() {
+  const radio = document.querySelector('#lead-form input[name="need"][value="Website"]')
+  if (radio) radio.checked = true
+}
+
+function landInstagramBio(film) {
+  if (!isIgPath()) return
+  preselectWebsite()
+  const contact = document.getElementById('contact')
+  if (!contact) return
+  if (film && typeof film.indexOfId === 'function') {
+    const i = film.indexOfId('contact')
+    if (i >= 0) film.goTo(i, { instant: true })
+    return
+  }
+  contact.scrollIntoView({ behavior: 'auto', block: 'start' })
+}
+
 export function initHomeFilm() {
   const root = document.documentElement
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -105,6 +129,7 @@ export function initHomeFilm() {
     root.classList.remove('has-scenes')
     initStackedTracking(dex)
     if (!reduce) initHeroIntro()
+    landInstagramBio(null)
     return
   }
 
@@ -118,9 +143,11 @@ export function initHomeFilm() {
     root.classList.remove('has-scenes')
     initStackedTracking(dex)
     initHeroIntro()
+    landInstagramBio(null)
     return
   }
 
   initHeroIntro()
   window.__mgiFilm = film
+  landInstagramBio(film)
 }
