@@ -1623,6 +1623,29 @@ html.is-dex-desktop body[data-page="home"] .dex-item.is-current a {
 html.is-dex-desktop body[data-page="home"] .dex-item:not(.is-current) a {
   color: #c5d9cc;
 }
+/* Subtle marker for the section currently in view, so a browsed card
+   can be told apart from the page's current section. */
+html.is-dex-desktop body[data-page="home"] .dex-item.is-scene a {
+  position: relative;
+}
+html.is-dex-desktop body[data-page="home"] .dex-item.is-scene a::after {
+  content: "";
+  position: absolute;
+  left: 0.4rem;
+  top: 50%;
+  width: 0.32rem;
+  height: 0.32rem;
+  margin-top: -0.16rem;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 2px color-mix(in srgb, #101614 72%, transparent);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.is-dex-desktop body[data-page="home"] .dex-item.is-scene a::after {
+    transition: none;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html.is-dex-desktop body[data-page="home"] .dex-item {
