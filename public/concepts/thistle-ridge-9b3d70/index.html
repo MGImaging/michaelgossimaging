@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Syne:wght@600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="hero.jpg">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -90,7 +90,101 @@
       <svg class="section-rule" viewBox="0 0 80 2" aria-hidden="true" focusable="false">
         <line x1="0" y1="1" x2="80" y2="1"></line>
       </svg>
-      <p>We work on the ridge streets and the older blocks nearby. The yard is at 875 Sample Road. If a roof is outside a reasonable drive, we decline it on the first call.</p>
+      <p class="area-intro">The map shows the example service area. The core covers Ridge Streets, the Old Blocks, Millrace, and Brookbend. The edge—Cedar Hollow, Quarry End, and Ash Common—is case by case, so call us. The yard is at 875 Sample Road. If a roof is outside the area, we decline it on the first call.</p>
+      <p class="area-example-note">Example service area and ZIP codes for this concept site.</p>
+
+      <div class="area-layout">
+        <div class="area-map-wrap">
+          <svg class="area-map" id="area-map" viewBox="0 0 680 500" role="img" aria-labelledby="area-map-title area-map-desc">
+            <title id="area-map-title">Example service-area map for Thistle &amp; Ridge</title>
+            <desc id="area-map-desc">A fictional town, not a real place. The core service zone covers Ridge Streets, Old Blocks, Millrace, and Brookbend, and includes the yard at 875 Sample Road. The edge zone, where we ask you to call, covers Cedar Hollow, Quarry End, and Ash Common. Land outside those zones is not served.</desc>
+            <defs>
+              <pattern id="area-edge-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+                <rect width="9" height="9" fill="#e6ddd1"></rect>
+                <path d="M0 0 V9" fill="none" stroke="#c4a484" stroke-width="2.1"></path>
+              </pattern>
+              <pattern id="area-edge-hatch-on" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+                <rect width="9" height="9" fill="#dcc9b3"></rect>
+                <path d="M0 0 V9" fill="none" stroke="#8a6a4a" stroke-width="2.4"></path>
+              </pattern>
+            </defs>
+            <rect class="map-ground" x="0" y="0" width="680" height="500" fill="#e8e2d8"></rect>
+            <g class="zone-outside" data-zone="no">
+              <path d="M40 108 C82 34 206 22 322 30 C462 40 588 52 612 154 C632 246 622 352 560 430 C468 476 248 478 118 430 C42 388 16 214 40 108 Z" fill="#ddd5c8" stroke="#9aa8b5" stroke-width="1.5"></path>
+            </g>
+            <g class="zone-edge" data-zone="maybe">
+              <path d="M98 132 C148 72 262 64 352 78 C462 94 544 112 566 188 C586 272 566 364 500 412 C408 454 248 452 160 412 C96 370 70 214 98 132 Z" fill="url(#area-edge-hatch)" stroke="#c4a484" stroke-width="1.75"></path>
+            </g>
+            <g class="zone-core" data-zone="yes">
+              <path d="M156 172 C202 122 292 114 362 128 C446 146 500 162 516 222 C534 286 512 346 450 376 C370 410 260 404 196 366 C146 336 136 232 156 172 Z" fill="#d7c0a4" stroke="#12161b" stroke-width="1.8"></path>
+            </g>
+            <g class="map-drawing" aria-hidden="true">
+              <path d="M168 158 Q208 118 250 148 Q292 112 338 142 Q372 120 402 146" fill="none" stroke="#12161b" stroke-width="2.2" stroke-linecap="round"></path>
+              <path d="M188 168 Q226 138 264 160 Q304 132 346 158" fill="none" stroke="#12161b" stroke-width="1.4" stroke-linecap="round" opacity="0.55"></path>
+              <path d="M575 48 C556 118 528 168 508 212 C486 256 468 298 454 334 C444 368 468 402 518 434" fill="none" stroke="#7e8b97" stroke-width="7" stroke-linecap="round"></path>
+              <path d="M575 48 C556 118 528 168 508 212 C486 256 468 298 454 334 C444 368 468 402 518 434" fill="none" stroke="#cfd6dc" stroke-width="2.4" stroke-linecap="round"></path>
+              <g fill="none" stroke="#12161b" stroke-width="1.15">
+                <path d="M214 248 H292 V312 H214 Z"></path>
+                <path d="M240 248 V312"></path>
+                <path d="M266 248 V312"></path>
+                <path d="M214 269 H292"></path>
+                <path d="M214 290 H292"></path>
+              </g>
+              <path d="M130 238 H308" fill="none" stroke="#12161b" stroke-width="1.6" stroke-linecap="round"></path>
+            </g>
+            <g class="map-yard" data-place="yard">
+              <path d="M300 230 L316 216 L332 230 V248 H300 Z" fill="#12161b"></path>
+              <path d="M308 230 H324 V248 H308 Z" fill="#efeae2"></path>
+              <circle cx="316" cy="216" r="3.2" fill="#c4a484"></circle>
+              <text x="338" y="244" class="map-label map-label-yard">875 Sample Road</text>
+            </g>
+            <text class="map-label" data-place="ridge-streets" x="300" y="150">Ridge Streets</text>
+            <text class="map-label" data-place="old-blocks" x="253" y="334">Old Blocks</text>
+            <text class="map-label" data-place="millrace" x="500" y="214">Millrace</text>
+            <text class="map-label" data-place="brookbend" x="400" y="396">Brookbend</text>
+            <text class="map-label" data-place="cedar-hollow" text-anchor="end" x="650" y="262">Cedar Hollow</text>
+            <text class="map-label" data-place="quarry-end" x="200" y="418">Quarry End</text>
+            <text class="map-label" data-place="ash-common" text-anchor="end" x="640" y="428">Ash Common</text>
+          </svg>
+          <ul class="area-legend">
+            <li><span class="swatch swatch-core" aria-hidden="true"></span>Core — we serve this area</li>
+            <li><span class="swatch swatch-edge" aria-hidden="true"></span>Edge — maybe, call us</li>
+            <li><span class="swatch swatch-out" aria-hidden="true"></span>Outside — not served</li>
+            <li><span class="swatch swatch-yard" aria-hidden="true"></span>Yard — 875 Sample Road</li>
+          </ul>
+        </div>
+
+        <div class="area-checker">
+          <form id="area-form" class="area-form" action="#area" method="get">
+            <label for="area-query">Do you serve my address?</label>
+            <div class="area-check-row">
+              <input id="area-query" name="area-query" type="text" maxlength="80" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Example ZIP or neighborhood">
+              <button type="submit" class="button area-check-btn">Check</button>
+            </div>
+          </form>
+          <p class="area-chip-label">Example ZIP codes</p>
+          <div class="area-chips">
+            <button type="button" class="area-chip" data-query="00012">00012</button>
+            <button type="button" class="area-chip" data-query="00014">00014</button>
+            <button type="button" class="area-chip" data-query="00018">00018</button>
+            <button type="button" class="area-chip" data-query="00021">00021</button>
+            <button type="button" class="area-chip" data-query="00024">00024</button>
+          </div>
+          <p class="area-live" id="area-live" aria-live="polite" aria-atomic="true"></p>
+          <noscript>
+            <p class="area-noscript">The address checker needs JavaScript. The map and the example zone list below are here to read.</p>
+          </noscript>
+        </div>
+      </div>
+
+      <div class="area-zones">
+        <h3>Example Zones</h3>
+        <ul>
+          <li><strong>Core (yes):</strong> Ridge Streets, Old Blocks, Millrace, and Brookbend. Example ZIP codes 00012, 00014, and 00018. The yard at 875 Sample Road is in the core.</li>
+          <li><strong>Edge (maybe, call us):</strong> Cedar Hollow, Quarry End, and Ash Common. Example ZIP codes 00021 and 00024.</li>
+          <li><strong>Outside (no):</strong> Anything beyond the edge of this example map. Other ZIP codes are treated as outside.</li>
+        </ul>
+      </div>
     </section>
 
 
@@ -257,6 +351,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/DrawSVGPlugin.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/Flip.min.js"></script>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

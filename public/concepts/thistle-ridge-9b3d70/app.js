@@ -1,5 +1,6 @@
 (function () {
   initConsult();
+  initAreaChecker();
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce || !window.gsap || !window.ScrollTrigger) return;
@@ -25,7 +26,7 @@
     if (window.ScrollTrigger) ScrollTrigger.getAll().forEach(function (st) { st.kill(); });
     gsap.killTweensOf("*");
     teardownHeroPhoto();
-    gsap.set("header .brand, header nav a, .hero-card, .hero-card .eyebrow, .hero-card h1, .hero-card .lede, .hero-card .button, .hero-frame, .hero-frame img, .band h2, .section-rule, .rows article, .process li, .step-idx, #area p, #examples .examples-note, #examples .example-card, #questions details, #consult > div, #consult .consult-form, #consult .consult-intro, #consult .consult-intro p, #consult .consult-enhanced, #consult .consult-details, footer, footer p, .brand-roof", {
+    gsap.set("header .brand, header nav a, .hero-card, .hero-card .eyebrow, .hero-card h1, .hero-card .lede, .hero-card .button, .hero-frame, .hero-frame img, .band h2, .section-rule, .rows article, .process li, .step-idx, #area .area-intro, #area .area-example-note, #area .area-map-wrap, #area .area-checker, #area .area-zones, #examples .examples-note, #examples .example-card, #questions details, #consult > div, #consult .consult-form, #consult .consult-intro, #consult .consult-intro p, #consult .consult-enhanced, #consult .consult-details, footer, footer p, .brand-roof", {
       clearProps: "all"
     });
     document.querySelectorAll(".step-idx[data-final]").forEach(function (el) {
@@ -247,7 +248,11 @@
     var section = document.getElementById("area");
     if (!section) return;
     var heading = section.querySelector("h2");
-    var copy = section.querySelector("p");
+    var copy = section.querySelector(".area-intro");
+    var note = section.querySelector(".area-example-note");
+    var map = section.querySelector(".area-map-wrap");
+    var checker = section.querySelector(".area-checker");
+    var zones = section.querySelector(".area-zones");
     var titleSplit = splitWords(heading);
     var lineSplit = null;
     if (copy && window.SplitText) {
@@ -272,6 +277,10 @@
     if (lines.length) {
       tl.from(lines, { yPercent: 110, autoAlpha: 0, stagger: 0.1, ease: "power2.out", duration: 0.5 }, 0.16);
     }
+    if (note) tl.from(note, { y: 14, autoAlpha: 0, ease: "power2.out", duration: 0.4 }, 0.28);
+    if (map) tl.from(map, { y: 22, autoAlpha: 0, ease: "power2.out", duration: 0.55 }, 0.34);
+    if (checker) tl.from(checker, { y: 22, autoAlpha: 0, ease: "power2.out", duration: 0.55 }, 0.4);
+    if (zones) tl.from(zones, { y: 16, autoAlpha: 0, ease: "power2.out", duration: 0.45 }, 0.48);
   }
 
 
@@ -387,6 +396,128 @@
     }
   }
 
+
+
+  function initAreaChecker() {
+    var form = document.getElementById("area-form");
+    var input = document.getElementById("area-query");
+    var live = document.getElementById("area-live");
+    var map = document.getElementById("area-map");
+    if (!form || !input || !live) return;
+
+    var yesZips = { "00012": 1, "00014": 1, "00018": 1 };
+    var maybeZips = { "00021": 1, "00024": 1 };
+    var places = {
+      "ridge streets": { zone: "yes", place: "ridge-streets" },
+      "ridge street": { zone: "yes", place: "ridge-streets" },
+      "old blocks": { zone: "yes", place: "old-blocks" },
+      "older blocks": { zone: "yes", place: "old-blocks" },
+      "millrace": { zone: "yes", place: "millrace" },
+      "mill race": { zone: "yes", place: "millrace" },
+      "brookbend": { zone: "yes", place: "brookbend" },
+      "brook bend": { zone: "yes", place: "brookbend" },
+      "cedar hollow": { zone: "maybe", place: "cedar-hollow" },
+      "quarry end": { zone: "maybe", place: "quarry-end" },
+      "ash common": { zone: "maybe", place: "ash-common" }
+    };
+
+    function normalize(value) {
+      return String(value || "").trim().toLowerCase().replace(/[.,]/g, " ").replace(/\s+/g, " ");
+    }
+    function zip5(value) {
+      var match = String(value || "").trim().match(/^(\d{5})(?:-\d{4})?$/);
+      return match ? match[1] : null;
+    }
+    function clearLive() {
+      while (live.firstChild) live.removeChild(live.firstChild);
+    }
+    function setMatch(kind, place) {
+      if (map) {
+        if (kind === "yes" || kind === "maybe" || kind === "no") map.setAttribute("data-match", kind);
+        else map.removeAttribute("data-match");
+        map.querySelectorAll("[data-place]").forEach(function (el) {
+          if (place && el.getAttribute("data-place") === place) el.classList.add("is-current");
+          else el.classList.remove("is-current");
+        });
+      }
+      live.className = "area-live" + (kind ? " is-" + kind : "");
+      document.querySelectorAll(".area-chip").forEach(function (chip) {
+        var on = chip.getAttribute("data-query") === input.value.trim();
+        chip.classList.toggle("is-on", on);
+        if (on) chip.setAttribute("aria-pressed", "true");
+        else chip.removeAttribute("aria-pressed");
+      });
+    }
+    function addText(text) {
+      live.appendChild(document.createTextNode(text));
+    }
+    function addLink(href, text) {
+      var link = document.createElement("a");
+      link.href = href;
+      link.textContent = text;
+      live.appendChild(link);
+    }
+
+    function check(raw) {
+      var text = String(raw == null ? input.value : raw);
+      input.value = text.trim();
+      var zip = zip5(input.value);
+      var key = normalize(input.value);
+      var place = key ? places[key] : null;
+      clearLive();
+      if (!key) {
+        setMatch("hint", null);
+        addText("Try a ZIP or neighborhood from the examples on this page.");
+        return;
+      }
+      if (place && place.zone === "yes") {
+        setMatch("yes", place.place);
+        addText("We serve that area. ");
+        addLink("#consult", "Schedule a consultation");
+        addText(".");
+        return;
+      }
+      if (place && place.zone === "maybe") {
+        setMatch("maybe", place.place);
+        addText("Maybe, call us. This is on the edge of the example service area. ");
+        addLink("tel:+15550100194", "(555) 010-0194");
+        addText(".");
+        return;
+      }
+      if (zip && yesZips[zip]) {
+        setMatch("yes", null);
+        addText("We serve that area. ");
+        addLink("#consult", "Schedule a consultation");
+        addText(".");
+        return;
+      }
+      if (zip && maybeZips[zip]) {
+        setMatch("maybe", null);
+        addText("Maybe, call us. This is on the edge of the example service area. ");
+        addLink("tel:+15550100194", "(555) 010-0194");
+        addText(".");
+        return;
+      }
+      if (zip) {
+        setMatch("no", null);
+        addText("That looks like it is outside the example service area. We decline work outside a reasonable drive.");
+        return;
+      }
+      setMatch("hint", null);
+      addText("Try a ZIP or neighborhood from the examples on this page.");
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      check();
+    });
+    document.querySelectorAll(".area-chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        check(chip.getAttribute("data-query") || "");
+        input.focus();
+      });
+    });
+  }
 
   function initConsult() {
     var form = document.getElementById("consult-form");

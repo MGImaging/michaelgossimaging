@@ -192,6 +192,176 @@ h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
   font-size: 0.92rem;
   color: color-mix(in srgb, var(--ink) 62%, var(--slate));
 }
+.area-intro, .area-example-note {
+  max-width: 40rem;
+}
+.area-example-note {
+  margin: 0 0 1.35rem;
+  font-size: 0.92rem;
+  color: color-mix(in srgb, var(--ink) 72%, var(--slate));
+}
+.area-layout {
+  display: grid;
+  gap: 1.6rem;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .area-layout { grid-template-columns: minmax(0, 1.25fr) minmax(16rem, 0.9fr); gap: 2rem; }
+}
+.area-map-wrap { min-width: 0; }
+.area-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  background: #e8e2d8;
+}
+.area-map .map-label {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  fill: #12161b;
+  text-anchor: middle;
+}
+.area-map .map-label[text-anchor="end"] { text-anchor: end; }
+.area-map .map-label[text-anchor="start"] { text-anchor: start; }
+.area-map .map-label-yard {
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+  text-anchor: start;
+}
+.area-map[data-match="yes"] .zone-core path {
+  fill: #c9a67a;
+  stroke-width: 3.2;
+}
+.area-map[data-match="maybe"] .zone-edge path {
+  fill: url(#area-edge-hatch-on);
+  stroke: #12161b;
+  stroke-width: 3;
+}
+.area-map[data-match="no"] .zone-outside path {
+  fill: #cfc7ba;
+  stroke: #12161b;
+  stroke-width: 2.6;
+}
+.area-map .map-label.is-current {
+  fill: #12161b;
+  paint-order: stroke fill;
+  stroke: #efeae2;
+  stroke-width: 6px;
+}
+.area-legend {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.1rem;
+  font-size: 0.86rem;
+}
+.area-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.area-legend .swatch {
+  width: 0.9rem;
+  height: 0.9rem;
+  flex: none;
+  border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+}
+.swatch-core { background: #d7c0a4; }
+.swatch-edge {
+  background: repeating-linear-gradient(-52deg, #e6ddd1 0 4px, #c4a484 4px 6px);
+}
+.swatch-out { background: #ddd5c8; }
+.swatch-yard {
+  background: #12161b;
+  clip-path: polygon(50% 8%, 100% 100%, 0 100%);
+  border: 0;
+  width: 0.75rem;
+  height: 0.85rem;
+}
+.area-checker label {
+  display: block;
+  font-weight: 600;
+  margin: 0 0 0.45rem;
+}
+.area-check-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.area-check-row input {
+  flex: 1 1 10rem;
+  min-height: 44px;
+  min-width: 0;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+.area-check-btn { margin-top: 0; min-height: 44px; }
+.area-chip-label {
+  margin: 0.9rem 0 0.4rem;
+  font-size: 0.86rem;
+  color: color-mix(in srgb, var(--ink) 72%, var(--slate));
+}
+.area-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.area-chip {
+  min-height: 36px;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.area-chip:hover, .area-chip:focus-visible {
+  background: color-mix(in srgb, var(--sand) 30%, var(--paper));
+}
+.area-chip.is-on {
+  background: var(--sand);
+  border-color: var(--sand);
+}
+.area-check-row input:focus-visible,
+.area-check-btn:focus-visible,
+.area-chip:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.area-live {
+  min-height: 3.2rem;
+  margin: 0.9rem 0 0;
+}
+.area-live a { font-weight: 600; }
+.area-live.is-yes,
+.area-live.is-maybe,
+.area-live.is-no,
+.area-live.is-hint {
+  border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  padding-top: 0.75rem;
+}
+.area-noscript { margin: 0.8rem 0 0; font-size: 0.92rem; }
+.area-zones {
+  margin-top: 1.75rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  padding-top: 1.1rem;
+}
+.area-zones h3 { font-size: 1.15rem; }
+.area-zones ul {
+  margin: 0;
+  padding: 0 0 0 1.15rem;
+  max-width: 46rem;
+}
+.area-zones li { margin: 0 0 0.5rem; }
 .consult { background: color-mix(in srgb, var(--sand) 22%, var(--paper)); padding-block: 3rem; }
 .consult-hint {
   margin: 0 0 1rem;
