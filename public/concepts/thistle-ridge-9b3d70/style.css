@@ -156,6 +156,42 @@ h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
   border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
   padding: 0.8rem 0;
 }
+.examples-note {
+  margin: 0 0 1.35rem;
+  max-width: 36rem;
+}
+.examples-list {
+  display: grid;
+  gap: 1.5rem;
+}
+@media (min-width: 900px) {
+  .examples-list { grid-template-columns: 1fr 1fr 1fr; }
+}
+.example-card {
+  margin: 0;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  padding-top: 0.9rem;
+}
+.example-tag {
+  margin: 0 0 0.55rem;
+  font-family: var(--display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sand);
+}
+.example-card blockquote {
+  margin: 0;
+}
+.example-card blockquote p {
+  margin: 0;
+}
+.example-card figcaption {
+  margin: 0.7rem 0 0;
+  font-size: 0.92rem;
+  color: color-mix(in srgb, var(--ink) 62%, var(--slate));
+}
 .consult { background: color-mix(in srgb, var(--sand) 22%, var(--paper)); padding-block: 3rem; }
 .consult-hint {
   margin: 0 0 1rem;
