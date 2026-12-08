@@ -47,7 +47,7 @@ function initBook() {
     { id: 'cut', name: 'Cut', minutes: 60, price: 68, note: 'A dry consult, then the cut.' },
     { id: 'color', name: 'Color', minutes: 120, price: 110, note: 'Root color, a gloss, or a lighter piece.' },
     { id: 'cut-color', name: 'Cut and color', minutes: 150, price: 155, note: 'Both in one visit, when the chair allows.' },
-    { id: 'shape', name: 'Shape only', minutes: 30, price: 32, note: 'A fringe trim or a small clean-up.' },
+    { id: 'shape', name: 'Shape Only', minutes: 30, price: 32, note: 'A fringe trim or a small clean-up.' },
   ];
   const STYLISTS = [
     { id: 'a', name: 'Stylist A', note: 'Placeholder — cuts and the shape of the line.' },
