@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -22,11 +22,16 @@
         <header class="top">
           <a class="brand" href="#top">Linen Chair</a>
           <nav aria-label="Primary">
-            <a href="#services">Services</a>
-            <a href="#process">Process</a>
-            <a href="#stylists">Stylists</a>
-            <a href="#area">Studio</a>
-            <a href="#book">Schedule an appointment</a>
+            <details class="nav-menu">
+              <summary><span class="menu-icon" aria-hidden="true"></span>Menu</summary>
+              <div class="nav-links">
+                <a href="#services">Services</a>
+                <a href="#process">Process</a>
+                <a href="#stylists">Stylists</a>
+                <a href="#area">Studio</a>
+              </div>
+            </details>
+            <a class="nav-cta" href="#book">Schedule<span class="cta-extra"> an appointment</span></a>
           </nav>
         </header>
         <div class="letterbox letterbox-top" aria-hidden="true">
@@ -163,6 +168,54 @@
               <h2 class="display">16 Example Court</h2>
               <p class="lede">Linen Chair sees clients from the court and the nearby blocks. The room has three chairs. One stylist works at a time, so the schedule is the schedule.</p>
               <p class="hours"><span class="example-note">Example hours, for this concept only.</span> Tuesday to Friday, 10 to 6. Saturday, 9 to 3. Sunday and Monday, closed.</p>
+              <div class="studio-map">
+                <figure class="map-tile">
+                  <svg class="map-art" viewBox="0 0 400 240" role="img" aria-label="Example map tile with a red pin at 16 Example Court. Fictional location.">
+                    <rect width="400" height="240" fill="#ece4d9"></rect>
+                    <path d="M0 176 C 40 168, 70 190, 96 240 L0 240 Z" fill="#cfdadd"></path>
+                    <g fill="#e1d6c8">
+                      <rect x="12" y="12" width="124" height="46" rx="3"></rect>
+                      <rect x="164" y="12" width="72" height="46" rx="3"></rect>
+                      <rect x="12" y="84" width="124" height="62" rx="3"></rect>
+                      <rect x="164" y="84" width="72" height="62" rx="3"></rect>
+                      <rect x="264" y="112" width="124" height="34" rx="3"></rect>
+                      <rect x="164" y="172" width="72" height="56" rx="3"></rect>
+                      <rect x="264" y="172" width="124" height="56" rx="3"></rect>
+                    </g>
+                    <rect x="264" y="12" width="124" height="46" rx="3" fill="#cdd7c1"></rect>
+                    <g fill="none" stroke-linecap="round">
+                      <path d="M0 71 H400 M0 159 H400 M150 0 V240 M250 0 V240" stroke="#d8ccbd" stroke-width="16"></path>
+                      <path d="M0 71 H400 M0 159 H400 M150 0 V240 M250 0 V240" stroke="#fffaf2" stroke-width="12"></path>
+                      <path d="M0 214 C 120 196, 250 130, 400 126" stroke="#d8ccbd" stroke-width="12"></path>
+                      <path d="M0 214 C 120 196, 250 130, 400 126" stroke="#fffaf2" stroke-width="8"></path>
+                    </g>
+                    <g class="map-street" fill="#8a7d70">
+                      <text x="12" y="68">Linen Lane</text>
+                      <text x="268" y="156">Example Street</text>
+                      <text x="270" y="39" fill="#6f7d62">Example Park</text>
+                    </g>
+                    <ellipse cx="200" cy="113" rx="11" ry="4" fill="#1a1a1a" opacity="0.2"></ellipse>
+                    <g transform="translate(200 113)">
+                      <path d="M0 0 C -12 -15 -17 -23 -17 -31 a17 17 0 1 1 34 0 c0 8 -5 16 -17 31 z" fill="#d6443a"></path>
+                      <circle cx="0" cy="-31" r="6.5" fill="#fff"></circle>
+                    </g>
+                    <g transform="translate(200 40)">
+                      <rect x="-70" y="-14" width="140" height="28" rx="6" fill="#fff" stroke="#d8ccbd"></rect>
+                      <path d="M-6 14 L0 21 L6 14 Z" fill="#fff"></path>
+                      <text class="map-label" x="0" y="5" text-anchor="middle">16 Example Court</text>
+                    </g>
+                    <g aria-hidden="true">
+                      <rect x="354" y="10" width="34" height="62" rx="5" fill="#fff" stroke="#d8ccbd"></rect>
+                      <path d="M371 22 V36 M364 29 H378 M364 54 H378" stroke="#5e5854" stroke-width="2" stroke-linecap="round"></path>
+                      <path d="M354 41 H388" stroke="#d8ccbd"></path>
+                    </g>
+                    <text class="map-credit" x="10" y="232">Example map</text>
+                  </svg>
+                </figure>
+                <p class="map-actions"><button type="button" class="btn map-directions" aria-controls="directions-demo" aria-expanded="false">Get Directions</button></p>
+                <p class="directions-demo" id="directions-demo" role="status">Demo only. A live version would open directions to the studio. This address is fictional.</p>
+                <p class="map-note">Example location for this concept site.</p>
+              </div>
             </div>
           </section>
 
@@ -205,121 +258,42 @@
       <div class="schedule-intro">
         <p class="kicker">Appointments</p>
         <h2 class="display">Schedule an appointment</h2>
-        <p class="lede">Pick a service, a placeholder stylist, and an example time. Call or email if you would rather talk first.</p>
+        <p class="lede">Pick a service and book. Call or email if you would rather talk first.</p>
         <p class="contact">
           <a href="tel:+15550100136">(555) 010-0136</a>
           <span aria-hidden="true"> · </span>
           <a href="mailto:linen.chair@example.com">linen.chair@example.com</a>
         </p>
-        <p class="example-note">Example contact, times, and prices for this concept. Nothing is actually booked.</p>
       </div>
 
-      <form class="book-form" id="book-form" action="sent.html" method="get" novalidate>
-        <p class="book-live visually-hidden" id="book-live" aria-live="polite" aria-atomic="true"></p>
-
-        <div class="book-fallback">
-          <label>Service
-            <select name="fallback-service" required>
-              <option value="">Example services</option>
-              <option value="cut">Cut · 1 hour · $68 example</option>
-              <option value="color">Color · 2 hours · $110 example</option>
-              <option value="cut-color">Cut and color · 2 hours 30 minutes · $155 example</option>
-              <option value="shape">Shape Only · 30 minutes · $32 example</option>
-            </select>
-          </label>
-          <label>Stylist
-            <select name="fallback-stylist" required>
-              <option value="">Placeholder stylists</option>
-              <option value="a">Stylist A (placeholder)</option>
-              <option value="b">Stylist B (placeholder)</option>
-              <option value="any">No preference (placeholder)</option>
-            </select>
-          </label>
-          <label>Day <input name="fallback-day" type="date" required></label>
-          <label>Time
-            <select name="fallback-time" required>
-              <option value="">Example times</option>
-              <option value="10:00 a.m.">10:00 a.m.</option>
-              <option value="11:00 a.m.">11:00 a.m.</option>
-              <option value="1:00 p.m.">1:00 p.m.</option>
-              <option value="2:00 p.m.">2:00 p.m.</option>
-              <option value="3:00 p.m.">3:00 p.m.</option>
-            </select>
-          </label>
-          <label>Name <input name="fallback-name" type="text" required maxlength="80" autocomplete="name"></label>
-          <label>Email <input name="fallback-email" type="email" required maxlength="120" autocomplete="email"></label>
-          <label><span>Phone <span class="optional">(optional)</span></span> <input name="fallback-phone" type="tel" maxlength="40" autocomplete="tel"></label>
-          <label><span>Notes <span class="optional">(optional)</span></span> <textarea name="fallback-notes" maxlength="800" rows="3"></textarea></label>
-          <button type="submit">Schedule an appointment</button>
-        </div>
-
-        <div class="book-enhanced">
-          <p class="book-progress" id="book-step-status">Step 1 of 5</p>
-
-          <div class="book-panels">
-            <fieldset class="book-panel" data-step="1">
-              <legend>1. Choose a service</legend>
-              <p class="book-hint">Example menu for this concept, with example durations and prices. Not a real price list.</p>
-              <div class="choice-grid" role="group" aria-label="Example services" data-choice="service"></div>
-            </fieldset>
-
-            <fieldset class="book-panel" data-step="2" hidden>
-              <legend>2. Choose a stylist</legend>
-              <p class="book-hint">Placeholder stylists for this concept. These are not real people.</p>
-              <div class="choice-grid" role="group" aria-label="Placeholder stylists" data-choice="stylist"></div>
-            </fieldset>
-
-            <fieldset class="book-panel" data-step="3" hidden>
-              <legend>3. Choose a day</legend>
-              <p class="book-hint">Sundays and Mondays are closed, to match the example hours. Past days are closed. These are example openings, not a live calendar.</p>
-              <div class="cal">
-                <div class="cal-toolbar">
-                  <button type="button" class="cal-nav cal-prev" aria-label="Previous month"><span aria-hidden="true">‹</span></button>
-                  <h3 class="cal-month" id="cal-month">Month</h3>
-                  <button type="button" class="cal-nav cal-next" aria-label="Next month"><span aria-hidden="true">›</span></button>
-                </div>
-                <div class="cal-weekdays" aria-hidden="true">
-                  <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
-                </div>
-                <div class="cal-grid" role="grid" aria-labelledby="cal-month"></div>
-              </div>
-            </fieldset>
-
-            <fieldset class="book-panel" data-step="4" hidden>
-              <legend>4. Choose a time</legend>
-              <p class="book-hint" data-slot-intro>Example time slots for the day and service you picked. A live calendar would show real openings. Saturday appointments end by 3:00 p.m.</p>
-              <div class="slots" role="group" aria-label="Example time slots"></div>
-            </fieldset>
-
-            <fieldset class="book-panel" data-step="5" hidden>
-              <legend>5. Your Details</legend>
-              <p class="book-hint">Example intake only. A live version would send this to the studio.</p>
-              <label>Name <input name="name" type="text" maxlength="80" autocomplete="name"></label>
-              <label>Email <input name="email" type="email" maxlength="120" autocomplete="email"></label>
-              <label><span>Phone <span class="optional">(optional)</span></span> <input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
-              <label><span>Notes <span class="optional">(optional)</span></span> <textarea name="notes" maxlength="800" rows="3"></textarea></label>
-            </fieldset>
+      <figure class="square-embed">
+        <div class="sq-frame" role="group" aria-label="Example Square Appointments embed for this concept site">
+          <div class="sq-head">
+            <p class="sq-biz">Linen Chair</p>
+            <p class="sq-sub">Choose a service</p>
           </div>
-
-          <div class="book-actions">
-            <button type="button" class="book-back">Back</button>
-            <button type="button" class="book-next">Continue</button>
-            <button type="submit" class="book-submit">Confirm appointment</button>
-          </div>
+          <ul class="sq-services">
+            <li>
+              <p class="sq-info"><span class="sq-name">Cut</span><span class="sq-meta">1 hour · $68 example</span></p>
+              <a class="sq-book" href="sent.html" aria-label="Book Cut (example)">Book</a>
+            </li>
+            <li>
+              <p class="sq-info"><span class="sq-name">Color</span><span class="sq-meta">2 hours · $110 example</span></p>
+              <a class="sq-book" href="sent.html" aria-label="Book Color (example)">Book</a>
+            </li>
+            <li>
+              <p class="sq-info"><span class="sq-name">Cut and color</span><span class="sq-meta">2 hours 30 minutes · $155 example</span></p>
+              <a class="sq-book" href="sent.html" aria-label="Book Cut and color (example)">Book</a>
+            </li>
+            <li>
+              <p class="sq-info"><span class="sq-name">Shape Only</span><span class="sq-meta">30 minutes · $32 example</span></p>
+              <a class="sq-book" href="sent.html" aria-label="Book Shape Only (example)">Book</a>
+            </li>
+          </ul>
+          <p class="sq-foot">Placeholder booking widget. Nothing is booked.</p>
         </div>
-
-        <div class="book-confirm" hidden>
-          <p class="book-confirm-kicker">Appointment Requested</p>
-          <p class="book-summary" id="book-summary"></p>
-          <p class="book-demo-note">This is a demo. A live version would hold the time and send you a confirmation. Nothing was booked.</p>
-          <button type="button" class="book-reset">Schedule another appointment</button>
-        </div>
-
-        <input type="hidden" name="service" value="">
-        <input type="hidden" name="stylist" value="">
-        <input type="hidden" name="day" value="">
-        <input type="hidden" name="time" value="">
-      </form>
+        <figcaption class="embed-caption">Example Square Appointments embed for this concept site.</figcaption>
+      </figure>
     </section>
   </main>
 
@@ -327,6 +301,7 @@
     <p>Linen Chair · 16 Example Court</p>
     <p>Concept site by Michael Goss Imaging. Not a real business.</p>
   </footer>
-  <script type="module" src="app.js?v=3"></script>
+  <script src="nav.js?v=1" defer></script>
+  <script type="module" src="app.js?v=4"></script>
 </body>
 </html>
