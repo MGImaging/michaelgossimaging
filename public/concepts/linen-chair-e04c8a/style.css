@@ -817,3 +817,96 @@ html.is-film .schedule .contact a { color: var(--ink); }
 .book-confirm {
   scroll-margin-top: 20px;
 }
+
+/* ---------- Centered content (all scenes, stacked page, booking, sent) ----------
+   Text and blocks are centered horizontally. The header/nav and the letterbox
+   bars keep their own layout. Film timing, wipes and transitions are untouched. */
+.shot-copy,
+.schedule-intro,
+.book-form,
+footer,
+.sent {
+  text-align: center;
+}
+.shot-copy { margin-left: auto; margin-right: auto; }
+.shot-copy .lede,
+.shot-copy .title-tag,
+.shot-copy .hours,
+.schedule-intro .lede { margin-left: auto; margin-right: auto; }
+.title-card { display: grid; justify-items: center; }
+.chair-logo { margin-left: auto; margin-right: auto; }
+
+/* Service rows: name and price sit together in the middle, description below. */
+.service-head { justify-content: center; }
+
+/* Process steps, stylist cards, FAQ. */
+.process-copy ol,
+html.is-film .process-copy ol { text-align: center; }
+.stylist-grid,
+html.is-film .stylist-grid { text-align: center; }
+.faqs,
+html.is-film .faqs { text-align: center; }
+summary { justify-content: center; }
+
+/* Booking desk: one centered column on every size (was side by side on desktop). */
+.schedule,
+html.is-film .schedule {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.schedule-intro { width: 100%; max-width: 40rem; }
+.book-form { width: 100%; max-width: 40rem; margin-left: auto; margin-right: auto; }
+.contact { justify-content: center; }
+.book-form label { text-align: center; }
+.book-form input,
+.book-form select,
+.book-form textarea { text-align: center; }
+.book-form legend { text-align: center; }
+.book-hint, .book-progress { text-align: center; }
+.choice { text-align: center; }
+.cal { max-width: 26rem; margin-left: auto; margin-right: auto; }
+.slots { max-width: 26rem; margin-left: auto; margin-right: auto; }
+.book-actions,
+html.is-booking[data-book-step="1"] .book-actions { justify-content: center; }
+.book-form .book-next,
+.book-form .book-submit,
+.book-form .book-reset,
+.book-fallback button { justify-self: center; }
+.book-confirm { text-align: center; }
+
+footer { justify-items: center; }
+
+/* Sent page */
+.sent {
+  margin-left: auto;
+  margin-right: auto;
+  justify-items: center;
+}
+
+/* Stacked page (no-JS / reduced motion) on wide screens: the room, services and
+   studio used a text-beside-photo layout. Stack them in one centered column. */
+@media (min-width: 900px) {
+  html:not(.is-film) .shot-room,
+  html:not(.is-film) .shot-services,
+  html:not(.is-film) .shot-studio {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  html:not(.is-film) .shot-room .shot-copy,
+  html:not(.is-film) .shot-services .shot-copy,
+  html:not(.is-film) .shot-studio .shot-copy {
+    width: min(42rem, 100%);
+  }
+  html:not(.is-film) .shot-room .media,
+  html:not(.is-film) .shot-studio .media {
+    order: 1;
+    width: min(30rem, 100%);
+    margin-top: 8px;
+  }
+  html:not(.is-film) .shot-services .media {
+    order: 1;
+    width: min(30rem, 100%);
+    margin-top: 8px;
+  }
+}
