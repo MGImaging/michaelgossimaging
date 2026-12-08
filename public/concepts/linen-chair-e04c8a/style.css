@@ -8,6 +8,16 @@
   --font: "Jost", "Avenir Next", sans-serif;
   --lb-top: 52px;
   --lb-bot: 44px;
+  --hdr: 52px;
+  /* Type scale: eyebrow < body < card title < section title < hero title */
+  --fs-h2: clamp(2.9rem, 12vw, 4.8rem);
+  --fs-h3: 1.45rem;
+  /* Button colors (stacked page is light; the film stage swaps them below) */
+  --btn-bg: var(--ink);
+  --btn-fg: var(--paper);
+  --btn-hover-bg: var(--taupe);
+  --btn-hover-fg: var(--ink);
+  --btn-ring: var(--ink);
 }
 * { box-sizing: border-box; }
 html { background: var(--paper); }
@@ -29,8 +39,8 @@ main a[href^="tel:"], main a[href^="mailto:"] {
 }
 h1, h2, h3 { font-family: var(--display); font-weight: 500; margin: 0; line-height: 0.95; }
 h1, .film-title { font-size: clamp(3.2rem, 10vw, 6.4rem); }
-h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
-h3 { font-size: 1.7rem; line-height: 1.1; }
+h2 { font-size: var(--fs-h2); font-weight: 600; letter-spacing: -0.005em; }
+h3 { font-size: var(--fs-h3); line-height: 1.1; }
 p { margin: 0; }
 .skip {
   position: absolute;
@@ -51,33 +61,6 @@ p { margin: 0; }
   font-size: 0.78rem;
   letter-spacing: 0.04em;
   padding: 8px 14px;
-}
-.top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  padding: 18px 20px;
-  gap: 8px;
-}
-.brand {
-  font-family: var(--display);
-  font-size: 1.8rem;
-  text-decoration: none;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-}
-nav { display: flex; flex-wrap: wrap; }
-nav a {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  padding: 0 10px;
-  text-decoration: none;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 /* ---------- Stacked default (no-JS and reduced motion) ---------- */
@@ -159,39 +142,7 @@ details { border-top: 1px solid var(--rule); }
 summary { min-height: 52px; display: flex; align-items: center; cursor: pointer; }
 details p { color: var(--muted); padding-bottom: 14px; }
 
-.book-copy { display: grid; gap: 12px; }
 .contact { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-.book-form { display: grid; gap: 12px; max-width: 28rem; margin-top: 8px; }
-.book-form label { display: grid; gap: 6px; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
-.book-form input, .book-form textarea {
-  width: 100%;
-  min-height: 48px;
-  border: 0;
-  border-bottom: 1px solid var(--ink);
-  background: transparent;
-  font: inherit;
-  font-size: 1rem;
-  color: var(--ink);
-  padding: 10px 0;
-  letter-spacing: 0;
-  text-transform: none;
-}
-.book-form textarea { min-height: 110px; }
-.book-fallback button {
-  justify-self: start;
-  min-height: 48px;
-  padding: 0 8px;
-  border: 0;
-  background: transparent;
-  font: inherit;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
-}
-.form-note { display: none; }
-.form-note:target, .form-note.is-on { display: block; color: var(--muted); }
 
 footer { padding: 20px 20px 48px; color: var(--muted); display: grid; gap: 6px; }
 .sent { padding: 72px 20px; max-width: 36rem; display: grid; gap: 16px; }
@@ -199,7 +150,7 @@ footer { padding: 20px 20px 48px; color: var(--muted); display: grid; gap: 6px; 
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 @media (min-width: 900px) {
-  .top, .shot, footer { padding-left: 48px; padding-right: 48px; }
+  .shot, footer { padding-left: 48px; padding-right: 48px; }
   .process-copy ol { grid-template-columns: repeat(3, 1fr); gap: 28px; }
   .stylist-grid { grid-template-columns: 1fr 1fr; gap: 48px; }
   .shot-room, .shot-studio { grid-template-columns: 1.1fr 0.9fr; align-items: end; gap: 48px; }
@@ -221,27 +172,6 @@ html.is-film body {
 }
 html.is-film body::-webkit-scrollbar { display: none; }
 html.is-film .concept { display: none; }
-html.is-film .top {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 10;
-  height: auto;
-  min-height: 52px;
-  padding: 0 18px;
-  color: var(--paper);
-  background: var(--ink);
-  align-items: center;
-}
-html.is-film .top a { color: var(--paper); }
-html.is-film .brand { font-size: 1.15rem; min-height: 0; }
-html.is-film nav a {
-  min-height: 36px;
-  padding: 0 7px;
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-}
 html.is-film .film-track { height: var(--film-height, 1000vh); }
 html.is-film .film-stage {
   position: sticky;
@@ -332,14 +262,12 @@ html.is-film .shot {
 html.is-film .shot-title,
 html.is-film .shot-process,
 html.is-film .shot-stylists,
-html.is-film .shot-questions,
-html.is-film .shot-book {
+html.is-film .shot-questions {
   align-items: center;
   justify-content: center;
   background: var(--ink);
   color: var(--paper);
 }
-html.is-film .shot-book { background: var(--paper); color: var(--ink); }
 html.is-film .media {
   position: absolute;
   inset: 0;
@@ -387,12 +315,9 @@ html.is-film .film-title { font-size: clamp(3.4rem, 16vw, 7rem); letter-spacing:
 html.is-film .title-tag { color: var(--paper); font-family: var(--display); font-size: clamp(1.05rem, 3.2vw, 1.7rem); font-style: italic; max-width: 18em; }
 html.is-film .kicker { color: var(--taupe); }
 html.is-film .lede { color: var(--paper); max-width: 34rem; }
-html.is-film .shot-book .lede,
-html.is-film .shot-book .example-note,
-html.is-film .shot-book .contact { color: var(--muted); }
 html.is-film .room-copy { margin-bottom: 32px; }
-html.is-film .room-title { font-size: clamp(2.2rem, 8vw, 4.4rem); }
-html.is-film .room-title-b { margin-top: 0.12em; }
+html.is-film h2.room-title { font-size: var(--fs-h2); }
+html.is-film .room-title-b { margin-top: 0.3em; font-size: clamp(1.3rem, 5.2vw, 2.1rem); line-height: 1.15; }
 html.is-film .services-copy {
   width: min(38rem, calc(100% - 32px));
   margin: 0 auto 36px;
@@ -402,7 +327,7 @@ html.is-film .services-copy {
 html.is-film .service-list { margin-top: 14px; }
 html.is-film .service-list li { padding: 10px 0; gap: 4px; border-top-color: rgba(247, 239, 233, 0.22); }
 html.is-film .service-list p { color: rgba(244, 239, 233, 0.78); }
-html.is-film .service-list h3 { font-size: 1.4rem; }
+html.is-film .service-list h3 { font-size: 1.3rem; }
 @media (max-width: 899px) {
   html.is-film .service-list li p:not(.price) { display: none; }
   html.is-film .service-list li { padding: 8px 0; }
@@ -419,17 +344,6 @@ html.is-film .example-note { color: var(--taupe); }
 html.is-film .faqs { text-align: left; }
 html.is-film details { border-top-color: rgba(247, 239, 233, 0.22); }
 html.is-film details p { color: rgba(244, 239, 233, 0.78); }
-html.is-film .shot-book .shot-copy {
-  width: min(32rem, calc(100% - 40px));
-  margin: 12px auto 28px;
-  max-height: calc(100% - 16px);
-  overflow: auto;
-}
-html.is-film .book-form input,
-html.is-film .book-form textarea {
-  color: var(--ink);
-  border-bottom-color: var(--ink);
-}
 html.is-film footer {
   background: var(--ink);
   color: var(--taupe);
@@ -442,7 +356,6 @@ html.is-film footer {
 
 @media (min-width: 900px) {
   :root { --lb-top: 60px; --lb-bot: 48px; }
-  html.is-film .top { padding: 0 36px; }
   html.is-film .letterbox { padding: 0 36px; }
   html.is-film .shot { padding: 0; }
   html.is-film .shot-copy { margin-bottom: 40px; }
@@ -454,10 +367,8 @@ html.is-film footer {
 
 @media (max-height: 720px) {
   html.is-film .film-title { font-size: clamp(2.6rem, 12vw, 5rem); }
-  html.is-film .room-title { font-size: clamp(1.8rem, 6vw, 3.2rem); }
   html.is-film .service-list li { padding: 8px 0; }
-  html.is-film .shot-copy { margin-bottom: 16px; }
-  html.is-film h2 { font-size: clamp(1.8rem, 5vw, 2.8rem); }
+  html.is-film h2, html.is-film h2.room-title { font-size: clamp(2.2rem, 9vw, 3.3rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -468,16 +379,6 @@ html.is-film .film-svg.is-morph-off { opacity: 0; }
 
 html.is-film .shot-room .kicker,
 html.is-film .shot-studio .kicker { color: #d9c9ba; }
-
-@media (max-height: 740px) {
-  html.is-film .shot-book .shot-copy { margin: 8px auto 12px; }
-  html.is-film .book-copy { gap: 8px; }
-  html.is-film .book-form { gap: 8px; margin-top: 0; }
-  html.is-film .book-form input, html.is-film .book-form textarea { min-height: 40px; padding: 6px 0; }
-  html.is-film .book-form textarea { min-height: 64px; }
-  html.is-film .book-form button { min-height: 40px; }
-  html.is-film .shot-book .lede { font-size: 0.98rem; }
-}
 
 .visually-hidden {
   position: absolute;
@@ -491,339 +392,13 @@ html.is-film .shot-studio .kicker { color: #d9c9ba; }
   border: 0;
 }
 .title-actions { margin-top: 22px; }
-.schedule-cta {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-size: 0.78rem;
-  text-decoration: underline;
-  text-underline-offset: 0.35em;
-}
 html.is-film .title-actions { margin-top: 28px; }
-html.is-film .schedule-cta { color: var(--paper); }
-
-/* Unpinned booking desk after the film */
-.schedule {
-  padding: 48px 20px 64px;
-  background: var(--paper);
-  color: var(--ink);
-  scroll-margin-top: 16px;
-}
-.schedule-intro { display: grid; gap: 14px; max-width: 36rem; }
-.schedule .lede, .schedule .contact, .schedule .example-note { color: var(--muted); }
-.schedule .contact a { color: var(--ink); }
-.book-form { display: grid; gap: 16px; max-width: 32rem; margin-top: 28px; }
-.book-form label { display: grid; gap: 6px; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
-.book-form .optional { letter-spacing: 0.04em; text-transform: none; color: var(--muted); font-size: 0.8rem; }
-.book-form input, .book-form select, .book-form textarea {
-  width: 100%;
-  min-height: 48px;
-  border: 0;
-  border-bottom: 1px solid var(--ink);
-  background: transparent;
-  font: inherit;
-  font-size: 1rem;
-  color: var(--ink);
-  padding: 10px 0;
-  letter-spacing: 0;
-  text-transform: none;
-  border-radius: 0;
-}
-.book-form textarea { min-height: 96px; }
-.book-form button,
-.book-next, .book-submit, .book-reset, .book-back {
-  font: inherit;
-  cursor: pointer;
-}
-.book-form .book-next,
-.book-form .book-submit,
-.book-form .book-reset,
-.book-fallback button {
-  justify-self: start;
-  min-height: 48px;
-  padding: 0 4px;
-  border: 0;
-  background: transparent;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
-  color: var(--ink);
-}
-.book-back {
-  min-height: 48px;
-  padding: 0 4px;
-  border: 0;
-  background: transparent;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.book-back:hover, .book-back:focus-visible { color: var(--ink); }
-.book-hint, .book-progress, .book-demo-note {
-  margin: 0 0 14px;
-  color: var(--muted);
-  font-size: 0.9rem;
-  letter-spacing: 0;
-  text-transform: none;
-}
-.book-progress {
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-size: 0.72rem;
-  color: var(--taupe);
-  margin-bottom: 8px;
-}
-.book-form legend {
-  font-family: var(--display);
-  font-size: 1.7rem;
-  letter-spacing: 0;
-  text-transform: none;
-  padding: 0;
-  margin-bottom: 8px;
-}
-.book-form fieldset {
-  border: 0;
-  margin: 0;
-  padding: 0;
-  min-width: 0;
-}
-.book-enhanced, .book-confirm { display: none; }
-html.is-booking .book-fallback { display: none; }
-html.is-booking .book-enhanced { display: block; }
-html.is-booking.is-book-done .book-enhanced { display: none; }
-html.is-booking.is-book-done .book-confirm { display: block; }
-html.is-booking[data-book-step="1"] .book-back { display: none; }
-html.is-booking[data-book-step="5"] .book-next { display: none; }
-html.is-booking .book-submit { display: none; }
-html.is-booking[data-book-step="5"] .book-submit { display: inline-flex; }
-
-.book-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  align-items: center;
-  justify-content: flex-end;
-  margin-top: 20px;
-}
-html.is-booking[data-book-step="1"] .book-actions { justify-content: flex-end; }
-
-.choice-grid {
-  display: grid;
-  gap: 10px;
-}
-.choice {
-  display: grid;
-  gap: 4px;
-  width: 100%;
-  min-height: 64px;
-  text-align: left;
-  padding: 14px 16px;
-  border: 1px solid var(--rule);
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  cursor: pointer;
-}
-.choice:hover, .choice:focus-visible { border-color: var(--ink); }
-.choice[aria-pressed="true"],
-.choice[aria-pressed="true"]:hover,
-.choice[aria-pressed="true"]:focus-visible {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
-}
-.choice-name { font-family: var(--display); font-size: 1.55rem; line-height: 1.1; }
-.choice-meta { font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--taupe); }
-.choice[aria-pressed="true"] .choice-meta { color: var(--taupe); }
-.choice-note { font-size: 0.92rem; color: var(--muted); letter-spacing: 0; text-transform: none; }
-.choice[aria-pressed="true"] .choice-note { color: rgba(244, 239, 233, 0.78); }
-
-.cal { margin-top: 8px; }
-.cal-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-.cal-month {
-  margin: 0;
-  font-family: var(--display);
-  font-size: 1.4rem;
-  font-weight: 500;
-  text-align: center;
-  flex: 1;
-}
-.cal-nav {
-  width: 44px;
-  height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--rule);
-  background: transparent;
-  color: var(--ink);
-  font-size: 1.35rem;
-  line-height: 1;
-  cursor: pointer;
-  padding: 0;
-}
-.cal-nav:hover, .cal-nav:focus-visible { border-color: var(--ink); }
-.cal-nav:disabled { opacity: 0.35; cursor: not-allowed; }
-.cal-weekdays, .cal-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  text-align: center;
-}
-.cal-weekdays {
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--taupe);
-  margin-bottom: 4px;
-}
-.cal-weekdays span { padding: 4px 0; }
-.cal-pad { display: block; }
-.cal-day {
-  min-height: 44px;
-  min-width: 0;
-  width: 100%;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  cursor: pointer;
-  padding: 0;
-}
-.cal-day:hover:not(:disabled),
-.cal-day:focus-visible { background: color-mix(in srgb, var(--taupe) 28%, var(--paper)); }
-.cal-day[aria-pressed="true"],
-.cal-day[aria-pressed="true"]:hover,
-.cal-day[aria-pressed="true"]:focus-visible {
-  background: var(--ink);
-  color: var(--paper);
-}
-.cal-day.is-today:not([aria-pressed="true"]) {
-  box-shadow: inset 0 0 0 1px var(--taupe);
-}
-.cal-day:disabled {
-  color: color-mix(in srgb, var(--ink) 28%, var(--paper));
-  cursor: not-allowed;
-}
-
-.slots {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.slot {
-  min-height: 48px;
-  border: 1px solid var(--rule);
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  cursor: pointer;
-  padding: 8px 10px;
-}
-.slot:hover, .slot:focus-visible { border-color: var(--ink); }
-.slot[aria-pressed="true"],
-.slot[aria-pressed="true"]:hover,
-.slot[aria-pressed="true"]:focus-visible {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
-}
-
-.book-confirm-kicker {
-  margin: 0 0 8px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-size: 0.72rem;
-  color: var(--taupe);
-}
-.book-summary {
-  font-family: var(--display);
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  line-height: 1.15;
-  margin: 0 0 16px;
-}
-.book-demo-note { margin-bottom: 20px; }
-
-.book-form input:focus-visible,
-.book-form select:focus-visible,
-.book-form textarea:focus-visible,
-.choice:focus-visible,
-.cal-day:focus-visible,
-.cal-nav:focus-visible,
-.slot:focus-visible,
-.book-back:focus-visible,
-.book-next:focus-visible,
-.book-submit:focus-visible,
-.book-reset:focus-visible,
-.schedule-cta:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-}
-
-html.is-film .schedule {
-  background: var(--paper);
-  color: var(--ink);
-  padding: 64px 20px 80px;
-}
-html.is-film .schedule .kicker { color: var(--taupe); }
-html.is-film .schedule h2 { color: var(--ink); }
-
-@media (min-width: 900px) {
-  .schedule { padding-left: 48px; padding-right: 48px; }
-  html.is-film .schedule { padding-left: 48px; padding-right: 48px; }
-  .schedule {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 48px;
-    align-items: start;
-  }
-  .book-form { margin-top: 0; max-width: none; }
-  .choice-grid { grid-template-columns: 1fr 1fr; }
-}
-
-html.is-film .schedule .lede,
-html.is-film .schedule .contact,
-html.is-film .schedule .example-note { color: var(--muted); }
-html.is-film .schedule .contact a { color: var(--ink); }
-
-.choice-name, .choice-meta, .choice-note, .cal-day, .slot { text-decoration: none; letter-spacing: 0; text-transform: none; }
-.choice { letter-spacing: 0; text-transform: none; text-decoration: none; }
-.book-summary { font-variant-numeric: lining-nums; }
-.book-form input, .book-form select, .book-form textarea { appearance: none; -webkit-appearance: none; border-radius: 0; }
-@media (max-width: 899px) {
-  .choice { padding: 10px 12px; min-height: 52px; }
-  .choice-name { font-size: 1.35rem; }
-  html.is-booking:not([data-book-step="5"]):not(.is-book-done) .book-panels {
-    padding-bottom: 72px;
-  }
-  html.is-booking:not([data-book-step="5"]):not(.is-book-done) .book-actions {
-    position: sticky;
-    bottom: 0;
-    background: var(--paper);
-    padding: 10px 0 16px;
-    z-index: 3;
-  }
-}
-
-.book-panel legend,
-.book-confirm {
-  scroll-margin-top: 20px;
-}
 
 /* ---------- Centered content (all scenes, stacked page, booking, sent) ----------
    Text and blocks are centered horizontally. The header/nav and the letterbox
    bars keep their own layout. Film timing, wipes and transitions are untouched. */
 .shot-copy,
 .schedule-intro,
-.book-form,
 footer,
 .sent {
   text-align: center;
@@ -847,33 +422,6 @@ html.is-film .stylist-grid { text-align: center; }
 .faqs,
 html.is-film .faqs { text-align: center; }
 summary { justify-content: center; }
-
-/* Booking desk: one centered column on every size (was side by side on desktop). */
-.schedule,
-html.is-film .schedule {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.schedule-intro { width: 100%; max-width: 40rem; }
-.book-form { width: 100%; max-width: 40rem; margin-left: auto; margin-right: auto; }
-.contact { justify-content: center; }
-.book-form label { text-align: center; }
-.book-form input,
-.book-form select,
-.book-form textarea { text-align: center; }
-.book-form legend { text-align: center; }
-.book-hint, .book-progress { text-align: center; }
-.choice { text-align: center; }
-.cal { max-width: 26rem; margin-left: auto; margin-right: auto; }
-.slots { max-width: 26rem; margin-left: auto; margin-right: auto; }
-.book-actions,
-html.is-booking[data-book-step="1"] .book-actions { justify-content: center; }
-.book-form .book-next,
-.book-form .book-submit,
-.book-form .book-reset,
-.book-fallback button { justify-self: center; }
-.book-confirm { text-align: center; }
 
 footer { justify-items: center; }
 
@@ -910,3 +458,333 @@ footer { justify-items: center; }
     margin-top: 8px;
   }
 }
+
+/* =====================================================================
+   v2: compact header, buttons, vertical centering, map pin, embed
+   Film timing, cream wipes and transitions are untouched (see app.js).
+   ===================================================================== */
+
+/* ---------- Header: one compact row ---------- */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--hdr);
+  padding: 7px 14px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.brand {
+  font-family: var(--display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+}
+.top nav { display: flex; align-items: center; gap: 8px; }
+.nav-menu { border-top: 0; }
+.nav-menu summary {
+  list-style: none;
+  min-height: 38px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid currentColor;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.nav-menu summary::-webkit-details-marker { display: none; }
+.nav-menu summary:hover,
+.nav-menu[open] summary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.menu-icon {
+  display: block;
+  width: 14px;
+  height: 10px;
+  border-top: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat;
+}
+.nav-links {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: grid;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  box-shadow: 0 14px 24px rgba(26, 26, 26, 0.18);
+}
+.nav-links a {
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-top: 1px solid var(--rule);
+}
+.nav-links a:hover { background: var(--ink); color: var(--paper); }
+/* "Schedule an appointment" shortens to "Schedule" on phones; the full name stays for screen readers. */
+@media (max-width: 559px) {
+  .cta-extra {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: pre;
+  }
+}
+html.is-film .top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  color: var(--paper);
+  background: var(--ink);
+  border-bottom: 0;
+}
+html.is-film .nav-menu summary:hover,
+html.is-film .nav-menu[open] summary { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+html.is-film .nav-links { background: var(--ink); border-bottom-color: rgba(247, 239, 233, 0.22); }
+html.is-film .nav-links a { border-top-color: rgba(247, 239, 233, 0.22); }
+html.is-film .nav-links a:hover { background: var(--paper); color: var(--ink); }
+
+@media (min-width: 900px) {
+  :root { --hdr: 46px; }
+  .top { padding: 7px 36px; gap: 24px; }
+  .brand { font-size: 1.55rem; min-height: 32px; }
+  .top nav { gap: 6px; }
+  .nav-menu summary { display: none; }
+  /* Desktop: the links sit inline, always visible (nav.js also keeps it open). */
+  .nav-menu::details-content { content-visibility: visible; }
+  .nav-links {
+    position: static;
+    display: flex;
+    align-items: center;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  .nav-links a {
+    min-height: 32px;
+    padding: 0 12px;
+    font-size: 0.72rem;
+    border-top: 0;
+  }
+  .nav-links a:hover { background: none; color: inherit; text-decoration: underline; text-underline-offset: 0.4em; }
+  html.is-film .nav-links a:hover { background: none; color: var(--paper); }
+}
+
+/* ---------- Schedule buttons (header, hero, map, embed) ---------- */
+.nav-cta,
+.schedule-cta,
+.btn,
+.sq-book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 24px;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-bg);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.nav-cta { min-height: 38px; padding: 0 16px; font-size: 0.72rem; }
+.cta-extra { white-space: pre; }
+@media (min-width: 900px) {
+  .nav-cta { min-height: 32px; padding: 0 16px; font-size: 0.7rem; }
+}
+.nav-cta:hover,
+.schedule-cta:hover,
+.btn:hover,
+.sq-book:hover {
+  color: var(--btn-hover-fg);
+  background: var(--btn-hover-bg);
+  border-color: var(--btn-hover-bg);
+  box-shadow: 0 8px 18px rgba(26, 26, 26, 0.28);
+}
+.nav-cta:focus-visible,
+.schedule-cta:focus-visible,
+.btn:focus-visible,
+.sq-book:focus-visible,
+.nav-menu summary:focus-visible,
+.nav-links a:focus-visible {
+  outline: 2px solid var(--btn-ring);
+  outline-offset: 3px;
+}
+.nav-cta:active, .schedule-cta:active, .btn:active, .sq-book:active { box-shadow: none; }
+/* In the dark film stage the buttons are taupe, hovering to cream. */
+html.is-film .film-stage {
+  --btn-bg: var(--taupe);
+  --btn-fg: var(--ink);
+  --btn-hover-bg: var(--paper);
+  --btn-hover-fg: var(--ink);
+  --btn-ring: var(--paper);
+}
+html.is-film .top a:focus-visible,
+html.is-film .top summary:focus-visible { outline-color: var(--paper); }
+.title-actions { margin-top: 26px; }
+
+/* ---------- Section titles: clearly larger than the body copy ---------- */
+.kicker { font-size: 0.78rem; margin-bottom: 14px; }
+.shot-copy h2.display, .schedule-intro h2.display { line-height: 0.98; }
+.process-copy h3, .stylist-card h3 { font-size: var(--fs-h3); }
+.service-list h3 { font-size: 1.35rem; }
+.lede:not(.example-note), .title-tag { font-size: 1.08rem; }
+.lede.example-note { font-size: 0.86rem; }
+
+/* ---------- Vertical centering ---------- */
+/* Film: every scene is centered in the frame between the header and the bottom bar.
+   `safe` keeps a tall scene top-aligned instead of clipping its first lines. */
+html.is-film .shot {
+  align-items: center;
+  align-items: safe center;
+  justify-content: center;
+}
+html.is-film .shot .shot-copy {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+html.is-film .veil,
+html.is-film .veil-strong {
+  background: linear-gradient(to bottom, rgba(26, 26, 26, 0.55) 0%, rgba(26, 26, 26, 0.62) 50%, rgba(26, 26, 26, 0.72) 100%);
+}
+html.is-film .shot-room .shot-copy,
+html.is-film .shot-studio .shot-copy { text-shadow: 0 1px 16px rgba(0, 0, 0, 0.5); }
+
+/* Stacked page (no-JS and reduced motion): each section is a screen tall under the
+   sticky header, with its content centered; taller content just scrolls on. */
+html:not(.is-film) .shot {
+  min-height: calc(100svh - var(--hdr));
+  display: grid;
+  align-content: center;
+  scroll-margin-top: var(--hdr);
+}
+html:not(.is-film) .shot-title { min-height: calc(100svh - var(--hdr) - 34px); }
+html:not(.is-film) .schedule { scroll-margin-top: var(--hdr); }
+
+/* ---------- The Studio: example map pin ---------- */
+.studio-map {
+  width: min(30rem, 100%);
+  margin: 22px auto 0;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.map-tile {
+  margin: 0;
+  width: 100%;
+  border: 1px solid rgba(26, 26, 26, 0.18);
+  box-shadow: 0 12px 28px rgba(26, 26, 26, 0.28);
+  background: #ece4d9;
+}
+.map-art { display: block; width: 100%; height: auto; }
+.map-label { font: 500 14px var(--font); fill: var(--ink); }
+.map-street { font: 500 8.5px var(--font); letter-spacing: 0.06em; text-transform: uppercase; }
+.map-credit { font: 500 8px var(--font); fill: #5e5854; letter-spacing: 0.06em; text-transform: uppercase; }
+.map-actions { margin: 0; }
+.directions-demo,
+.map-note { font-size: 0.84rem; color: var(--muted); max-width: 26rem; margin: 0; }
+html.has-js .directions-demo:not(.is-on) { display: none; }
+html.is-film .directions-demo,
+html.is-film .map-note { color: rgba(244, 239, 233, 0.88); }
+html.is-film .directions-demo { color: var(--taupe); }
+
+/* ---------- Schedule: square Square Appointments placeholder ---------- */
+.schedule {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  min-height: calc(100svh - var(--hdr));
+  padding: 48px 20px 56px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+}
+html.is-film .schedule { min-height: 100svh; }
+html.is-film .schedule .kicker { color: var(--taupe); }
+html.is-film .schedule h2 { color: var(--ink); }
+html.is-film .schedule .lede,
+html.is-film .schedule .contact { color: var(--muted); }
+html.is-film .schedule .contact a { color: var(--ink); }
+.schedule-intro { display: grid; justify-items: center; gap: 16px; width: 100%; max-width: 56rem; }
+.schedule .lede { margin-top: 0; color: var(--muted); }
+.schedule .contact { justify-content: center; color: var(--muted); }
+.schedule .contact a { color: var(--ink); }
+.square-embed { margin: 0; width: 100%; display: grid; justify-items: center; gap: 12px; }
+.sq-frame {
+  width: min(32rem, 100%, max(19rem, calc(100svh - 25rem)));
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  box-shadow: 0 14px 34px rgba(26, 26, 26, 0.14);
+}
+.sq-head { padding: 14px 16px 10px; text-align: center; border-bottom: 1px solid var(--rule); }
+.sq-biz { font-family: var(--display); font-size: 1.5rem; font-weight: 600; line-height: 1.05; }
+.sq-sub { margin-top: 4px; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--taupe); }
+.sq-services { list-style: none; margin: 0; padding: 0; flex: 1 1 auto; overflow-y: auto; display: flex; flex-direction: column; }
+.sq-services li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 0;
+  min-height: 52px;
+  padding: 8px 14px 8px 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.sq-services li:last-child { border-bottom: 0; }
+.sq-info { display: grid; gap: 1px; text-align: center; }
+.sq-name { font-family: var(--display); font-size: 1.25rem; font-weight: 600; line-height: 1.1; }
+.sq-meta { font-size: 0.74rem; letter-spacing: 0.04em; color: var(--muted); }
+.sq-book { min-height: 36px; padding: 0 18px; font-size: 0.72rem; }
+.sq-foot { padding: 8px 14px; text-align: center; font-size: 0.72rem; color: var(--muted); border-top: 1px solid var(--rule); background: #faf7f3; }
+.embed-caption { max-width: 28rem; font-size: 0.84rem; color: var(--muted); text-align: center; }
+
+/* ---------- Sent page: centered on the screen ---------- */
+.sent {
+  min-height: calc(100svh - 34px);
+  align-content: center;
+}
+
+/* Footer and anything left over sit centered under the film. */
+@media (max-height: 760px) {
+  html.is-film .studio-map { width: min(20rem, 100%); margin-top: 12px; gap: 8px; }
+  html.is-film .shot-studio .lede { font-size: 1rem; margin-top: 10px; }
+  html.is-film .shot-studio .hours { margin-top: 8px; font-size: 0.95rem; }
+}
+
+/* The film script leaves the hero scene non-interactive until the first scroll,
+   which made the hero button impossible to hover or click on load. */
+html.is-film .shot-title .schedule-cta { pointer-events: auto; }
