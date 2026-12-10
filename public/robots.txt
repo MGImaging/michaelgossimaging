@@ -2,6 +2,5 @@ User-agent: *
 Allow: /
 Allow: /concepts/
 Allow: /portfolio/
-Disallow: /samples/
 
 Sitemap: https://michaelgossimaging.com/sitemap.xml

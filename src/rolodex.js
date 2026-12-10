@@ -54,6 +54,8 @@ export function initRolodex({ reduce = false, scrollToSection } = {}) {
 
   const items = [...root.querySelectorAll('[data-dex]')]
   const live = root.querySelector('.dex-live')
+  // The listbox that owns the options; aria-activedescendant is only valid there, not on <nav>.
+  const wheel = root.querySelector('.dex-wheel')
   let index = 0
   let expanded = false
   let holding = false
@@ -139,7 +141,7 @@ export function initRolodex({ reduce = false, scrollToSection } = {}) {
     const currentSection = sectionOf(index)
     const now = root.querySelector('.dex-now')
     if (now) now.textContent = currentSection.label
-    root.setAttribute('aria-activedescendant', 'dex-item-' + currentSection.id)
+    wheel.setAttribute('aria-activedescendant', 'dex-item-' + currentSection.id)
   }
 
   function announce() {
@@ -316,7 +318,7 @@ export function initRolodex({ reduce = false, scrollToSection } = {}) {
     if (root.querySelector('.dex-now')) {
       root.querySelector('.dex-now').textContent = current.label
     }
-    root.setAttribute('aria-activedescendant', 'dex-item-' + current.id)
+    wheel.setAttribute('aria-activedescendant', 'dex-item-' + current.id)
     if (shouldAnnounce && live) live.textContent = current.label
     return changed
   }
