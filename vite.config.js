@@ -115,6 +115,8 @@ export default defineConfig({
         portfolio: resolve(root, 'portfolio/index.html'),
         ig: resolve(root, 'ig/index.html'),
         thanks: resolve(root, 'thanks/index.html'),
+        inquiry: resolve(root, 'inquiry/index.html'),
+        inquiryThanks: resolve(root, 'inquiry/thanks/index.html'),
       },
     },
   },
