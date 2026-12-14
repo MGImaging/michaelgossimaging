@@ -2594,3 +2594,8 @@ body.inquiry-page .foot-row a { color: #f4f7f4; }
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* /inquiry/ pop-up: center all of its content */
+.inquiry-dialog-card { text-align: center; }
+.inquiry-dialog .lede { margin-inline: auto; }
+.inquiry-dialog-actions { justify-content: center; }
