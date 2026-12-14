@@ -2329,3 +2329,204 @@ html:not(.has-scenes) body[data-ig] #contact {
   body.thanks-page .top nav a { min-height: 36px; padding: 0.25rem 0.45rem; font-size: 0.88rem; }
 }
 
+
+/* ==========================================================================
+   /inquiry/ and /inquiry/thanks/: ad landing page and its thank-you page
+   ========================================================================== */
+body.inquiry-page .pixel-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #101614;
+  background-image: url("/images/pixel-field-2400.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  contain: strict;
+}
+@media (max-aspect-ratio: 3/5) {
+  body.inquiry-page .pixel-field {
+    background-image: url("/images/pixel-field-portrait.webp");
+  }
+}
+body.inquiry-page .top,
+body.inquiry-page main,
+body.inquiry-page .foot {
+  position: relative;
+  z-index: 1;
+}
+body.inquiry-page .top,
+body.inquiry-thanks-page .top {
+  background: color-mix(in srgb, #101614 78%, transparent);
+  border-bottom-color: rgb(157 255 194 / 16%);
+}
+body.inquiry-page :focus-visible,
+body.inquiry-thanks-page :focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+body.inquiry-page .nowrap { white-space: nowrap; }
+
+.inquiry-grid {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.1rem, 4vw, 2.75rem) 0 clamp(2rem, 5vw, 3.5rem);
+}
+@media (min-width: 960px) {
+  .inquiry-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .inquiry-intro { position: sticky; top: 5.5rem; }
+}
+
+.inquiry-intro {
+  padding: clamp(1.1rem, 3vw, 1.9rem) clamp(1.1rem, 3vw, 1.9rem);
+  background: rgb(16 22 20 / 92%);
+  border: 1px solid rgb(157 255 194 / 22%);
+  border-radius: 1.1rem;
+  color: #f4f7f4;
+}
+.inquiry-intro .kicker { color: var(--mint); }
+.inquiry-intro h1 {
+  margin: 0.45rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5.4vw, 3.1rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  color: #f4f7f4;
+}
+.inquiry-intro .lede {
+  margin: 0.8rem 0 0;
+  max-width: 30rem;
+  font-size: 1.08rem;
+  line-height: 1.45;
+  color: #e6f3eb;
+}
+.inquiry-offer {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: #e6f3eb;
+}
+.inquiry-offer li {
+  position: relative;
+  padding: 0.5rem 0 0.5rem 1.35rem;
+  border-top: 1px solid rgb(157 255 194 / 14%);
+}
+.inquiry-offer li::before {
+  content: "";
+  position: absolute;
+  left: 0.1rem;
+  top: 1.05rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--mint);
+}
+.inquiry-offer strong { color: var(--mint); font-weight: 500; }
+
+.inquiry-form {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.1rem, 3vw, 1.9rem);
+  background: #f4f7f4;
+  border-color: rgb(157 255 194 / 22%);
+  color: #101614;
+}
+.inquiry-form h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.4vw, 1.9rem);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.inquiry-form .form-hint { margin-top: -0.5rem; font-size: 0.9rem; }
+.inquiry-form .req { color: #1f6b43; }
+.inquiry-form .opt { color: #3c5248; font-weight: 400; }
+.inquiry-form .form-hint { color: #3c5248; }
+.inq-row { display: grid; gap: 1rem; }
+@media (min-width: 600px) {
+  .inq-row { grid-template-columns: 1fr 1fr; }
+}
+.inq-field { display: grid; gap: 0.35rem; min-width: 0; }
+.inquiry-form .inq-field > label { display: block; font-weight: 500; }
+.inquiry-form .req,
+.inquiry-form .opt { display: inline; }
+.inquiry-form input,
+.inquiry-form textarea {
+  background: #ffffff;
+  border-color: #8ea397;
+  color: #101614;
+}
+.inquiry-form input::placeholder { color: #5b6f64; }
+.inquiry-form input:focus-visible,
+.inquiry-form textarea:focus-visible {
+  outline: 3px solid #1f6b43;
+  outline-offset: 2px;
+}
+.inquiry-form [aria-invalid="true"] { border-color: #a3271b; border-width: 2px; }
+.inquiry-form .segments span {
+  background: #ffffff;
+  border-color: #8ea397;
+}
+.inquiry-form .segments input:checked + span {
+  background: #101614;
+  color: #f4f7f4;
+  border-color: #101614;
+}
+.inquiry-form .segments input:focus-visible + span {
+  outline: 3px solid #1f6b43;
+  outline-offset: 2px;
+}
+.inquiry-form .inq-checks input[type="checkbox"]:checked + span::before {
+  content: "✓ ";
+  color: var(--mint);
+}
+.field-error {
+  margin: 0;
+  color: #a3271b;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.field-error:empty { display: none; }
+
+/* URL field only when "Yes" is picked. Works without JS through :has(). */
+.inq-url { display: none; margin-top: 0.75rem; }
+.inquiry-form:has(input[name="has_website"][value="Yes"]:checked) .inq-url { display: grid; }
+
+.inquiry-form .button { justify-self: start; min-width: 12rem; }
+.inquiry-form .form-mail { color: #3c5248; font-size: 0.95rem; }
+.inquiry-form .form-mail a { text-underline-offset: 0.18em; }
+.inquiry-form #form-status { color: #3c5248; }
+.inquiry-form #form-status.form-error { color: #a3271b; font-weight: 500; }
+.inquiry-form #form-status a { color: inherit; }
+
+body.inquiry-page .foot {
+  background: transparent;
+  border: 0;
+}
+body.inquiry-page .foot-row,
+body.inquiry-page .foot-row a { color: #f4f7f4; }
+
+@media (max-width: 599px) {
+  .inquiry-intro { padding: 1rem 1.05rem; }
+  .inquiry-intro h1 { font-size: clamp(1.8rem, 8.4vw, 2.2rem); }
+  .inquiry-intro .lede { font-size: 1rem; }
+  .inquiry-offer li { padding-block: 0.4rem; }
+  .inquiry-offer li::before { top: 0.95rem; }
+  .inquiry-grid { gap: 0.9rem; padding-top: 0.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.inquiry-page *,
+  body.inquiry-thanks-page * {
+    animation: none !important;
+    transition: none !important;
+  }
+  html { scroll-behavior: auto; }
+}
