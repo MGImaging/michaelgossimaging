@@ -85,8 +85,46 @@ if (form) {
     })
   })
 
-  const goToThanks = () => {
-    window.location.assign(new URL(`${import.meta.env.BASE_URL}${THANKS_PATH}`, window.location.origin).href)
+  // No-JS posts land on /inquiry/thanks/ through the form's _next. With JS, the
+  // thank-you is an in-page dialog instead.
+  const dialog = document.getElementById('inquiry-thanks')
+  const submitButton = form.querySelector('button[type="submit"]')
+
+  const showThanks = () => {
+    form.reset()
+    syncUrl()
+    setSubject()
+    status.className = ''
+    status.textContent = ''
+    if (submitButton) {
+      submitButton.disabled = false
+      submitButton.textContent = 'Send my inquiry'
+    }
+    if (dialog && typeof dialog.showModal === 'function') {
+      dialog.showModal()
+      const heading = document.getElementById('inquiry-thanks-title')
+      if (heading) heading.focus()
+    } else {
+      // Very old browsers without <dialog>: fall back to the thanks page.
+      window.location.assign(new URL(`${import.meta.env.BASE_URL}${THANKS_PATH}`, window.location.origin).href)
+      return
+    }
+    // Google Ads: the conversion event call goes here, when the thank-you pop-up opens:
+    // gtag('event', 'conversion', { send_to: 'AW-XXXXXXXXX/YYYYYYYYYYYY' });
+  }
+
+  if (dialog) {
+    dialog.querySelectorAll('[data-close-dialog]').forEach((btn) => {
+      btn.addEventListener('click', () => dialog.close())
+    })
+    // Esc closes a modal dialog natively. Clicking the backdrop also closes it.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close()
+    })
+    dialog.addEventListener('close', () => {
+      // Return focus to the submit button so keyboard users stay where they were.
+      if (submitButton) submitButton.focus()
+    })
   }
 
   const showSendError = () => {
@@ -115,7 +153,7 @@ if (form) {
 
     const data = new FormData(form)
     if (String(data.get('_honey') || '').trim()) {
-      goToThanks()
+      showThanks()
       return
     }
 
@@ -154,7 +192,7 @@ if (form) {
       })
       const result = await response.json().catch(() => null)
       if (!response.ok || !result || String(result.success) !== 'true') throw new Error('send failed')
-      goToThanks()
+      showThanks()
     } catch {
       showSendError()
       if (button) {
