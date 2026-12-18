@@ -334,8 +334,6 @@ details p { color: var(--muted); padding: 0 0 16px; }
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-.cards.is-heat .svc[data-season="cool"],
-.cards.is-cool .svc[data-season="heat"] { opacity: 0.38; }
 .cards.is-heat .svc[data-season="heat"],
 .cards.is-heat .svc[data-season="both"] {
   border-color: #d9b9a4;
@@ -569,4 +567,153 @@ details[open] { border-color: #d9b9a4; }
   .area-grid { gap: 16px; }
   .visit-form textarea { min-height: 112px; }
   .contact { gap: 22px; }
+}
+
+/* v2: seasonal panels that swap the visible services */
+.season { margin-bottom: 14px; }
+.season-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0 0 18px;
+  color: var(--ink);
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+.season-status[hidden] { display: none; }
+.status-dot {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  margin-top: 0.42em;
+  border-radius: 50%;
+  background: var(--ember);
+  transition: background-color 240ms ease;
+}
+.season-status[data-active="cool"] .status-dot { background: #3f6d80; }
+.season-status[data-active="all"] .status-dot { background: var(--ink); }
+.svc-panels { min-width: 0; }
+.cards[hidden] { display: none; }
+.cards.is-heat .svc { border-color: #d9b9a4; background: #fdf8f3; }
+.cards.is-cool .svc { border-color: #a9c3cd; background: #f8fbfb; }
+.cards.is-heat .svc .svc-tag { color: var(--ember-deep); }
+.cards.is-cool .svc .svc-tag { color: #335c6d; }
+.cards.is-heat .svc .svc-icon { background: #f6e3d6; }
+.cards.is-heat .svc .svc-icon svg { stroke: var(--ember); }
+.cards.is-heat .svc .svc-icon svg .inner { fill: #f6e3d6; }
+.cards.is-cool .svc .svc-icon { background: #e3edf0; }
+.cards.is-cool .svc .svc-icon svg { stroke: #3f6d80; }
+.svc-icon svg rect, .svc-icon svg circle { fill: none; }
+
+/* v2: Google Maps-style example map */
+.gmap-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #dadce0;
+  box-shadow: 0 1px 3px rgb(60 64 67 / 18%), 0 6px 18px rgb(60 64 67 / 8%);
+  background: #f1f3f4;
+}
+.gmap .area-map svg, .gmap-frame svg { display: block; width: 100%; height: auto; border-radius: 0; }
+.gmap .map-bg { fill: #f1f3f4; stroke: none; }
+.map-parks path, .map-parks ellipse { fill: #ceead6; }
+.map-water { fill: #aadaff; }
+.map-water-edge { fill: none; stroke: #9bc9ee; stroke-width: 2; }
+.street-case path, .streets path { fill: none; stroke-linecap: round; }
+.street-case path { stroke: #dadce0; stroke-width: 11; }
+.streets path { stroke: #ffffff; stroke-width: 8; }
+.hwy-case path, .hwy path { fill: none; stroke-linecap: round; }
+.hwy-case path { stroke: #fbbc04; stroke-width: 20; }
+.hwy path { stroke: #fde293; stroke-width: 15; }
+.shield path { fill: #ffffff; stroke: #5f6368; stroke-width: 1.6; }
+.shield text { font-family: var(--font); font-size: 14px; font-weight: 500; fill: #202124; text-anchor: middle; }
+.map-labels text, .pin-label, .shop-label {
+  font-family: var(--font);
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.street-label { font-size: 15px; fill: #5f6368; letter-spacing: 0.02em; }
+.water-label { font-size: 15px; fill: #3d7ea6; font-style: italic; }
+.gmap .zone { stroke-dasharray: none; stroke-linejoin: round; }
+.gmap .zone-edge { fill: rgb(196 92 45 / 7%); stroke: rgb(196 92 45 / 55%); stroke-width: 2.5; stroke-dasharray: 9 7; }
+.gmap .zone-core { fill: rgb(196 92 45 / 16%); stroke: rgb(196 92 45 / 75%); stroke-width: 2.5; }
+.pin-shadow { fill: rgb(60 64 67 / 28%); }
+.pin-body { fill: #c45c2d; stroke: #ffffff; stroke-width: 1.5; }
+.pin-dot { fill: #ffffff; }
+.pin-edge .pin-body { fill: #e07a45; }
+.pin-out .pin-body { fill: #80868b; }
+.shop-body { fill: #241a15; }
+.shop-dot { fill: #fbe3d3; }
+.shop-flame { fill: #c45c2d; }
+.pin-label { font-size: 19px; font-weight: 500; fill: #202124; }
+.shop-label { font-size: 19px; font-weight: 500; fill: #202124; }
+.pin-drop { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 260ms cubic-bezier(.2,.8,.2,1); }
+.pin, .shop { transition: opacity 240ms ease; }
+.pin.is-dim { opacity: 0.5; }
+.pin.is-active .pin-drop { transform: scale(1.32); }
+.pin.is-active .pin-body { fill: #a3471f; }
+.pin-out.is-active .pin-body { fill: #3c4043; }
+.pin.is-active .pin-label { fill: #a3471f; font-weight: 500; }
+.pin-drop { filter: url(#gmap-shadow); }
+
+.map-controls {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  width: 40px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 30%);
+}
+.map-controls[hidden] { display: none; }
+.map-controls button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-bottom: 1px solid #e8eaed;
+  background: #ffffff;
+  color: #5f6368;
+  font: inherit;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.map-controls button:last-child { border-bottom: 0; }
+.map-controls button:hover:not(:disabled) { color: #202124; background: #f8f9fa; }
+.map-controls button:disabled { color: #c0c3c7; cursor: default; }
+.map-controls svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.map-pill {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 22%);
+  color: #3c4043;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.pill-dot { width: 8px; height: 8px; border-radius: 50%; background: #c45c2d; }
+.gmap .map-legend { margin-top: 10px; color: var(--muted); }
+.key-core { background: rgb(196 92 45 / 22%); border: 2px solid rgb(196 92 45 / 75%); }
+.key-edge { background: rgb(196 92 45 / 8%); border: 2px dashed rgb(196 92 45 / 60%); }
+.key-shop { background: #241a15; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
+.key-out { background: #80868b; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
+
+@media (max-width: 799px) {
+  .pin-label, .shop-label { font-size: 24px; stroke-width: 5px; }
+  .street-label, .water-label { font-size: 18px; }
+  .season-status { font-size: 0.95rem; margin-bottom: 14px; }
 }

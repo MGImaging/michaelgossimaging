@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,560&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -71,35 +71,98 @@
           Cooling
         </button>
       </div>
-      <div class="cards">
-        <article class="svc" data-season="heat">
-          <div class="svc-top">
-            <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 32"><path d="M12 1c4.6 6 8 9.4 8 15a8 8 0 0 1-16 0c0-5.6 3.4-9 8-15z"/><path class="inner" d="M12 14c2 2.2 3.4 3.6 3.4 5.6a3.4 3.4 0 0 1-6.8 0c0-2 1.4-3.4 3.4-5.6z"/></svg></span>
-            <div><p class="svc-tag">Heating Season</p><h3>Heating</h3></div>
-          </div>
-          <p>Furnaces that will not start, blow cool air, or short-cycle. We also replace a furnace when repair no longer makes sense for the house.</p>
-        </article>
-        <article class="svc" data-season="cool">
-          <div class="svc-top">
-            <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1v22M2.5 6.5l19 11M2.5 17.5l19-11M12 1l-3 3M12 1l3 3M12 23l-3-3M12 23l3-3M2.5 6.5l4.1.1M2.5 6.5l1.9-3.6M21.5 17.5l-4.1-.1M21.5 17.5l-1.9 3.6M2.5 17.5l4.1-.1M2.5 17.5l1.9 3.6M21.5 6.5l-4.1.1M21.5 6.5l-1.9-3.6"/></svg></span>
-            <div><p class="svc-tag">Cooling Season</p><h3>Cooling</h3></div>
-          </div>
-          <p>Air conditioners that freeze, leak at the indoor coil, or cannot keep up on a hot afternoon. Replacement includes matching the outdoor unit to the indoor coil.</p>
-        </article>
-        <article class="svc" data-season="both">
-          <div class="svc-top">
-            <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 32 24"><path d="M4 8h18a4 4 0 1 0-4-4"/><path d="M4 13h24"/><path d="M4 18h14a3.5 3.5 0 1 1-3.5 3.5"/></svg></span>
-            <div><p class="svc-tag">Both Seasons</p><h3>Heat Pumps</h3></div>
-          </div>
-          <p>One system for both seasons. We check refrigerant, coils, and the changeover between heat and cool, then explain what we found in plain language.</p>
-        </article>
-        <article class="svc" data-season="both">
-          <div class="svc-top">
-            <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 32 24"><path d="M3 5h26M3 12h26M3 19h26"/><circle cx="10" cy="5" r="2"/><circle cx="21" cy="12" r="2"/><circle cx="14" cy="19" r="2"/></svg></span>
-            <div><p class="svc-tag">Both Seasons</p><h3>Airflow</h3></div>
-          </div>
-          <p>Thermostats, filters, and ducts that leave a room stale or noisy. A small airflow problem is often the whole complaint.</p>
-        </article>
+      <p class="season-status" id="season-status" aria-live="polite" hidden><span class="status-dot" aria-hidden="true"></span><span class="status-text">Showing all services: Heating, Cooling, Heat Pumps, and Airflow.</span></p>
+      <div class="svc-panels">
+        <div class="cards" data-panel="all">
+          <article class="svc" data-season="heat">
+            <div class="svc-top">
+              <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 32"><path d="M12 1c4.6 6 8 9.4 8 15a8 8 0 0 1-16 0c0-5.6 3.4-9 8-15z"/><path class="inner" d="M12 14c2 2.2 3.4 3.6 3.4 5.6a3.4 3.4 0 0 1-6.8 0c0-2 1.4-3.4 3.4-5.6z"/></svg></span>
+              <div><p class="svc-tag">Heating Season</p><h3>Heating</h3></div>
+            </div>
+            <p>Furnaces that will not start, blow cool air, or short-cycle. We also replace a furnace when repair no longer makes sense for the house.</p>
+          </article>
+          <article class="svc" data-season="cool">
+            <div class="svc-top">
+              <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1v22M2.5 6.5l19 11M2.5 17.5l19-11M12 1l-3 3M12 1l3 3M12 23l-3-3M12 23l3-3M2.5 6.5l4.1.1M2.5 6.5l1.9-3.6M21.5 17.5l-4.1-.1M21.5 17.5l-1.9 3.6M2.5 17.5l4.1-.1M2.5 17.5l1.9 3.6M21.5 6.5l-4.1.1M21.5 6.5l-1.9-3.6"/></svg></span>
+              <div><p class="svc-tag">Cooling Season</p><h3>Cooling</h3></div>
+            </div>
+            <p>Air conditioners that freeze, leak at the indoor coil, or cannot keep up on a hot afternoon. Replacement includes matching the outdoor unit to the indoor coil.</p>
+          </article>
+          <article class="svc" data-season="both">
+            <div class="svc-top">
+              <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 32 24"><path d="M4 8h18a4 4 0 1 0-4-4"/><path d="M4 13h24"/><path d="M4 18h14a3.5 3.5 0 1 1-3.5 3.5"/></svg></span>
+              <div><p class="svc-tag">Both Seasons</p><h3>Heat Pumps</h3></div>
+            </div>
+            <p>One system for both seasons. We check refrigerant, coils, and the changeover between heat and cool, then explain what we found in plain language.</p>
+          </article>
+          <article class="svc" data-season="both">
+            <div class="svc-top">
+              <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 32 24"><path d="M3 5h26M3 12h26M3 19h26"/><circle cx="10" cy="5" r="2"/><circle cx="21" cy="12" r="2"/><circle cx="14" cy="19" r="2"/></svg></span>
+              <div><p class="svc-tag">Both Seasons</p><h3>Airflow</h3></div>
+            </div>
+            <p>Thermostats, filters, and ducts that leave a room stale or noisy. A small airflow problem is often the whole complaint.</p>
+          </article>
+        </div>
+        <div class="cards is-heat" data-panel="heat" hidden>
+          <article class="svc" data-season="heat">
+            <div class="svc-top">
+              <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 32"><path d="M12 1c4.6 6 8 9.4 8 15a8 8 0 0 1-16 0c0-5.6 3.4-9 8-15z"/><path class="inner" d="M12 14c2 2.2 3.4 3.6 3.4 5.6a3.4 3.4 0 0 1-6.8 0c0-2 1.4-3.4 3.4-5.6z"/></svg></span>
+              <div><p class="svc-tag">Heating</p><h3>Furnace Repair &amp; Replacement</h3></div>
+            </div>
+            <p>Furnaces that will not start, blow cool air, or short-cycle. If a repair no longer makes sense for the house, we price a replacement in writing.</p>
+          </article>
+          <article class="svc" data-season="heat">
+            <div class="svc-top">
+              <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 32 24"><path d="M4 8h18a4 4 0 1 0-4-4"/><path d="M4 13h24"/><path d="M4 18h14a3.5 3.5 0 1 1-3.5 3.5"/></svg></span>
+              <div><p class="svc-tag">Heating</p><h3>Heat Pumps</h3></div>
+            </div>
+            <p>Heat pumps that stop heating on cold mornings or get stuck in backup heat. We check the refrigerant, the coils, and the changeover.</p>
+          </article>
+          <article class="svc" data-season="heat">
+            <div class="svc-top">
+              <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8"/><circle cx="12" cy="16.5" r="1.6"/><path d="M8 21v2M16 21v2"/></svg></span>
+              <div><p class="svc-tag">Heating</p><h3>Boilers &amp; Radiant Heat</h3></div>
+            </div>
+            <p>Boilers, radiators, and radiant floors with cold spots, leaks, or a circulator that will not run. We find the cold zone before suggesting parts.</p>
+          </article>
+          <article class="svc" data-season="heat">
+            <div class="svc-top">
+              <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span>
+              <div><p class="svc-tag">Heating</p><h3>Winter Tune-Ups</h3></div>
+            </div>
+            <p>A fall visit to run the heat before the first cold week, replace a filter if you have one on hand, and note anything worth watching.</p>
+          </article>
+        </div>
+        <div class="cards is-cool" data-panel="cool" hidden>
+          <article class="svc" data-season="cool">
+            <div class="svc-top">
+              <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="9" rx="2"/><path d="M6 9.5h12"/><path d="M7 16.5c0 1.5 1.5 1.5 1.5 3M12 16.5c0 1.5 1.5 1.5 1.5 3M17 16.5c0 1.5 1.5 1.5 1.5 3"/></svg></span>
+              <div><p class="svc-tag">Cooling</p><h3>Central AC Repair &amp; Install</h3></div>
+            </div>
+            <p>Central air that freezes, leaks at the indoor coil, or cannot keep up on a hot afternoon. A new system is matched to the indoor coil.</p>
+          </article>
+          <article class="svc" data-season="cool">
+            <div class="svc-top">
+              <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 32 24"><path d="M4 8h18a4 4 0 1 0-4-4"/><path d="M4 13h24"/><path d="M4 18h14a3.5 3.5 0 1 1-3.5 3.5"/></svg></span>
+              <div><p class="svc-tag">Cooling</p><h3>Heat Pumps</h3></div>
+            </div>
+            <p>Heat pumps that blow warm air in cooling mode or ice over outside. We check the refrigerant and the reversing valve.</p>
+          </article>
+          <article class="svc" data-season="cool">
+            <div class="svc-top">
+              <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="8" rx="3"/><path d="M6 9h12"/><path d="M8 15.5c1.5 1.2 2.5 1.2 4 0s2.5-1.2 4 0"/><path d="M8 19c1.5 1.2 2.5 1.2 4 0s2.5-1.2 4 0"/></svg></span>
+              <div><p class="svc-tag">Cooling</p><h3>Ductless Mini-Splits</h3></div>
+            </div>
+            <p>Wall-mounted units for additions, upstairs rooms, and older houses without ducts. We clean heads that drip or smell musty.</p>
+          </article>
+          <article class="svc" data-season="cool">
+            <div class="svc-top">
+              <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span>
+              <div><p class="svc-tag">Cooling</p><h3>Summer Tune-Ups</h3></div>
+            </div>
+            <p>A spring visit to run the cooling, clear the outdoor coil, and check that the condensate drain is open before the first heat wave.</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -141,37 +204,115 @@
         <p class="example-note">Example service area with made-up neighborhoods. Not a real coverage map.</p>
       </div>
       <div class="area-grid">
-        <figure class="area-map">
-          <svg viewBox="0 0 360 300" role="img" aria-labelledby="area-map-title">
-            <title id="area-map-title">Example map of the Kindling Air service area, with the shop, the north neighborhoods, and the nearby streets.</title>
-            <rect class="map-bg" x="0" y="0" width="360" height="300" rx="18"/>
-            <path class="map-road" d="M0 214C70 204 120 226 190 210S300 190 360 204"/>
-            <path class="map-road" d="M118 0C126 70 104 140 124 210S150 270 142 300"/>
-            <path class="map-road thin" d="M236 0C230 60 252 120 240 190"/>
-            <path class="map-road thin" d="M0 92C60 86 110 104 170 94S290 80 360 96"/>
-            <path class="map-river" d="M300 0C286 60 318 120 296 180S284 250 312 300"/>
-            <circle class="zone zone-edge" cx="176" cy="150" r="128"/>
-            <circle class="zone zone-core" cx="176" cy="150" r="78"/>
-            <g class="route" data-route="north-end"><path d="M176 150C170 124 160 104 150 84"/></g>
-            <g class="route" data-route="kiln-row"><path d="M176 150C196 136 212 124 226 110"/></g>
-            <g class="route" data-route="maple-court"><path d="M176 150C156 164 140 176 122 188"/></g>
-            <g class="route" data-route="cedar-bend"><path d="M176 150C204 160 232 166 262 170"/></g>
-            <g class="route" data-route="orchard-flats"><path d="M176 150C168 190 160 222 150 252"/></g>
-            <g class="pin" data-pin="north-end" transform="translate(150 84)"><circle r="6"/><text x="10" y="-6">North End</text></g>
-            <g class="pin" data-pin="kiln-row" transform="translate(226 110)"><circle r="6"/><text x="10" y="-6">Kiln Row</text></g>
-            <g class="pin" data-pin="maple-court" transform="translate(122 188)"><circle r="6"/><text x="-10" y="20" text-anchor="end">Maple Court</text></g>
-            <g class="pin" data-pin="cedar-bend" transform="translate(262 170)"><circle r="6"/><text x="10" y="18">Cedar Bend</text></g>
-            <g class="pin pin-edge" data-pin="orchard-flats" transform="translate(150 252)"><circle r="6"/><text x="10" y="6">Orchard Flats</text></g>
-            <g class="shop" transform="translate(176 150)">
-              <circle class="shop-ring" r="15"/>
-              <path class="shop-flame" d="M0 -9c3.6 4.6 6.2 7.2 6.2 11.2a6.2 6.2 0 0 1-12.4 0c0-4 2.6-6.6 6.2-11.2z"/>
-              <text x="0" y="31" text-anchor="middle">Shop</text>
+        <figure class="area-map gmap">
+          <div class="gmap-frame">
+          <svg viewBox="0 0 720 600" role="img" aria-labelledby="area-map-title">
+            <title id="area-map-title">Example map of the Kindling Air service area, drawn in a map style, with the shop, the north neighborhoods, and the nearby streets.</title>
+            <defs>
+              <clipPath id="gmap-clip"><rect x="0" y="0" width="720" height="600" rx="16"/></clipPath>
+              <filter id="gmap-shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#202124" flood-opacity="0.35"/></filter>
+            </defs>
+            <g clip-path="url(#gmap-clip)">
+              <rect class="map-bg" x="0" y="0" width="720" height="600"/>
+              <g class="map-zoom" id="map-zoom">
+                <g class="map-parks">
+                  <path d="M64 372C96 350 156 346 186 368C214 390 206 440 172 456C136 472 78 462 58 434C44 414 44 388 64 372Z"/>
+                  <path d="M470 40C510 22 574 30 592 62C608 92 584 124 546 126C506 128 466 112 458 84C454 66 456 48 470 40Z"/>
+                  <ellipse cx="612" cy="470" rx="62" ry="44"/>
+                </g>
+                <path class="map-water" d="M640 -10C612 90 668 190 626 290C590 376 650 470 612 610L760 610L760 -10Z"/>
+                <path class="map-water-edge" d="M640 -10C612 90 668 190 626 290C590 376 650 470 612 610"/>
+                <g class="street-case"><path d="M0 60H720"/><path d="M0 120H720"/><path d="M0 180H720"/><path d="M0 240H720"/><path d="M0 300H720"/><path d="M0 360H720"/><path d="M0 420H720"/><path d="M0 480H720"/><path d="M0 540H720"/><path d="M60 0V600"/><path d="M120 0V600"/><path d="M180 0V600"/><path d="M240 0V600"/><path d="M300 0V600"/><path d="M420 0V600"/><path d="M480 0V600"/><path d="M540 0V600"/><path d="M660 0V600"/><path d="M0 520L300 250L520 262"/></g>
+                <g class="streets"><path d="M0 60H720"/><path d="M0 120H720"/><path d="M0 180H720"/><path d="M0 240H720"/><path d="M0 300H720"/><path d="M0 360H720"/><path d="M0 420H720"/><path d="M0 480H720"/><path d="M0 540H720"/><path d="M60 0V600"/><path d="M120 0V600"/><path d="M180 0V600"/><path d="M240 0V600"/><path d="M300 0V600"/><path d="M420 0V600"/><path d="M480 0V600"/><path d="M540 0V600"/><path d="M660 0V600"/><path d="M0 520L300 250L520 262"/></g>
+                <g class="hwy-case"><path d="M344 -10C330 110 366 230 346 350C330 450 356 530 350 610"/><path d="M-10 318C120 300 250 330 380 312C480 298 560 318 640 306"/></g>
+                <g class="hwy"><path d="M344 -10C330 110 366 230 346 350C330 450 356 530 350 610"/><path d="M-10 318C120 300 250 330 380 312C480 298 560 318 640 306"/></g>
+                <g class="shield" transform="translate(352 72)"><path d="M-15 -13H15V5L0 15L-15 5Z"/><text y="2">12</text></g>
+                <g class="shield" transform="translate(112 318)"><path d="M-15 -13H15V5L0 15L-15 5Z"/><text y="2">8</text></g>
+
+                <path class="zone zone-edge" d="M352 62C470 56 586 118 592 226C598 330 560 452 438 492C326 528 196 490 140 404C86 320 118 196 206 122C250 86 300 64 352 62Z"/>
+                <path class="zone zone-core" d="M348 150C420 146 486 190 484 262C482 330 430 382 352 384C276 386 222 336 224 266C226 198 278 154 348 150Z"/>
+
+              <g class="pin" data-pin="north-end" transform="translate(300 196)">
+                <g class="pin-drop">
+                  <ellipse class="pin-shadow" cx="1.5" cy="1.5" rx="8" ry="2.8"/>
+                  <path class="pin-body" d="M0 0C-2.6-7.4-13-14.2-13-24.5A13 13 0 0 1 13-24.5C13-14.2 2.6-7.4 0 0Z"/>
+                  <circle class="pin-dot" cx="0" cy="-24.5" r="5"/>
+                </g>
+                <text class="pin-label" x="0" y="-46" text-anchor="middle">North End</text>
+              </g>
+              <g class="pin" data-pin="kiln-row" transform="translate(446 214)">
+                <g class="pin-drop">
+                  <ellipse class="pin-shadow" cx="1.5" cy="1.5" rx="8" ry="2.8"/>
+                  <path class="pin-body" d="M0 0C-2.6-7.4-13-14.2-13-24.5A13 13 0 0 1 13-24.5C13-14.2 2.6-7.4 0 0Z"/>
+                  <circle class="pin-dot" cx="0" cy="-24.5" r="5"/>
+                </g>
+                <text class="pin-label" x="18" y="-20" text-anchor="start">Kiln Row</text>
+              </g>
+              <g class="pin" data-pin="maple-court" transform="translate(262 340)">
+                <g class="pin-drop">
+                  <ellipse class="pin-shadow" cx="1.5" cy="1.5" rx="8" ry="2.8"/>
+                  <path class="pin-body" d="M0 0C-2.6-7.4-13-14.2-13-24.5A13 13 0 0 1 13-24.5C13-14.2 2.6-7.4 0 0Z"/>
+                  <circle class="pin-dot" cx="0" cy="-24.5" r="5"/>
+                </g>
+                <text class="pin-label" x="-18" y="-20" text-anchor="end">Maple Court</text>
+              </g>
+              <g class="pin pin-edge" data-pin="cedar-bend" transform="translate(524 336)">
+                <g class="pin-drop">
+                  <ellipse class="pin-shadow" cx="1.5" cy="1.5" rx="8" ry="2.8"/>
+                  <path class="pin-body" d="M0 0C-2.6-7.4-13-14.2-13-24.5A13 13 0 0 1 13-24.5C13-14.2 2.6-7.4 0 0Z"/>
+                  <circle class="pin-dot" cx="0" cy="-24.5" r="5"/>
+                </g>
+                <text class="pin-label" x="18" y="-8" text-anchor="start">Cedar Bend</text>
+              </g>
+              <g class="pin pin-edge" data-pin="orchard-flats" transform="translate(318 470)">
+                <g class="pin-drop">
+                  <ellipse class="pin-shadow" cx="1.5" cy="1.5" rx="8" ry="2.8"/>
+                  <path class="pin-body" d="M0 0C-2.6-7.4-13-14.2-13-24.5A13 13 0 0 1 13-24.5C13-14.2 2.6-7.4 0 0Z"/>
+                  <circle class="pin-dot" cx="0" cy="-24.5" r="5"/>
+                </g>
+                <text class="pin-label" x="18" y="-8" text-anchor="start">Orchard Flats</text>
+              </g>
+              <g class="pin pin-out" data-pin="south-meadows" transform="translate(92 548)">
+                <g class="pin-drop">
+                  <ellipse class="pin-shadow" cx="1.5" cy="1.5" rx="8" ry="2.8"/>
+                  <path class="pin-body" d="M0 0C-2.6-7.4-13-14.2-13-24.5A13 13 0 0 1 13-24.5C13-14.2 2.6-7.4 0 0Z"/>
+                  <circle class="pin-dot" cx="0" cy="-24.5" r="5"/>
+                </g>
+                <text class="pin-label" x="18" y="-10" text-anchor="start">South Meadows</text>
+              </g>
+                <g class="shop" transform="translate(356 290)">
+                  <g class="pin-drop">
+                    <ellipse class="pin-shadow" cx="2" cy="2" rx="10" ry="3.4"/>
+                    <path class="pin-body shop-body" d="M0 0C-3.2-9-16-17.4-16-30A16 16 0 0 1 16-30C16-17.4 3.2-9 0 0Z"/>
+                    <circle class="shop-dot" cx="0" cy="-30" r="8.5"/>
+                    <path class="shop-flame" d="M0-36.5c2.9 3.7 5 5.8 5 9a5 5 0 0 1-10 0c0-3.2 2.1-5.3 5-9z"/>
+                  </g>
+                  <text class="shop-label" x="0" y="24" text-anchor="middle">Shop</text>
+                </g>
+
+                <g class="map-labels">
+                  <text class="street-label" x="392" y="440">Route 12</text>
+                  <text class="street-label" x="150" y="250">Kiln Avenue</text>
+                  <text class="street-label" x="470" y="150">Orchard Street</text>
+                  <text class="street-label" x="36" y="414">MEADOW PARK</text>
+                  <text class="street-label" x="486" y="84">NORTH PARK</text>
+                  <text class="water-label" x="676" y="200" transform="rotate(80 676 200)">Mill Creek</text>
+                </g>
+              </g>
             </g>
           </svg>
+          <div class="map-controls" hidden>
+            <button type="button" data-zoom="in" aria-label="Zoom in" aria-controls="map-zoom">+</button>
+            <button type="button" data-zoom="out" aria-label="Zoom out" aria-controls="map-zoom">&minus;</button>
+            <button type="button" class="map-reset" data-zoom="reset" aria-label="Reset map view" aria-controls="map-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          </div>
+          <p class="map-pill"><span class="pill-dot" aria-hidden="true"></span>Example Map</p>
+          </div>
           <figcaption class="map-legend">
             <span><i class="key key-core"></i>North neighborhoods</span>
             <span><i class="key key-edge"></i>Nearby streets</span>
             <span><i class="key key-shop"></i>Shop</span>
+            <span><i class="key key-out"></i>Outside the area</span>
           </figcaption>
         </figure>
 
@@ -253,6 +394,6 @@
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
