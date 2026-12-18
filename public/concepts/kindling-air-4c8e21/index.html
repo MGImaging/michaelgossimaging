@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="description" content="Kindling Air repairs and replaces furnaces, air conditioners, and heat pumps. Concept site, not a real business.">
-  <title>Kindling Air | Heating and cooling</title>
+  <title>Kindling Air | Heating and Cooling</title>
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,560&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -25,42 +26,78 @@
       <a href="#process">Process</a>
       <a href="#area">Area</a>
       <a href="#questions">Questions</a>
-      <a href="#visit">Visit</a>
+      <a class="nav-visit" href="#visit">Visit</a>
     </nav>
   </header>
   <main id="main">
     <section class="hero" id="top">
       <div class="hero-copy">
-        <p class="eyebrow">Heating and cooling</p>
+        <p class="eyebrow">Heating and Cooling</p>
         <h1>Quiet heat. Steady cool.</h1>
         <p class="lede">Kindling Air looks after furnaces, air conditioners, and heat pumps for houses in the north neighborhoods and the streets nearby. We start with what the system is doing, then say what a repair or a replacement would involve.</p>
         <p class="hero-actions"><a class="button solid" href="#visit">Request a visit</a></p>
       </div>
       <figure class="hero-photo">
         <img src="hero.jpg" width="1600" height="1067" alt="A modern two-story house with warm interior light and a lawn at dusk.">
+        <figcaption class="thermostat" aria-hidden="true">
+          <span class="thermo-dial">
+            <svg viewBox="0 0 64 64">
+              <circle class="thermo-track" cx="32" cy="32" r="26"/>
+              <circle class="thermo-arc thermo-arc-heat" cx="32" cy="32" r="26"/>
+              <circle class="thermo-arc thermo-arc-cool" cx="32" cy="32" r="26"/>
+            </svg>
+            <span class="thermo-flame"><svg viewBox="0 0 24 32"><path d="M12 1c4.6 6 8 9.4 8 15a8 8 0 0 1-16 0c0-5.6 3.4-9 8-15z"/><path class="inner" d="M12 14c2 2.2 3.4 3.6 3.4 5.6a3.4 3.4 0 0 1-6.8 0c0-2 1.4-3.4 3.4-5.6z"/></svg></span>
+          </span>
+          <span class="thermo-text"><span class="thermo-label">Set to</span><span class="thermo-mode">Comfort</span></span>
+        </figcaption>
       </figure>
     </section>
 
     <section class="band" id="services">
       <div class="section-head">
-        <h2>What we work on</h2>
+        <p class="eyebrow">Services</p>
+        <h2>What We Work On</h2>
         <p>Four kinds of visits cover most houses. If the job is outside that list, we say so before anyone is on the schedule.</p>
       </div>
+      <div class="season" role="group" aria-label="Show services by season" hidden>
+        <span class="season-pill" aria-hidden="true"></span>
+        <button type="button" data-season="all" aria-pressed="true">All</button>
+        <button type="button" data-season="heat" aria-pressed="false">
+          <svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1c4.6 6 8 9.4 8 15a8 8 0 0 1-16 0c0-5.6 3.4-9 8-15z"/></svg>
+          Heating
+        </button>
+        <button type="button" data-season="cool" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M2.5 6.5l19 11M2.5 17.5l19-11M12 1l-3 3M12 1l3 3M12 23l-3-3M12 23l3-3M2.5 6.5l4.1.1M2.5 6.5l1.9-3.6M21.5 17.5l-4.1-.1M21.5 17.5l-1.9 3.6M2.5 17.5l4.1-.1M2.5 17.5l1.9 3.6M21.5 6.5l-4.1.1M21.5 6.5l-1.9-3.6"/></svg>
+          Cooling
+        </button>
+      </div>
       <div class="cards">
-        <article>
-          <h3>Heating</h3>
+        <article class="svc" data-season="heat">
+          <div class="svc-top">
+            <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 32"><path d="M12 1c4.6 6 8 9.4 8 15a8 8 0 0 1-16 0c0-5.6 3.4-9 8-15z"/><path class="inner" d="M12 14c2 2.2 3.4 3.6 3.4 5.6a3.4 3.4 0 0 1-6.8 0c0-2 1.4-3.4 3.4-5.6z"/></svg></span>
+            <div><p class="svc-tag">Heating Season</p><h3>Heating</h3></div>
+          </div>
           <p>Furnaces that will not start, blow cool air, or short-cycle. We also replace a furnace when repair no longer makes sense for the house.</p>
         </article>
-        <article>
-          <h3>Cooling</h3>
+        <article class="svc" data-season="cool">
+          <div class="svc-top">
+            <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1v22M2.5 6.5l19 11M2.5 17.5l19-11M12 1l-3 3M12 1l3 3M12 23l-3-3M12 23l3-3M2.5 6.5l4.1.1M2.5 6.5l1.9-3.6M21.5 17.5l-4.1-.1M21.5 17.5l-1.9 3.6M2.5 17.5l4.1-.1M2.5 17.5l1.9 3.6M21.5 6.5l-4.1.1M21.5 6.5l-1.9-3.6"/></svg></span>
+            <div><p class="svc-tag">Cooling Season</p><h3>Cooling</h3></div>
+          </div>
           <p>Air conditioners that freeze, leak at the indoor coil, or cannot keep up on a hot afternoon. Replacement includes matching the outdoor unit to the indoor coil.</p>
         </article>
-        <article>
-          <h3>Heat pumps</h3>
+        <article class="svc" data-season="both">
+          <div class="svc-top">
+            <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 32 24"><path d="M4 8h18a4 4 0 1 0-4-4"/><path d="M4 13h24"/><path d="M4 18h14a3.5 3.5 0 1 1-3.5 3.5"/></svg></span>
+            <div><p class="svc-tag">Both Seasons</p><h3>Heat Pumps</h3></div>
+          </div>
           <p>One system for both seasons. We check refrigerant, coils, and the changeover between heat and cool, then explain what we found in plain language.</p>
         </article>
-        <article>
-          <h3>Airflow</h3>
+        <article class="svc" data-season="both">
+          <div class="svc-top">
+            <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 32 24"><path d="M3 5h26M3 12h26M3 19h26"/><circle cx="10" cy="5" r="2"/><circle cx="21" cy="12" r="2"/><circle cx="14" cy="19" r="2"/></svg></span>
+            <div><p class="svc-tag">Both Seasons</p><h3>Airflow</h3></div>
+          </div>
           <p>Thermostats, filters, and ducts that leave a room stale or noisy. A small airflow problem is often the whole complaint.</p>
         </article>
       </div>
@@ -68,22 +105,28 @@
 
     <section class="band band-alt" id="process">
       <div class="section-head">
-        <h2>How a visit goes</h2>
+        <p class="eyebrow">Process</p>
+        <h2>How a Visit Goes</h2>
       </div>
       <ol class="steps">
+        <span class="steps-rail" aria-hidden="true"><span class="steps-fill"></span></span>
         <li>
+          <span class="step-num" aria-hidden="true">01</span>
           <h3>Call</h3>
           <p>Tell us the symptom and, if you can see it, the name on the equipment. We set a time that is actually open.</p>
         </li>
         <li>
+          <span class="step-num" aria-hidden="true">02</span>
           <h3>Look</h3>
           <p>On site we watch the system run, check the obvious failures, and stop if the safe next step is a part we do not have with us.</p>
         </li>
         <li>
+          <span class="step-num" aria-hidden="true">03</span>
           <h3>Quote</h3>
           <p>You get the work in writing before we start a repair or order equipment. The quote names the equipment and the labor.</p>
         </li>
         <li>
+          <span class="step-num" aria-hidden="true">04</span>
           <h3>Finish</h3>
           <p>After the work, we walk through the thermostat settings with you and leave the area swept.</p>
         </li>
@@ -92,57 +135,124 @@
 
     <section class="band" id="area">
       <div class="section-head">
-        <h2>Where we drive</h2>
+        <p class="eyebrow">Service Area</p>
+        <h2>Where We Drive</h2>
         <p>Kindling Air schedules houses in the north neighborhoods and on the nearby streets. The shop is at 1200 Example Avenue. If a drive is too far for the day, we say that on the phone.</p>
+        <p class="example-note">Example service area with made-up neighborhoods. Not a real coverage map.</p>
+      </div>
+      <div class="area-grid">
+        <figure class="area-map">
+          <svg viewBox="0 0 360 300" role="img" aria-labelledby="area-map-title">
+            <title id="area-map-title">Example map of the Kindling Air service area, with the shop, the north neighborhoods, and the nearby streets.</title>
+            <rect class="map-bg" x="0" y="0" width="360" height="300" rx="18"/>
+            <path class="map-road" d="M0 214C70 204 120 226 190 210S300 190 360 204"/>
+            <path class="map-road" d="M118 0C126 70 104 140 124 210S150 270 142 300"/>
+            <path class="map-road thin" d="M236 0C230 60 252 120 240 190"/>
+            <path class="map-road thin" d="M0 92C60 86 110 104 170 94S290 80 360 96"/>
+            <path class="map-river" d="M300 0C286 60 318 120 296 180S284 250 312 300"/>
+            <circle class="zone zone-edge" cx="176" cy="150" r="128"/>
+            <circle class="zone zone-core" cx="176" cy="150" r="78"/>
+            <g class="route" data-route="north-end"><path d="M176 150C170 124 160 104 150 84"/></g>
+            <g class="route" data-route="kiln-row"><path d="M176 150C196 136 212 124 226 110"/></g>
+            <g class="route" data-route="maple-court"><path d="M176 150C156 164 140 176 122 188"/></g>
+            <g class="route" data-route="cedar-bend"><path d="M176 150C204 160 232 166 262 170"/></g>
+            <g class="route" data-route="orchard-flats"><path d="M176 150C168 190 160 222 150 252"/></g>
+            <g class="pin" data-pin="north-end" transform="translate(150 84)"><circle r="6"/><text x="10" y="-6">North End</text></g>
+            <g class="pin" data-pin="kiln-row" transform="translate(226 110)"><circle r="6"/><text x="10" y="-6">Kiln Row</text></g>
+            <g class="pin" data-pin="maple-court" transform="translate(122 188)"><circle r="6"/><text x="-10" y="20" text-anchor="end">Maple Court</text></g>
+            <g class="pin" data-pin="cedar-bend" transform="translate(262 170)"><circle r="6"/><text x="10" y="18">Cedar Bend</text></g>
+            <g class="pin pin-edge" data-pin="orchard-flats" transform="translate(150 252)"><circle r="6"/><text x="10" y="6">Orchard Flats</text></g>
+            <g class="shop" transform="translate(176 150)">
+              <circle class="shop-ring" r="15"/>
+              <path class="shop-flame" d="M0 -9c3.6 4.6 6.2 7.2 6.2 11.2a6.2 6.2 0 0 1-12.4 0c0-4 2.6-6.6 6.2-11.2z"/>
+              <text x="0" y="31" text-anchor="middle">Shop</text>
+            </g>
+          </svg>
+          <figcaption class="map-legend">
+            <span><i class="key key-core"></i>North neighborhoods</span>
+            <span><i class="key key-edge"></i>Nearby streets</span>
+            <span><i class="key key-shop"></i>Shop</span>
+          </figcaption>
+        </figure>
+
+        <div class="area-check">
+          <form class="check-form" id="area-form" hidden>
+            <label for="area-query">Check a neighborhood</label>
+            <div class="check-row">
+              <input id="area-query" name="area-query" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Example: North End" aria-describedby="area-result">
+              <button class="button solid" type="submit">Check</button>
+            </div>
+            <div class="chips" aria-label="Example neighborhoods">
+              <button type="button" class="chip" data-place="North End">North End</button>
+              <button type="button" class="chip" data-place="Kiln Row">Kiln Row</button>
+              <button type="button" class="chip" data-place="Maple Court">Maple Court</button>
+              <button type="button" class="chip" data-place="Cedar Bend">Cedar Bend</button>
+              <button type="button" class="chip" data-place="Orchard Flats">Orchard Flats</button>
+              <button type="button" class="chip" data-place="South Meadows">South Meadows</button>
+            </div>
+            <p class="check-result" id="area-result" role="status" aria-live="polite">Pick an example neighborhood or type one.</p>
+          </form>
+          <ul class="zone-list">
+            <li><strong>North neighborhoods:</strong> North End, Kiln Row, and Maple Court.</li>
+            <li><strong>Nearby streets:</strong> Cedar Bend and Orchard Flats.</li>
+            <li><strong>Outside the example area:</strong> South Meadows.</li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <section class="band band-alt" id="questions">
       <div class="section-head">
+        <p class="eyebrow">FAQ</p>
         <h2>Questions</h2>
       </div>
       <div class="faqs">
         <details>
-          <summary>Do you handle both heat and air conditioning?</summary>
-          <p>Yes. Furnaces, central air conditioners, and heat pumps are the core of the work. We do not take on plumbing or electrical projects that are separate from the heating and cooling system.</p>
+          <summary>Do you handle both heat and air conditioning?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>Yes. Furnaces, central air conditioners, and heat pumps are the core of the work. We do not take on plumbing or electrical projects that are separate from the heating and cooling system.</p></div>
         </details>
         <details>
-          <summary>What should I have ready when I call?</summary>
-          <p>A short description of what changed, and the brand on the indoor or outdoor unit if it is easy to read. Photos of the thermostat screen help, and they are optional.</p>
+          <summary>What should I have ready when I call?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>A short description of what changed, and the brand on the indoor or outdoor unit if it is easy to read. Photos of the thermostat screen help, and they are optional.</p></div>
         </details>
         <details>
-          <summary>Can I book a seasonal check?</summary>
-          <p>Yes. A check is a scheduled visit to run the system, replace a filter if you have one on hand, and note anything that should be watched. It is not a promise that nothing will fail later.</p>
+          <summary>Can I book a seasonal check?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>Yes. A check is a scheduled visit to run the system, replace a filter if you have one on hand, and note anything that should be watched. It is not a promise that nothing will fail later.</p></div>
         </details>
         <details>
-          <summary>How fast can someone come?</summary>
-          <p>We book the next open visit. We do not promise a same-day arrival.</p>
+          <summary>How fast can someone come?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>We book the next open visit. We do not promise a same-day arrival.</p></div>
         </details>
       </div>
     </section>
 
     <section class="band contact" id="visit">
       <div class="contact-copy">
-        <h2>Request a visit</h2>
+        <p class="eyebrow">Visit</p>
+        <h2>Request a Visit</h2>
         <p>Call or write. A person reads the note and replies with a time, or with a question if the description is thin.</p>
-        <p><a href="tel:+15550100148">(555) 010-0148</a></p>
-        <p><a href="mailto:kindling.air@example.com">kindling.air@example.com</a></p>
-        <p>1200 Example Avenue</p>
+        <ul class="contact-lines">
+          <li><span class="contact-label">Example Phone</span><a href="tel:+15550100148">(555) 010-0148</a></li>
+          <li><span class="contact-label">Example Email</span><a href="mailto:kindling.air@example.com">kindling.air@example.com</a></li>
+          <li><span class="contact-label">Example Address</span><span>1200 Example Avenue</span></li>
+        </ul>
+        <p class="placeholder-note">Placeholder contact details for this concept site.</p>
       </div>
       <form class="visit-form" action="sent.html" method="get">
         <label>Name <input name="name" type="text" autocomplete="name" required maxlength="80"></label>
         <label>Phone or email <input name="contact" type="text" autocomplete="on" required maxlength="120"></label>
         <label>What is the system doing? <textarea name="message" required maxlength="800"></textarea></label>
         <button class="button solid" type="submit">Request a visit</button>
-        <p class="form-note" id="concept-note">Concept form, a live version would send to your inbox.</p>
+        <p class="form-note" id="concept-note" role="status">Concept form. A live version would send to your inbox.</p>
       </form>
     </section>
   </main>
   <footer class="foot">
-    <p>Kindling Air · Heating and cooling</p>
+    <p>Kindling Air · Heating and Cooling</p>
     <p>Concept site by Michael Goss Imaging. Not a real business.</p>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-  <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
